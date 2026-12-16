@@ -25,7 +25,7 @@ import { AmazoneHeroineArt, hasHeroineArtwork } from './AmazoneHeroineArt';
 import { celestialAudio } from '../../utils/celestialAudio';
 import { HeaderCenterPortal } from '../HeaderCenterPortal';
 import { VideoCardShareModal } from '../VideoCardShareModal';
-import { ElegantInfoIcon, VolteFaceIcon } from '../YonywoodBrandIcons';
+import { ElegantInfoIcon } from '../YonywoodBrandIcons';
 
 interface AmazonesCarouselScreenProps {
   onNavigate: (screen: ViewScreen) => void;
@@ -168,9 +168,9 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
 
   return (
     <div className="w-full h-full max-h-full pb-20 sm:pb-24 pt-safe overflow-hidden flex flex-col justify-between bg-[#FFFFFF] text-[#1C1917] select-none">
-      {/* Zone commune centrée dans le header : Libérées / À libérer + Recherche */}
+      {/* Zone commune centrée dans le header : Valeurs libérées / À libérer + Recherche */}
       <HeaderCenterPortal>
-        <div className="w-full max-w-[350px] bg-stone-100 border border-stone-200/90 rounded-2xl p-1 flex items-center gap-1 shadow-xs">
+        <div className="w-full max-w-[380px] sm:max-w-[410px] bg-stone-100 border border-stone-200/90 rounded-2xl p-1 flex items-center gap-1 shadow-xs">
           <button
             type="button"
             onClick={() => toggleFilter('LIBERATED')}
@@ -180,7 +180,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                 : 'text-stone-700 hover:bg-white/70'
             }`}
           >
-            Libérées
+            Valeurs libérées
           </button>
           <button
             type="button"
@@ -359,41 +359,13 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                   )}
                 </div>
 
-                {/* Milieu droite vertical : Volte-face au-dessus + Information en dessous */}
+                {/* Milieu droite vertical : Information + Partage */}
                 {isCenter && (
                   <div
                     className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-2"
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
                   >
-                    {amb && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          celestialAudio.playOrbSelect();
-                          if (!showSymbolicFace) {
-                            setPlayingVideoId((prev) =>
-                              prev === entry.id ? null : prev
-                            );
-                          }
-                          setFlippedValueMap((prev) => ({
-                            ...prev,
-                            [entry.id]: !prev[entry.id],
-                          }));
-                        }}
-                        className="w-8.5 h-8.5 rounded-full bg-black/55 hover:bg-[#003399] border border-white/25 text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
-                        title={
-                          showSymbolicFace
-                            ? `Voir ${firstName}`
-                            : `Voir la super-héroïne ${entry.value}`
-                        }
-                        aria-label="Basculer entre visage réel et super-héroïne"
-                      >
-                        <VolteFaceIcon className="w-4 h-4" />
-                      </button>
-                    )}
-
                     <button
                       type="button"
                       onClick={(e) => {
@@ -417,12 +389,12 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                       title={
                         !showSymbolicFace && amb
                           ? `À propos de ${firstName}`
-                          : `En savoir plus sur la valeur ${entry.value}`
+                          : `En savoir plus sur l’Amazone ${entry.value}`
                       }
                       aria-label={
                         !showSymbolicFace && amb
                           ? `À propos de ${firstName}`
-                          : `En savoir plus sur la valeur ${entry.value}`
+                          : `En savoir plus sur l’Amazone ${entry.value}`
                       }
                     >
                       <ElegantInfoIcon className="w-4 h-4" />
@@ -447,41 +419,95 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                   </div>
                 )}
 
-                {/* Bas ultra-épuré : Valeur, Prénom cliquable (sans icône), Drapeau + Pays */}
+                {/* Bas : texte à gauche + vignette interactive sans texte à droite */}
                 {isCenter ? (
                   <div
-                    className="relative z-10 pt-3 space-y-1"
+                    className="relative z-20 pt-3 flex items-end justify-between gap-3"
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
                   >
-                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#E8B13A] font-semibold truncate">
-                      {entry.value}
-                    </p>
-                    {amb && !showSymbolicFace && (
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="text-[10px] uppercase tracking-[0.14em] text-[#E8B13A] font-semibold truncate">
+                        {entry.value}
+                      </p>
+
+                      {amb && !showSymbolicFace ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            celestialAudio.playOrbSelect();
+                            onNavigate({
+                              type: 'profile',
+                              protagonistId: amb.profileId,
+                              returnTo: {
+                                type: 'amazones',
+                                initialAmazoneId: entry.id,
+                                initialIndex: activeIndex,
+                              },
+                            });
+                          }}
+                          className="flex items-baseline gap-1.5 max-w-full text-left font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug hover:text-[#E8B13A] transition-colors cursor-pointer"
+                          title={`Ouvrir le profil de ${firstName}`}
+                        >
+                          <span className="truncate">{firstName}</span>
+                          <span className="text-[11px] font-medium text-white/75 shrink-0">
+                            · Égérie
+                          </span>
+                        </button>
+                      ) : (
+                        <p className="font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug truncate">
+                          {entry.liberationStatus === 'LIBERATED' ? 'Libérée' : 'À libérer'}
+                        </p>
+                      )}
+
+                      <p className="text-[11.5px] sm:text-xs text-white/85 font-medium truncate">
+                        {countryFlag} {countryName}
+                      </p>
+                    </div>
+
+                    {amb && (
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           celestialAudio.playOrbSelect();
-                          onNavigate({
-                            type: 'profile',
-                            protagonistId: amb.profileId,
-                            returnTo: {
-                              type: 'amazones',
-                              initialAmazoneId: entry.id,
-                              initialIndex: activeIndex,
-                            },
-                          });
+                          if (!showSymbolicFace) {
+                            setPlayingVideoId((prev) =>
+                              prev === entry.id ? null : prev
+                            );
+                          }
+                          setFlippedValueMap((prev) => ({
+                            ...prev,
+                            [entry.id]: !prev[entry.id],
+                          }));
                         }}
-                        className="block max-w-full text-left font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug truncate hover:text-[#E8B13A] transition-colors cursor-pointer"
-                        title={`Ouvrir le profil de ${firstName}`}
+                        className="relative w-[52px] h-[88px] sm:w-[58px] sm:h-[98px] shrink-0 rounded-xl overflow-hidden border border-white/70 ring-1 ring-[#E8B13A]/55 bg-[#05102E] shadow-[0_10px_24px_rgba(0,0,0,0.48)] hover:scale-[1.04] active:scale-95 transition-transform duration-200 cursor-pointer"
+                        title={
+                          showSymbolicFace
+                            ? `Afficher ${firstName}, égérie`
+                            : `Afficher l’Amazone ${entry.value}`
+                        }
+                        aria-label={
+                          showSymbolicFace
+                            ? `Afficher ${firstName}, égérie`
+                            : `Afficher l’Amazone ${entry.value}`
+                        }
                       >
-                        {firstName}
+                        {showSymbolicFace ? (
+                          <img
+                            src={amb.portraitUrl}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                          />
+                        ) : (
+                          <AmazoneHeroineArt value={entry.value} />
+                        )}
                       </button>
                     )}
-                    <p className="text-[11.5px] sm:text-xs text-white/85 font-medium truncate">
-                      {countryFlag} {countryName}
-                    </p>
                   </div>
                 ) : (
                   <div className="relative z-10 pt-2 space-y-0.5">
@@ -489,7 +515,8 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                       {entry.value}
                     </p>
                     <p className="font-heading text-xs sm:text-sm font-semibold text-white/95 truncate">
-                      {countryFlag} {amb && !showSymbolicFace ? firstName : countryName}
+                      {countryFlag}{' '}
+                      {amb && !showSymbolicFace ? `${firstName} · Égérie` : countryName}
                     </p>
                   </div>
                 )}
@@ -580,7 +607,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
               <div className="relative z-10 space-y-3">
                 <div className="pr-7 space-y-0.5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#003399]">
-                    {selectedInfoModal.amazone.value}
+                    Égérie · {selectedInfoModal.amazone.value}
                   </p>
                   <h3 className="font-heading text-lg font-bold text-stone-900 leading-tight">
                     {selectedInfoModal.ambassador.fullName}
@@ -696,18 +723,33 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                 <X className="w-3.5 h-3.5" />
               </button>
 
-              <div className="relative z-10 px-2">
+              <div className="relative z-10 px-2 space-y-3">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                  {selectedInfoModal.amazone.liberationStatus === 'LIBERATED'
+                    ? 'Amazone libérée'
+                    : 'Amazone à libérer'}
+                </p>
+
                 <h3 className="font-heading text-xl font-bold text-[#003399] tracking-tight">
                   {selectedInfoModal.combo.value}
                 </h3>
 
-                <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#E8B13A]/75 to-transparent mx-auto my-3.5" />
+                <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#E8B13A]/75 to-transparent mx-auto" />
 
                 <p className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-heading text-[13.5px] sm:text-[15px] font-semibold text-stone-800">
                   <span>{selectedInfoModal.combo.factorA}</span>
                   <span className="text-[#E8B13A] font-bold">×</span>
                   <span>{selectedInfoModal.combo.factorB}</span>
                 </p>
+
+                {selectedInfoModal.amazone.ambassador && (
+                  <p className="text-[11px] text-stone-500 pt-1">
+                    Égérie :{' '}
+                    <span className="font-semibold text-stone-800">
+                      {selectedInfoModal.amazone.ambassador.fullName.split(/\s+/)[0]}
+                    </span>
+                  </p>
+                )}
               </div>
             </div>
           )}
