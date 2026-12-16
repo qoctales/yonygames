@@ -1,35 +1,51 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Award,
-  CheckCircle2,
-  Compass,
-  ExternalLink,
-  Lock,
-  Repeat2,
+  Pause,
+  Play,
   Search,
-  Sprout,
-  UserCheck,
+  Share,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import {
+  AmazoneAmbassador,
   AmazoneCatalogEntry,
-  AmazoneDetail,
-  IndividualProfile,
   SacredSeed,
 } from '../../domain/types';
+import {
+  AmazoneValueCombination,
+  getAmazoneValueCombination,
+} from '../../data/yonyData';
 import { yonyRepository } from '../../domain/repository';
-import { useAuth } from '../../services/authContext';
 import { ViewScreen } from '../../types';
 import { ImmersiveCarousel3D } from './ImmersiveCarousel3D';
-import { ProfileSoloIcon } from '../YonywoodBrandIcons';
+import { IKIN_PALETTES, IkinSeedIcon } from './IkinSeeds';
+import { AmazoneHeroineArt, hasHeroineArtwork } from './AmazoneHeroineArt';
 import { celestialAudio } from '../../utils/celestialAudio';
+import { HeaderCenterPortal } from '../HeaderCenterPortal';
+import { VideoCardShareModal } from '../VideoCardShareModal';
+import { ElegantInfoIcon, VolteFaceIcon } from '../YonywoodBrandIcons';
 
 interface AmazonesCarouselScreenProps {
   onNavigate: (screen: ViewScreen) => void;
   initialAmazoneId?: string;
+  initialIndex?: number;
 }
 
 type AmazoneFilter = 'all' | 'LIBERATED' | 'PENDING';
+
+type InfoModalState =
+  | {
+      kind: 'ambassador';
+      amazone: AmazoneCatalogEntry;
+      ambassador: AmazoneAmbassador;
+    }
+  | {
+      kind: 'value';
+      amazone: AmazoneCatalogEntry;
+      combo: AmazoneValueCombination;
+    };
 
 const NATION_FLAGS: Record<string, string> = {
   benin: '🇧🇯',
@@ -51,40 +67,39 @@ const SacredSeedsRow: React.FC<{ seeds: SacredSeed[] }> = ({ seeds }) => {
     seeds && seeds.length === 4
       ? seeds
       : [
-          { id: 'terre' as const, label: 'Terre', unlocked: false },
-          { id: 'eau' as const, label: 'Eau', unlocked: false },
-          { id: 'feu' as const, label: 'Feu', unlocked: false },
-          { id: 'air' as const, label: 'Air', unlocked: false },
+          { id: 'feu' as const, label: 'Ikin de Feu', unlocked: false },
+          { id: 'terre' as const, label: 'Ikin de Terre', unlocked: false },
+          { id: 'air' as const, label: 'Ikin d’Air', unlocked: false },
+          { id: 'eau' as const, label: 'Ikin d’Eau', unlocked: false },
         ];
 
   return (
     <div
-      className="flex items-center gap-1"
-      aria-label="Quatre graines sacrées"
+      className="flex items-center gap-1.5"
+      aria-label="Quatre Ikin sacrés"
       onMouseDown={(e) => e.stopPropagation()}
       onTouchStart={(e) => e.stopPropagation()}
     >
-      {list.map((seed) => (
-        <span
-          key={seed.id}
-          title={
-            seed.unlocked
-              ? `Graine ${seed.label} · Libérée`
-              : `Graine ${seed.label} · Cadenas fermé`
-          }
-          className={`w-6 h-6 rounded-full flex items-center justify-center border transition-colors ${
-            seed.unlocked
-              ? 'bg-[#E8B13A] text-[#05102E] border-[#E8B13A] shadow-sm'
-              : 'bg-black/45 text-white/65 border-white/25'
-          }`}
-        >
-          {seed.unlocked ? (
-            <Sprout className="w-3 h-3" strokeWidth={2.1} />
-          ) : (
-            <Lock className="w-2.5 h-2.5" strokeWidth={2} />
-          )}
-        </span>
-      ))}
+      {list.map((seed) => {
+        const palette = IKIN_PALETTES[seed.id] || IKIN_PALETTES.terre;
+        const name = palette.name || seed.label;
+        return (
+          <span
+            key={seed.id}
+            title={
+              seed.unlocked
+                ? `${name} · Validé`
+                : `${name} · Non validé`
+            }
+            style={{
+              borderColor: seed.unlocked ? palette.base : '#FFFFFF',
+            }}
+            className="w-6.5 h-6.5 rounded-full flex items-center justify-center bg-white border-2 shadow-sm transition-all"
+          >
+            <IkinSeedIcon id={seed.id} unlocked={seed.unlocked} className="w-4 h-4" />
+          </span>
+        );
+      })}
     </div>
   );
 };
@@ -92,35 +107,40 @@ const SacredSeedsRow: React.FC<{ seeds: SacredSeed[] }> = ({ seeds }) => {
 export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
   onNavigate,
   initialAmazoneId,
+  initialIndex,
 }) => {
-  const { competitionActor } = useAuth();
   const [filter, setFilter] = useState<AmazoneFilter>('all');
   const [search, setSearch] = useState('');
   const [amazones, setAmazones] = useState<AmazoneCatalogEntry[]>([]);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(initialIndex ?? 0);
   const [loading, setLoading] = useState(true);
-  // Permet de jouer sur chaque carte entre l'ambassadrice et la valeur symbolique
+  // Bascule entre l'ambassadrice réelle et la super-héroïne masquée de la valeur
   const [flippedValueMap, setFlippedValueMap] = useState<Record<string, boolean>>({});
+  const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
 
-  const [selectedDetail, setSelectedDetail] = useState<AmazoneDetail | null>(null);
-  const [loadingDetail, setLoadingDetail] = useState(false);
+  const [selectedInfoModal, setSelectedInfoModal] = useState<InfoModalState | null>(null);
+  const [shareItem, setShareItem] = useState<{ title: string; id: string } | null>(null);
 
-  const [assignMode, setAssignMode] = useState(false);
-  const [availableProfiles, setAvailableProfiles] = useState<IndividualProfile[]>([]);
-  const [selectedProfileId, setSelectedProfileId] = useState('');
-  const [assignRoleStatement, setAssignRoleStatement] = useState('');
-  const [assignCommitment, setAssignCommitment] = useState('');
-  const [assigning, setAssigning] = useState(false);
-  const [assignError, setAssignError] = useState<string | null>(null);
+  useEffect(() => {
+    setPlayingVideoId(null);
+  }, [activeIndex]);
 
   const loadAmazones = async (status: AmazoneFilter, q: string) => {
     setLoading(true);
     try {
       const data = await yonyRepository.getAmazones(status, q);
-      setAmazones(data.items);
+      const completeItems = data.items.filter(
+        (a) => Boolean(a.ambassador) && hasHeroineArtwork(a.value)
+      );
+      setAmazones(completeItems);
       if (initialAmazoneId && q === '' && status === 'all') {
-        const idx = data.items.findIndex((a) => a.id === initialAmazoneId);
-        setActiveIndex(idx >= 0 ? idx : 0);
+        const idx = completeItems.findIndex((a) => a.id === initialAmazoneId);
+        setActiveIndex(idx >= 0 ? idx : initialIndex ?? 0);
+      } else if (typeof initialIndex === 'number' && q === '' && status === 'all') {
+        setActiveIndex(
+          completeItems.length > 0 ? Math.min(initialIndex, completeItems.length - 1) : 0
+        );
       } else {
         setActiveIndex(0);
       }
@@ -146,87 +166,18 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
     setFilter((prev) => (prev === target ? 'all' : target));
   };
 
-  const openDetailFiche = async (entry: AmazoneCatalogEntry) => {
-    celestialAudio.playOrbSelect();
-    setAssignMode(false);
-    setAssignError(null);
-    setLoadingDetail(true);
-    setSelectedDetail({
-      amazone: entry,
-      ambassador: entry.ambassador,
-      profile: null,
-      publications: [],
-      nation: null,
-    });
-    try {
-      const full = await yonyRepository.getAmazoneDetail(entry.id);
-      if (full) setSelectedDetail(full);
-    } catch {
-      // Garde l'aperçu local
-    } finally {
-      setLoadingDetail(false);
-    }
-  };
-
-  const canAppointAmbassador =
-    competitionActor?.status === 'ACTIVE' &&
-    selectedDetail &&
-    (competitionActor.role === 'ADMIN' ||
-      ((competitionActor.role === 'MODERATOR' || competitionActor.role === 'ANIMATOR') &&
-        competitionActor.nationId === selectedDetail.amazone.linkedNationId));
-
-  const openAssignForm = async () => {
-    setAssignMode(true);
-    setAssignError(null);
-    if (availableProfiles.length === 0) {
-      try {
-        const list = await yonyRepository.listProfiles();
-        setAvailableProfiles(list);
-        if (list[0]) setSelectedProfileId(list[0].id);
-      } catch {
-        setAvailableProfiles([]);
-      }
-    }
-  };
-
-  const handleAssignSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedDetail || !selectedProfileId) return;
-    setAssigning(true);
-    setAssignError(null);
-    try {
-      const updated = await yonyRepository.assignAmazoneAmbassador(
-        selectedDetail.amazone.number,
-        {
-          profileId: selectedProfileId,
-          projectOrCommitment: assignCommitment.trim() || undefined,
-          ambassadorRoleStatement: assignRoleStatement.trim() || undefined,
-        }
-      );
-      setSelectedDetail(updated);
-      setAssignMode(false);
-      setAssignCommitment('');
-      setAssignRoleStatement('');
-      await loadAmazones(filter, search);
-    } catch (err: any) {
-      setAssignError(err?.message || 'Nomination refusée.');
-    } finally {
-      setAssigning(false);
-    }
-  };
-
   return (
     <div className="w-full h-full max-h-full pb-20 sm:pb-24 pt-safe overflow-hidden flex flex-col justify-between bg-[#FFFFFF] text-[#1C1917] select-none">
-      {/* En-tête épuré : Uniquement Libérées / À libérer + Recherche sur la même ligne */}
-      <div className="shrink-0 w-full max-w-2xl mx-auto px-4 pt-1 pb-1.5 flex items-center justify-between gap-2 flex-nowrap">
-        <div className="flex items-center gap-1.5 shrink-0">
+      {/* Zone commune centrée dans le header : Libérées / À libérer + Recherche */}
+      <HeaderCenterPortal>
+        <div className="w-full max-w-[350px] bg-stone-100 border border-stone-200/90 rounded-2xl p-1 flex items-center gap-1 shadow-xs">
           <button
             type="button"
             onClick={() => toggleFilter('LIBERATED')}
-            className={`px-3 h-9 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`px-2.5 h-7.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               filter === 'LIBERATED'
-                ? 'bg-[#003399] text-white shadow-sm'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                ? 'bg-[#003399] text-white shadow-xs'
+                : 'text-stone-700 hover:bg-white/70'
             }`}
           >
             Libérées
@@ -234,40 +185,42 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
           <button
             type="button"
             onClick={() => toggleFilter('PENDING')}
-            className={`px-3 h-9 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+            className={`px-2.5 h-7.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               filter === 'PENDING'
-                ? 'bg-[#003399] text-white shadow-sm'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                ? 'bg-[#003399] text-white shadow-xs'
+                : 'text-stone-700 hover:bg-white/70'
             }`}
           >
             À libérer
           </button>
-        </div>
 
-        <div className="relative flex-1 min-w-0 max-w-[215px]">
-          <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => handleSearch(e.target.value)}
-            placeholder="Rechercher..."
-            aria-label="Rechercher une valeur ou une ambassadrice"
-            className="w-full h-9 pl-8 pr-7 rounded-xl bg-stone-100 border border-stone-200 focus:border-[#003399] focus:bg-white text-xs outline-none"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => handleSearch('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
-              aria-label="Effacer"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-      </div>
+          <div className="w-px h-4.5 bg-stone-200 mx-0.5 shrink-0" />
 
-      {/* Carrousel 3D fenêtré des Amazones */}
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => handleSearch(e.target.value)}
+              placeholder="Rechercher..."
+              aria-label="Rechercher une valeur ou une ambassadrice"
+              className="w-full h-7.5 pl-7.5 pr-6 rounded-xl bg-white/85 focus:bg-white text-xs text-stone-900 placeholder:text-stone-400 outline-none border border-transparent focus:border-[#003399]/30 transition-colors"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => handleSearch('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                aria-label="Effacer"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
+        </div>
+      </HeaderCenterPortal>
+
+      {/* Carrousel 3D fenêtré des Amazones (clic sur la carte centrale inactif, réservé aux futures vidéos) */}
       {loading && amazones.length === 0 ? (
         <div className="flex-1 flex items-center justify-center text-xs font-medium text-stone-500">
           Chargement des Amazones...
@@ -278,12 +231,9 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
           activeIndex={activeIndex}
           onChangeIndex={setActiveIndex}
           getKey={(a: AmazoneCatalogEntry) => a.id}
-          disabled={Boolean(selectedDetail)}
+          disabled={Boolean(selectedInfoModal) || Boolean(shareItem)}
           prevAriaLabel="Amazone précédente"
           nextAriaLabel="Amazone suivante"
-          onCenterClick={(entry) => {
-            void openDetailFiche(entry);
-          }}
           emptyState={
             <div className="text-center space-y-2">
               <p className="text-sm text-stone-600">Aucune Amazone correspondante.</p>
@@ -302,6 +252,9 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
           renderCard={(entry, { isCenter, diff }) => {
             const amb = entry.ambassador;
             const showSymbolicFace = !amb || Boolean(flippedValueMap[entry.id]);
+            const isThisPlaying = Boolean(
+              amb && isCenter && !showSymbolicFace && playingVideoId === entry.id
+            );
             const firstName = amb ? amb.fullName.split(/\s+/)[0] : '';
             const countryFlag = amb
               ? amb.countryFlag
@@ -310,30 +263,39 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
 
             return (
               <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-b from-[#003399] via-[#00246B] to-[#05102E] text-white">
-                {/* Jeu visuel entre portrait de l'ambassadrice et carte symbolique de la valeur */}
+                {/* Alternance entre l'ambassadrice réelle et la super-héroïne masquée incarnant la valeur */}
                 {!showSymbolicFace && amb ? (
                   <>
-                    <img
-                      src={amb.portraitUrl}
-                      alt={firstName}
-                      loading={Math.abs(diff) <= 1 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                    />
+                    {isThisPlaying ? (
+                      <video
+                        src="/sample.mp4"
+                        poster={amb.portraitUrl}
+                        autoPlay
+                        loop
+                        muted={isMuted}
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                      />
+                    ) : (
+                      <img
+                        src={amb.portraitUrl}
+                        alt={firstName}
+                        loading={Math.abs(diff) <= 1 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#05102E]/95 via-transparent to-[#05102E]/45 pointer-events-none" />
                   </>
                 ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-5">
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-[#E8B13A]/65 bg-[#002B80]/75 flex items-center justify-center shadow-inner p-3 text-center">
-                      <span className="font-heading text-base sm:text-lg font-bold tracking-wide text-[#E8B13A]">
-                        {entry.value}
-                      </span>
-                    </div>
-                  </div>
+                  <>
+                    <AmazoneHeroineArt value={entry.value} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#05102E]/92 via-transparent to-[#05102E]/35 pointer-events-none" />
+                  </>
                 )}
 
-                {/* Haut : 4 graines sacrées / cadenas + bascule valeur & icône profil */}
+                {/* Haut : 4 Ikin sacrés sur fond blanc + icône vidéo classique en haut à droite */}
                 <div
                   className="relative z-10 flex items-center justify-between gap-2"
                   onMouseDown={(e) => e.stopPropagation()}
@@ -341,31 +303,161 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                 >
                   <SacredSeedsRow seeds={entry.sacredSeeds} />
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    {amb && isCenter && (
+                  {amb && isCenter && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {isThisPlaying && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsMuted((m) => !m);
+                          }}
+                          className="w-8 h-8 rounded-full bg-black/55 hover:bg-[#003399] border border-white/25 text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                          aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
+                          title={isMuted ? 'Activer le son' : 'Couper le son'}
+                        >
+                          {isMuted ? (
+                            <VolumeX className="w-3.5 h-3.5" />
+                          ) : (
+                            <Volume2 className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      )}
+
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           celestialAudio.playOrbSelect();
+                          if (showSymbolicFace) {
+                            setFlippedValueMap((prev) => ({
+                              ...prev,
+                              [entry.id]: false,
+                            }));
+                            setPlayingVideoId(entry.id);
+                          } else {
+                            setPlayingVideoId((prev) =>
+                              prev === entry.id ? null : entry.id
+                            );
+                          }
+                        }}
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shadow-md border transition-colors cursor-pointer ${
+                          isThisPlaying
+                            ? 'bg-[#003399] text-[#E8B13A] border-[#E8B13A]'
+                            : 'bg-black/55 hover:bg-[#003399] border-white/25 text-white'
+                        }`}
+                        title={isThisPlaying ? 'Pause' : 'Lire la vidéo'}
+                        aria-label={isThisPlaying ? 'Mettre en pause' : 'Lire la vidéo'}
+                      >
+                        {isThisPlaying ? (
+                          <Pause className="w-3.5 h-3.5 fill-current" />
+                        ) : (
+                          <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Milieu droite vertical : Volte-face au-dessus + Information en dessous */}
+                {isCenter && (
+                  <div
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-2"
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onTouchStart={(e) => e.stopPropagation()}
+                  >
+                    {amb && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          celestialAudio.playOrbSelect();
+                          if (!showSymbolicFace) {
+                            setPlayingVideoId((prev) =>
+                              prev === entry.id ? null : prev
+                            );
+                          }
                           setFlippedValueMap((prev) => ({
                             ...prev,
                             [entry.id]: !prev[entry.id],
                           }));
                         }}
-                        className="w-8 h-8 rounded-full bg-black/50 hover:bg-[#003399] border border-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8.5 h-8.5 rounded-full bg-black/55 hover:bg-[#003399] border border-white/25 text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
                         title={
                           showSymbolicFace
                             ? `Voir ${firstName}`
-                            : `Voir la valeur ${entry.value}`
+                            : `Voir la super-héroïne ${entry.value}`
                         }
-                        aria-label="Basculer valeur et portrait"
+                        aria-label="Basculer entre visage réel et super-héroïne"
                       >
-                        <Repeat2 className="w-3.5 h-3.5" />
+                        <VolteFaceIcon className="w-4 h-4" />
                       </button>
                     )}
 
-                    {amb && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        celestialAudio.playOrbSelect();
+                        if (!showSymbolicFace && amb) {
+                          setSelectedInfoModal({
+                            kind: 'ambassador',
+                            amazone: entry,
+                            ambassador: amb,
+                          });
+                        } else {
+                          setSelectedInfoModal({
+                            kind: 'value',
+                            amazone: entry,
+                            combo: getAmazoneValueCombination(entry.value),
+                          });
+                        }
+                      }}
+                      className="w-8.5 h-8.5 rounded-full bg-black/55 hover:bg-[#003399] border border-white/25 text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                      title={
+                        !showSymbolicFace && amb
+                          ? `À propos de ${firstName}`
+                          : `En savoir plus sur la valeur ${entry.value}`
+                      }
+                      aria-label={
+                        !showSymbolicFace && amb
+                          ? `À propos de ${firstName}`
+                          : `En savoir plus sur la valeur ${entry.value}`
+                      }
+                    >
+                      <ElegantInfoIcon className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        celestialAudio.playOrbSelect();
+                        setShareItem({
+                          title: firstName ? `${entry.value} · ${firstName}` : entry.value,
+                          id: entry.id,
+                        });
+                      }}
+                      className="w-8.5 h-8.5 rounded-full bg-black/55 hover:bg-[#003399] border border-white/25 text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                      title="Partager"
+                      aria-label="Partager"
+                    >
+                      <Share className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+
+                {/* Bas ultra-épuré : Valeur, Prénom cliquable (sans icône), Drapeau + Pays */}
+                {isCenter ? (
+                  <div
+                    className="relative z-10 pt-3 space-y-1"
+                    onMouseDown={(e) => e.stopPropagation()}
+                    onTouchStart={(e) => e.stopPropagation()}
+                  >
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#E8B13A] font-semibold truncate">
+                      {entry.value}
+                    </p>
+                    {amb && !showSymbolicFace && (
                       <button
                         type="button"
                         onClick={(e) => {
@@ -374,30 +466,20 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                           onNavigate({
                             type: 'profile',
                             protagonistId: amb.profileId,
+                            returnTo: {
+                              type: 'amazones',
+                              initialAmazoneId: entry.id,
+                              initialIndex: activeIndex,
+                            },
                           });
                         }}
-                        className="w-8 h-8 rounded-full bg-white/95 hover:bg-[#E8B13A] text-[#003399] border border-white shadow-md flex items-center justify-center transition-colors cursor-pointer"
+                        className="block max-w-full text-left font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug truncate hover:text-[#E8B13A] transition-colors cursor-pointer"
                         title={`Ouvrir le profil de ${firstName}`}
-                        aria-label={`Ouvrir le profil de ${firstName}`}
                       >
-                        <ProfileSoloIcon className="w-4 h-4" strokeWidth={1.9} />
+                        {firstName}
                       </button>
                     )}
-                  </div>
-                </div>
-
-                {/* Bas ultra-épuré : Valeur simple, Prénom, Drapeau + Pays */}
-                {isCenter ? (
-                  <div className="relative z-10 pt-3 space-y-0.5">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#E8B13A] font-semibold">
-                      {entry.value}
-                    </p>
-                    {amb && (
-                      <h3 className="font-heading text-xl sm:text-2xl font-bold leading-tight truncate">
-                        {firstName}
-                      </h3>
-                    )}
-                    <p className="text-xs sm:text-[13px] text-white/90 font-medium truncate">
+                    <p className="text-[11.5px] sm:text-xs text-white/85 font-medium truncate">
                       {countryFlag} {countryName}
                     </p>
                   </div>
@@ -407,7 +489,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                       {entry.value}
                     </p>
                     <p className="font-heading text-xs sm:text-sm font-semibold text-white/95 truncate">
-                      {countryFlag} {amb ? firstName : countryName}
+                      {countryFlag} {amb && !showSymbolicFace ? firstName : countryName}
                     </p>
                   </div>
                 )}
@@ -417,255 +499,228 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
         />
       )}
 
-      {/* FICHE DÉTAILLÉE ÉPURÉE : VALEUR + 4 GRAINES SACRÉES + AMBASSADRICE */}
-      {selectedDetail && (
+      {/* MODALE CONTEXTUELLE LÉGÈRE (LARGEUR DE LA CARTE VIDÉO, SANS VOILE SOMBRE) */}
+      {selectedInfoModal && (
         <div
-          onClick={() => setSelectedDetail(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75"
+          onClick={() => setSelectedInfoModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-transparent"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[88dvh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-stone-200 text-stone-900"
-          >
-            <div className="sticky top-0 z-10 bg-white/95 border-b border-stone-100 px-5 py-4 flex items-start justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#003399]">
-                  {selectedDetail.amazone.value}
-                </p>
-                <h3 className="font-heading text-lg sm:text-xl font-bold text-stone-900 mt-0.5">
-                  {selectedDetail.ambassador
-                    ? selectedDetail.ambassador.fullName.split(/\s+/)[0]
-                    : selectedDetail.amazone.linkedNationName}
-                </h3>
-              </div>
+          {selectedInfoModal.kind === 'ambassador' ? (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative overflow-hidden w-[min(calc(100vw-64px),290px)] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] bg-white rounded-3xl shadow-[0_18px_48px_rgba(15,23,42,0.24)] border border-stone-200 p-5 text-stone-900"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 120"
+                className="pointer-events-none absolute top-0 left-0 w-20 h-20 z-0"
+              >
+                <defs>
+                  <linearGradient id="ambModalTopWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#F5D99B" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#E6EFFB" stopOpacity="0.06" />
+                  </linearGradient>
+                  <linearGradient id="ambModalTopBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#9FC5F2" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#DCEBFB" stopOpacity="0.12" />
+                  </linearGradient>
+                </defs>
+                <path d="M 0,0 L 70,0 C 56,40 32,64 0,76 Z" fill="url(#ambModalTopWarm)" />
+                <path
+                  d="M 70,0 L 92,0 C 74,50 44,78 0,96 L 0,76 C 32,64 56,40 70,0 Z"
+                  fill="url(#ambModalTopBlue)"
+                />
+                <path
+                  d="M 92,0 C 74,50 44,78 0,96"
+                  fill="none"
+                  stroke="#9CC0EE"
+                  strokeOpacity="0.26"
+                  strokeWidth="1.2"
+                />
+              </svg>
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 120"
+                className="pointer-events-none absolute bottom-0 right-0 w-20 h-20 z-0"
+              >
+                <defs>
+                  <linearGradient id="ambModalBotWarm" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor="#F5D99B" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#E6EFFB" stopOpacity="0.06" />
+                  </linearGradient>
+                  <linearGradient id="ambModalBotBlue" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor="#9FC5F2" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#DCEBFB" stopOpacity="0.12" />
+                  </linearGradient>
+                </defs>
+                <path d="M 120,120 L 50,120 C 64,80 88,56 120,44 Z" fill="url(#ambModalBotWarm)" />
+                <path
+                  d="M 50,120 L 28,120 C 46,70 76,42 120,24 L 120,44 C 88,56 64,80 50,120 Z"
+                  fill="url(#ambModalBotBlue)"
+                />
+                <path
+                  d="M 28,120 C 46,70 76,42 120,24"
+                  fill="none"
+                  stroke="#9CC0EE"
+                  strokeOpacity="0.26"
+                  strokeWidth="1.2"
+                />
+              </svg>
+
               <button
                 type="button"
-                onClick={() => setSelectedDetail(null)}
-                className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center shrink-0 cursor-pointer"
+                onClick={() => setSelectedInfoModal(null)}
+                className="relative z-20 float-right -mt-1 -mr-1 w-7 h-7 rounded-full bg-stone-100/90 hover:bg-stone-200 text-stone-600 flex items-center justify-center cursor-pointer"
                 aria-label="Fermer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
-            </div>
 
-            <div className="p-5 space-y-4">
-              {loadingDetail && (
-                <p className="text-[11px] text-stone-400">Mise à jour...</p>
-              )}
+              <div className="relative z-10 space-y-3">
+                <div className="pr-7 space-y-0.5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#003399]">
+                    {selectedInfoModal.amazone.value}
+                  </p>
+                  <h3 className="font-heading text-lg font-bold text-stone-900 leading-tight">
+                    {selectedInfoModal.ambassador.fullName}
+                  </h3>
+                  <p className="text-xs text-stone-500 font-medium">
+                    {selectedInfoModal.ambassador.countryFlag}{' '}
+                    {selectedInfoModal.ambassador.countryName}
+                  </p>
+                </div>
 
-              {/* Les 4 graines sacrées / cadenas */}
-              <div className="p-3.5 rounded-2xl bg-[#003399] text-white space-y-2.5">
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-[#E8B13A] uppercase tracking-wider text-[10.5px]">
-                    Quatre graines sacrées
-                  </span>
-                  <span className="text-white/85">
-                    {(selectedDetail.amazone.sacredSeeds || []).filter((s) => s.unlocked).length} / 4
-                  </span>
+                <p className="text-xs text-stone-700 leading-relaxed">
+                  {selectedInfoModal.ambassador.shortBio}
+                </p>
+
+                <div className="p-2.5 rounded-2xl bg-[#FAF7F2]/90 border border-stone-200/80">
+                  <p className="text-[11px] italic text-stone-700 leading-snug">
+                    « {selectedInfoModal.ambassador.ambassadorRoleStatement ||
+                      selectedInfoModal.ambassador.projectOrCommitment} »
+                  </p>
                 </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {(selectedDetail.amazone.sacredSeeds || []).map((seed) => (
-                    <div
-                      key={seed.id}
-                      className={`p-2 rounded-xl flex flex-col items-center gap-1 border text-center ${
-                        seed.unlocked
-                          ? 'bg-[#E8B13A] text-[#05102E] border-[#E8B13A]'
-                          : 'bg-white/10 text-white/75 border-white/20'
-                      }`}
-                    >
-                      {seed.unlocked ? (
-                        <Sprout className="w-4 h-4" />
-                      ) : (
-                        <Lock className="w-3.5 h-3.5" />
-                      )}
-                      <span className="text-[10.5px] font-semibold">{seed.label}</span>
-                    </div>
-                  ))}
-                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const profileId = selectedInfoModal.ambassador.profileId;
+                    const amazoneId = selectedInfoModal.amazone.id;
+                    setSelectedInfoModal(null);
+                    onNavigate({
+                      type: 'profile',
+                      protagonistId: profileId,
+                      returnTo: {
+                        type: 'amazones',
+                        initialAmazoneId: amazoneId,
+                        initialIndex: activeIndex,
+                      },
+                    });
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-[#003399] hover:bg-[#002673] text-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Voir son profil
+                </button>
               </div>
-
-              {selectedDetail.ambassador ? (
-                <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
-                    <div className="w-28 sm:w-32 aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#E8B13A] shadow-md shrink-0 bg-stone-100">
-                      <img
-                        src={selectedDetail.ambassador.portraitUrl}
-                        alt={selectedDetail.ambassador.fullName}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex-1 space-y-2 text-center sm:text-left">
-                      <p className="text-xs font-semibold text-[#003399]">
-                        {selectedDetail.ambassador.countryFlag}{' '}
-                        {selectedDetail.ambassador.countryName}
-                      </p>
-                      <p className="text-xs sm:text-[13px] text-stone-700 leading-relaxed">
-                        {selectedDetail.ambassador.shortBio}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAF9] border border-stone-200 space-y-2">
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#003399] flex items-center gap-1.5">
-                      <Award className="w-3.5 h-3.5 text-[#E8B13A]" />
-                      <span>Parcours & Réalisations</span>
-                    </h4>
-                    <ul className="space-y-1.5 text-xs text-stone-700">
-                      {selectedDetail.ambassador.parcoursAndAchievements.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#003399] shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-2xl bg-[#FAFAF9] border border-stone-200 space-y-1">
-                      <h4 className="text-[10.5px] font-bold uppercase tracking-wider text-[#003399] flex items-center gap-1">
-                        <Compass className="w-3.5 h-3.5 text-[#E8B13A]" />
-                        <span>Engagement</span>
-                      </h4>
-                      <p className="text-xs text-stone-700 leading-relaxed">
-                        {selectedDetail.ambassador.projectOrCommitment}
-                      </p>
-                    </div>
-
-                    <div className="p-3.5 rounded-2xl bg-[#003399]/5 border border-[#003399]/20 space-y-1">
-                      <h4 className="text-[10.5px] font-bold uppercase tracking-wider text-[#003399] flex items-center gap-1">
-                        <UserCheck className="w-3.5 h-3.5 text-[#E8B13A]" />
-                        <span>Rôle</span>
-                      </h4>
-                      <p className="text-xs text-stone-700 leading-relaxed">
-                        {selectedDetail.ambassador.ambassadorRoleStatement}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nationId = selectedDetail.ambassador!.countryId;
-                        setSelectedDetail(null);
-                        onNavigate({ type: 'nation_profile', nationId });
-                      }}
-                      className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold cursor-pointer"
-                    >
-                      {selectedDetail.ambassador.countryFlag}{' '}
-                      {selectedDetail.ambassador.countryName}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const profileId = selectedDetail.ambassador!.profileId;
-                        setSelectedDetail(null);
-                        onNavigate({ type: 'profile', protagonistId: profileId });
-                      }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#003399] hover:bg-[#002673] text-white text-xs font-semibold cursor-pointer"
-                    >
-                      <span>Voir le profil</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-3.5">
-                  <div className="p-3.5 rounded-2xl bg-[#FAFAF9] border border-stone-200 space-y-1.5">
-                    <p className="text-xs text-stone-700 leading-relaxed">
-                      {selectedDetail.amazone.meaningInGames}
-                    </p>
-                  </div>
-
-                  {canAppointAmbassador && !assignMode && (
-                    <button
-                      type="button"
-                      onClick={() => void openAssignForm()}
-                      className="w-full py-2.5 rounded-xl bg-[#003399] hover:bg-[#002673] text-white text-xs font-semibold cursor-pointer"
-                    >
-                      Désigner une ambassadrice
-                    </button>
-                  )}
-
-                  {canAppointAmbassador && assignMode && (
-                    <form
-                      onSubmit={handleAssignSubmit}
-                      className="p-3.5 rounded-2xl bg-[#FAFAF9] border border-stone-200 space-y-2.5"
-                    >
-                      <p className="text-xs font-semibold text-[#003399]">
-                        Nommer une ambassadrice
-                      </p>
-                      {assignError && <p className="text-xs text-red-600">{assignError}</p>}
-                      <select
-                        value={selectedProfileId}
-                        onChange={(e) => setSelectedProfileId(e.target.value)}
-                        className="w-full h-9 px-2.5 rounded-xl bg-white border border-stone-300 text-xs"
-                        required
-                      >
-                        {availableProfiles.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.countryFlag} {p.name} ({p.countryName})
-                          </option>
-                        ))}
-                      </select>
-                      <input
-                        type="text"
-                        value={assignCommitment}
-                        onChange={(e) => setAssignCommitment(e.target.value)}
-                        placeholder="Engagement (optionnel)"
-                        className="w-full h-9 px-3 rounded-xl bg-white border border-stone-300 text-xs"
-                      />
-                      <input
-                        type="text"
-                        value={assignRoleStatement}
-                        onChange={(e) => setAssignRoleStatement(e.target.value)}
-                        placeholder="Rôle (optionnel)"
-                        className="w-full h-9 px-3 rounded-xl bg-white border border-stone-300 text-xs"
-                      />
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setAssignMode(false)}
-                          className="px-3 py-1.5 rounded-xl bg-stone-200 text-stone-700 text-xs font-semibold cursor-pointer"
-                        >
-                          Annuler
-                        </button>
-                        <button
-                          type="submit"
-                          disabled={assigning}
-                          className="px-3.5 py-1.5 rounded-xl bg-[#003399] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
-                        >
-                          {assigning ? 'Enregistrement...' : 'Confirmer'}
-                        </button>
-                      </div>
-                    </form>
-                  )}
-
-                  <div className="flex items-center justify-between pt-2 border-t border-stone-100 text-xs">
-                    <span className="font-semibold text-[#003399]">
-                      {NATION_FLAGS[selectedDetail.amazone.linkedNationId] || ''}{' '}
-                      {selectedDetail.amazone.linkedNationName}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nId = selectedDetail.amazone.linkedNationId;
-                        setSelectedDetail(null);
-                        onNavigate({ type: 'nation_profile', nationId: nId });
-                      }}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#003399] text-white font-semibold cursor-pointer"
-                    >
-                      Voir la nation
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
-          </div>
+          ) : (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative overflow-hidden w-[min(calc(100vw-64px),290px)] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] bg-white rounded-3xl shadow-[0_18px_48px_rgba(15,23,42,0.24)] border border-stone-200 px-5 py-6 text-center text-stone-900"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 120"
+                className="pointer-events-none absolute top-0 left-0 w-20 h-20 z-0"
+              >
+                <defs>
+                  <linearGradient id="valModalTopWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#F5D99B" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#E6EFFB" stopOpacity="0.06" />
+                  </linearGradient>
+                  <linearGradient id="valModalTopBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#9FC5F2" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#DCEBFB" stopOpacity="0.14" />
+                  </linearGradient>
+                </defs>
+                <path d="M 0,0 L 70,0 C 56,40 32,64 0,76 Z" fill="url(#valModalTopWarm)" />
+                <path
+                  d="M 70,0 L 92,0 C 74,50 44,78 0,96 L 0,76 C 32,64 56,40 70,0 Z"
+                  fill="url(#valModalTopBlue)"
+                />
+                <path
+                  d="M 92,0 C 74,50 44,78 0,96"
+                  fill="none"
+                  stroke="#9CC0EE"
+                  strokeOpacity="0.28"
+                  strokeWidth="1.2"
+                />
+              </svg>
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 120"
+                className="pointer-events-none absolute bottom-0 right-0 w-20 h-20 z-0"
+              >
+                <defs>
+                  <linearGradient id="valModalBotWarm" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor="#F5D99B" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#E6EFFB" stopOpacity="0.06" />
+                  </linearGradient>
+                  <linearGradient id="valModalBotBlue" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor="#9FC5F2" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#DCEBFB" stopOpacity="0.14" />
+                  </linearGradient>
+                </defs>
+                <path d="M 120,120 L 50,120 C 64,80 88,56 120,44 Z" fill="url(#valModalBotWarm)" />
+                <path
+                  d="M 50,120 L 28,120 C 46,70 76,42 120,24 L 120,44 C 88,56 64,80 50,120 Z"
+                  fill="url(#valModalBotBlue)"
+                />
+                <path
+                  d="M 28,120 C 46,70 76,42 120,24"
+                  fill="none"
+                  stroke="#9CC0EE"
+                  strokeOpacity="0.28"
+                  strokeWidth="1.2"
+                />
+              </svg>
+
+              <button
+                type="button"
+                onClick={() => setSelectedInfoModal(null)}
+                className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full bg-stone-100/90 hover:bg-stone-200 text-stone-600 flex items-center justify-center cursor-pointer"
+                aria-label="Fermer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+
+              <div className="relative z-10 px-2">
+                <h3 className="font-heading text-xl font-bold text-[#003399] tracking-tight">
+                  {selectedInfoModal.combo.value}
+                </h3>
+
+                <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#E8B13A]/75 to-transparent mx-auto my-3.5" />
+
+                <p className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-heading text-[13.5px] sm:text-[15px] font-semibold text-stone-800">
+                  <span>{selectedInfoModal.combo.factorA}</span>
+                  <span className="text-[#E8B13A] font-bold">×</span>
+                  <span>{selectedInfoModal.combo.factorB}</span>
+                </p>
+              </div>
+            </div>
+          )}
         </div>
+      )}
+
+      {shareItem && (
+        <VideoCardShareModal
+          isOpen={Boolean(shareItem)}
+          onClose={() => setShareItem(null)}
+          videoTitle={shareItem.title}
+          videoId={shareItem.id}
+        />
       )}
     </div>
   );

@@ -3,6 +3,7 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Pause,
+  Play,
   Volume2,
   VolumeX,
   DoorOpen,
@@ -17,7 +18,6 @@ import {
 import { ViewScreen } from '../types';
 import { STUDIO_PILLARS, StudioPillar, StudioPillarItem } from '../data/studioPillarsData';
 import { DOCUMENTARIES } from '../data/mockData';
-import { TvPlayerIcon } from './YonywoodBrandIcons';
 import { celestialAudio } from '../utils/celestialAudio';
 import { useAuth } from '../services/authContext';
 import { saveUserVideoSubmission } from '../utils/userVideoService';
@@ -1332,7 +1332,7 @@ export const SubmitStoryScreen: React.FC<SubmitStoryScreenProps> = ({
                       {duoPreviewVideo === 'upload' ? (
                         <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white" />
                       ) : (
-                        <TvPlayerIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" strokeWidth={1.7} />
+                        <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white ml-0.5" />
                       )}
                     </button>
                   </div>
@@ -1418,7 +1418,7 @@ export const SubmitStoryScreen: React.FC<SubmitStoryScreenProps> = ({
                       {duoPreviewVideo === 'expert' ? (
                         <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white" />
                       ) : (
-                        <TvPlayerIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" strokeWidth={1.7} />
+                        <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white ml-0.5" />
                       )}
                     </button>
                   </div>
@@ -1579,7 +1579,7 @@ export const SubmitStoryScreen: React.FC<SubmitStoryScreenProps> = ({
                               {isPlaying ? (
                                 <Pause className="w-3.5 h-3.5 fill-white text-white" />
                               ) : (
-                                <TvPlayerIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform" strokeWidth={1.7} />
+                                <Play className="w-3.5 h-3.5 fill-white text-white ml-0.5" />
                               )}
                             </button>
                           </div>
@@ -1845,7 +1845,7 @@ export const SubmitStoryScreen: React.FC<SubmitStoryScreenProps> = ({
                           {isPlaying ? (
                             <Pause className="w-3.5 h-3.5 fill-white text-white" />
                           ) : (
-                            <TvPlayerIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white transition-transform" strokeWidth={1.7} />
+                            <Play className="w-3.5 h-3.5 fill-white text-white ml-0.5" />
                           )}
                         </button>
                       </div>

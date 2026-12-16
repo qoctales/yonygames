@@ -718,13 +718,13 @@ export interface UserProjectContribution {
 export type ViewScreen = 
   | { type: 'nations'; mode?: 'random' | 'ranking'; selectedNationId?: string }
   | { type: 'ranking' }
-  | { type: 'amazones'; initialAmazoneId?: string }
-  | { type: 'nation_profile'; nationId: string; initialSpace?: 'delegation' | 'culture' | 'sponsors' | 'projets' }
-  | { type: 'organization_profile'; organizationId: string; returnToNationId?: string }
+  | { type: 'amazones'; initialAmazoneId?: string; initialIndex?: number; returnTo?: ViewScreen }
+  | { type: 'nation_profile'; nationId: string; initialSpace?: 'delegation' | 'culture' | 'sponsors' | 'projets'; initialIndex?: number; returnTo?: ViewScreen }
+  | { type: 'organization_profile'; organizationId: string; returnToNationId?: string; returnTo?: ViewScreen }
   | { type: 'landing' }
   | { type: 'home' }
   | { type: 'matrix_view' }
-  | { type: 'duo_feed'; selectedDocId?: string; currentDuoIndex?: number }
+  | { type: 'duo_feed'; selectedDocId?: string; currentDuoIndex?: number; initialSlideIndex?: 0 | 1 | 2 }
   | { type: 'enterprise'; selectedCompanyId?: string }
   | { type: 'focus'; selectedTopicId?: string; selectedCompanyId?: string }
   | { 
@@ -749,6 +749,7 @@ export type ViewScreen =
   | { 
       type: 'protagonist_profile'; 
       protagonistId: string; 
+      returnTo?: ViewScreen;
       returnToDuoId?: string; 
       returnToDuoIndex?: number; 
       returnToDocId?: string; 
@@ -769,12 +770,14 @@ export type ViewScreen =
   | { 
       type: 'profile'; 
       protagonistId?: string;
+      returnTo?: ViewScreen;
       returnToDuoId?: string; 
       returnToDuoIndex?: number; 
       returnToDocId?: string; 
       returnToProtagonistId?: string; 
       initialModal?: 'orders' | 'contributions';
     }
+  | { type: 'notifications'; returnTo?: ViewScreen }
   | { type: 'settings'; returnTo?: 'profile' | 'duo_feed' }
   | { type: 'portfolio'; returnToDuoId?: string; returnToDuoIndex?: number; returnToDocId?: string }
   | { type: 'transactions'; initialTab?: 'achats' | 'projets' | 'parts'; returnToDuoId?: string; returnToDuoIndex?: number; returnToDocId?: string }

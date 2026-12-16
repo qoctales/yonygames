@@ -4,6 +4,7 @@ import {
   AuthenticatedSession,
   CanonicalPublication,
   CompetitionDuo,
+  CompetitionNotification,
   DelegationOverview,
   IndividualProfile,
   MemberStatus,
@@ -70,6 +71,7 @@ export interface CompetitionRepository {
   createPublication(input: CreatePublicationInput): Promise<CanonicalPublication>;
   moderatePublication(pubId: string, status: PublicationStatus): Promise<CanonicalPublication>;
   updateMemberStatus(profileId: string, status: MemberStatus): Promise<IndividualProfile>;
+  getNotifications(): Promise<CompetitionNotification[]>;
 }
 
 /**
@@ -251,6 +253,13 @@ export class ApiCompetitionRepository implements CompetitionRepository {
       }
     );
     return data.profile;
+  }
+
+  async getNotifications(): Promise<CompetitionNotification[]> {
+    const data = await apiFetch<{ notifications: CompetitionNotification[] }>(
+      '/api/yony/notifications'
+    );
+    return data.notifications;
   }
 
   async getDemoAccounts(): Promise<DemoAccountOption[]> {

@@ -1143,5 +1143,115 @@ export const DoorArchIcon: React.FC<IconProps> = ({
   );
 };
 
+/**
+ * DuosIntersectingCirclesIcon:
+ * Symbole épuré « Duos » : deux cercles qui s'entrecroisent,
+ * incarnant la rencontre et le dialogue entre deux cultures.
+ */
+export const DuosIntersectingCirclesIcon: React.FC<IconProps> = ({
+  className = 'w-5 h-5',
+  strokeWidth = 1.75,
+}) => {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="9.25" cy="12" r="5.75" />
+      <circle cx="14.75" cy="12" r="5.75" />
+    </svg>
+  );
+};
 
+/**
+ * DuoSplitEggIcon:
+ * Symbole « Duos » : un œuf séparé par une cassure nette et droite
+ * en deux moitiés face à face, prêtes à se réunir.
+ * Proportions pleines (y: 3..21, x: 3.4..20.6) harmonisées avec Globe2 et Crown.
+ */
+export const DuoSplitEggIcon: React.FC<IconProps> = ({
+  className = 'w-5 h-5',
+  strokeWidth = 1.75,
+}) => {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Moitié gauche de l'œuf avec cassure droite et nette */}
+      <path d="M 10.2 3 C 5.6 3.5, 3.4 9.0, 3.4 13.8 C 3.4 18.3, 6.3 21, 10.2 21 L 10.2 3 Z" />
+      {/* Moitié droite de l'œuf avec cassure droite et nette */}
+      <path d="M 13.8 3 C 18.4 3.5, 20.6 9.0, 20.6 13.8 C 20.6 18.3, 17.7 21, 13.8 21 L 13.8 3 Z" />
+    </svg>
+  );
+};
+
+/**
+ * VolteFaceIcon:
+ * Symbole épuré de retournement / double visage : deux arcs circulaires fluides
+ * et symétriques terminés par de fines pointes ouvertes.
+ */
+export const VolteFaceIcon: React.FC<IconProps> = ({
+  className = 'w-4 h-4',
+  strokeWidth = 1.65,
+}) => {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Arc supérieur fluide */}
+      <path d="M 5.0 10.12 A 7.25 7.25 0 0 1 18.72 9.28" />
+      <path d="M 19.75 6.46 L 18.72 9.28 L 16.02 7.96" />
+      {/* Arc inférieur symétrique */}
+      <path d="M 19.0 13.88 A 7.25 7.25 0 0 1 5.28 14.72" />
+      <path d="M 4.25 17.54 L 5.28 14.72 L 7.98 16.04" />
+    </svg>
+  );
+};
+
+/**
+ * ElegantInfoIcon:
+ * Symbole « Information » éditorial sans double cercle redondant :
+ * un « i » fin aux proportions classiques, idéal au cœur d'un bouton circulaire.
+ */
+export const ElegantInfoIcon: React.FC<IconProps> = ({
+  className = 'w-4 h-4',
+  strokeWidth = 1.65,
+}) => {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="5.6" r="1.15" fill="currentColor" stroke="none" />
+      <path d="M 9.8 10.2 C 10.7 10.2, 11.4 9.9, 12 9.6 L 12 18.4" />
+      <path d="M 9.3 18.4 L 14.7 18.4" />
+    </svg>
+  );
+};
 

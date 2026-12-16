@@ -45,7 +45,7 @@ export const ThematicStoryModal: React.FC<ThematicStoryModalProps> = ({
         onClick={onClose}
       >
         <div 
-          className="relative w-full max-w-[340px] sm:max-w-[360px] h-[min(600px,calc(100dvh-40px))] aspect-[9/16] bg-[#12110F] text-white rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between border border-stone-800"
+          className="relative w-[min(calc(100vw-64px),290px)] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] h-[min(600px,calc(100dvh-40px))] aspect-[9/16] bg-[#12110F] text-white rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between border border-stone-800"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header épuré sans timing chiffré */}

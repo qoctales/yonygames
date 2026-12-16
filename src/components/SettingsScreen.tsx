@@ -43,32 +43,77 @@ import {
 interface SettingsScreenProps {
   onNavigate: (screen: ViewScreen) => void;
   returnTo?: 'profile' | 'duo_feed';
-  selectedDocFilter: string[];
-  onUpdateDocFilter: (filter: string[]) => void;
+  selectedDocFilter?: string[];
+  onUpdateDocFilter?: (filter: string[]) => void;
   language: string;
   onUpdateLanguage: (lang: string) => void;
 }
 
-type SettingsTab = 'identity' | 'videos' | 'shares' | 'series' | 'messages' | 'security';
+type SettingsTab = 'preferences' | 'identity' | 'videos' | 'shares' | 'series' | 'messages' | 'security';
 
 const SHOW_FINANCIAL_SETTINGS = false;
+
+const NAV_PREFS_STORAGE_KEY = 'yony_nav_preferences';
+
+interface NavPreferences {
+  preferredRegions: string[];
+  preferredSpaces: string[];
+}
+
+const REGION_OPTIONS = [
+  'Afrique de l’Ouest',
+  'Afrique Centrale',
+  'Afrique de l’Est',
+  'Europe',
+  'Amériques',
+  'Asie',
+];
+
+const SPACE_OPTIONS = [
+  { id: 'delegation', label: 'Délégations' },
+  { id: 'culture', label: 'Culture' },
+  { id: 'sponsors', label: 'Sponsors' },
+  { id: 'projets', label: 'Projets' },
+];
+
+const LANGUAGE_OPTIONS = [
+  { code: 'fr', label: 'Français', native: 'Français' },
+  { code: 'en', label: 'English', native: 'English' },
+  { code: 'es', label: 'Español', native: 'Español' },
+  { code: 'pt', label: 'Português', native: 'Português' },
+];
 
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onNavigate,
   returnTo = 'profile',
-  selectedDocFilter,
-  onUpdateDocFilter,
+  selectedDocFilter = [],
+  onUpdateDocFilter = (_filter: string[]) => {},
   language,
   onUpdateLanguage
 }) => {
   const { currentUser, updateProfile, logout } = useAuth();
 
-  // Onglet actif : Identité & Compte par défaut
-  const [activeTab, setActiveTab] = useState<SettingsTab>('identity');
+  // Onglet actif : Préférences & Langue par défaut
+  const [activeTab, setActiveTab] = useState<SettingsTab>('preferences');
+  const [navPrefs, setNavPrefs] = useState<NavPreferences>(() => {
+    try {
+      const raw = localStorage.getItem(NAV_PREFS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          preferredRegions: Array.isArray(parsed.preferredRegions) ? parsed.preferredRegions : [],
+          preferredSpaces: Array.isArray(parsed.preferredSpaces) ? parsed.preferredSpaces : [],
+        };
+      }
+    } catch {
+      // ignore
+    }
+    return { preferredRegions: [], preferredSpaces: [] };
+  });
 
   useEffect(() => {
     if (!SHOW_FINANCIAL_SETTINGS && activeTab === 'shares') {
-      setActiveTab('identity');
+      setActiveTab('preferences');
     }
   }, [activeTab]);
 
@@ -158,7 +203,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const sharesDividends = currentUser?.sharesEstimatedDividends ?? 142500;
 
   return (
-    <div className="h-[100dvh] max-h-[100dvh] w-full bg-[#FAF7F2] text-[#1C1917] flex flex-col font-sans select-none overflow-hidden">
+    <div className="h-[100dvh] max-h-[100dvh] w-full bg-[#FFFFFF] text-[#1C1917] flex flex-col font-sans select-none overflow-hidden">
       
       {/* 1. BARRE SUPÉRIEURE ÉPURÉE */}
       <header className="shrink-0 h-14 sm:h-16 px-4 sm:px-8 border-b border-stone-200/80 bg-white/95 flex items-center justify-between z-30">
@@ -213,6 +258,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       {/* 2. NAVIGATION D'ONGLETS HORIZONTALE */}
       <div className="shrink-0 bg-white border-b border-stone-200 px-4 sm:px-8 flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none z-20">
         {[
+          { id: 'preferences', label: 'Langue & Navigation', icon: Globe },
           { id: 'identity', label: 'Identité', icon: User },
           { id: 'videos', label: 'Mes Vidéos', count: userVideos.length, icon: Video },
           { id: 'shares', label: 'Mes Parts & Coproduction', count: sharesCount, icon: Coins },
@@ -228,7 +274,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               onClick={() => setActiveTab(tab.id as SettingsTab)}
               className={`py-3 px-3 sm:px-4 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'border-[#A2482B] text-[#A2482B]'
+                  ? 'border-[#003399] text-[#003399]'
                   : 'border-transparent text-stone-500 hover:text-stone-800'
               }`}
             >
@@ -236,7 +282,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <span>{tab.label}</span>
               {typeof tab.count === 'number' && (
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                  isActive ? 'bg-[#A2482B]/15 text-[#A2482B]' : 'bg-stone-100 text-stone-600'
+                  isActive ? 'bg-[#003399]/10 text-[#003399]' : 'bg-stone-100 text-stone-600'
                 }`}>
                   {tab.count}
                 </span>
@@ -248,6 +294,133 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
       {/* 3. CORPS DU CONTENU */}
       <main className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 py-5 sm:py-7 max-w-5xl mx-auto w-full">
+
+        {/* ========================================================================= */}
+        {/* ONGLET 0 : LANGUE & CRITÈRES DE NAVIGATION (PHASE 2)                      */}
+        {/* ========================================================================= */}
+        {activeTab === 'preferences' && (
+          <div className="space-y-6 animate-in fade-in duration-150">
+            <div className="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200/90 shadow-xs space-y-6">
+              <div>
+                <h2 className="text-base font-bold text-[#003399] font-serif">
+                  Langue de l’application
+                </h2>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  Choisissez la langue d’affichage préférée pour votre navigation et vos traductions.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {LANGUAGE_OPTIONS.map((opt) => {
+                  const selected = language === opt.code;
+                  return (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      onClick={() => {
+                        onUpdateLanguage(opt.code);
+                        localStorage.setItem('yony_language', opt.code);
+                        showToast(`Langue enregistrée : ${opt.label}`);
+                      }}
+                      className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between ${
+                        selected
+                          ? 'border-[#003399] bg-[#003399]/5 ring-1 ring-[#003399]'
+                          : 'border-stone-200 hover:border-stone-300 bg-stone-50/60'
+                      }`}
+                    >
+                      <div>
+                        <p className="text-xs font-bold text-stone-900">{opt.native}</p>
+                        <p className="text-[10px] text-stone-500 uppercase">{opt.code}</p>
+                      </div>
+                      {selected && (
+                        <span className="w-5 h-5 rounded-full bg-[#003399] text-white flex items-center justify-center shrink-0">
+                          <Check className="w-3 h-3 stroke-[3]" />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pt-4 border-t border-stone-100 space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-stone-900 font-serif">
+                    Critères de navigation personnalisée
+                  </h3>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    Affinez vos préférences par régions et univers pour préparer votre parcours sur mesure.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                    Régions prioritaires
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {REGION_OPTIONS.map((region) => {
+                      const active = navPrefs.preferredRegions.includes(region);
+                      return (
+                        <button
+                          key={region}
+                          type="button"
+                          onClick={() => {
+                            const nextRegions = active
+                              ? navPrefs.preferredRegions.filter((r) => r !== region)
+                              : [...navPrefs.preferredRegions, region];
+                            const next = { ...navPrefs, preferredRegions: nextRegions };
+                            setNavPrefs(next);
+                            localStorage.setItem(NAV_PREFS_STORAGE_KEY, JSON.stringify(next));
+                            showToast('Critères de navigation mis à jour.');
+                          }}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#003399] text-white border-[#003399]'
+                              : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                          }`}
+                        >
+                          {region}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                    Univers favoris
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {SPACE_OPTIONS.map((space) => {
+                      const active = navPrefs.preferredSpaces.includes(space.id);
+                      return (
+                        <button
+                          key={space.id}
+                          type="button"
+                          onClick={() => {
+                            const nextSpaces = active
+                              ? navPrefs.preferredSpaces.filter((s) => s !== space.id)
+                              : [...navPrefs.preferredSpaces, space.id];
+                            const next = { ...navPrefs, preferredSpaces: nextSpaces };
+                            setNavPrefs(next);
+                            localStorage.setItem(NAV_PREFS_STORAGE_KEY, JSON.stringify(next));
+                            showToast('Univers favoris mis à jour.');
+                          }}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#003399] text-white border-[#003399]'
+                              : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                          }`}
+                        >
+                          {space.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         
         {/* ========================================================================= */}
         {/* ONGLET 1 : IDENTITÉ ÉPURÉE                                                */}

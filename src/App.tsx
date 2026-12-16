@@ -35,6 +35,10 @@ const loadVideoPlayerScreen = () =>
   import('./components/VideoPlayerScreen').then((m) => ({ default: m.VideoPlayerScreen }));
 const loadSettingsScreen = () =>
   import('./components/SettingsScreen').then((m) => ({ default: m.SettingsScreen }));
+const loadNotificationsScreen = () =>
+  import('./components/yony/NotificationsScreen').then((m) => ({
+    default: m.NotificationsScreen,
+  }));
 const loadAdminDashboard = () =>
   import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }));
 
@@ -47,6 +51,7 @@ const DuoFeedScreen = lazyWithRetry(loadDuoFeedScreen);
 const SubmitStoryScreen = lazyWithRetry(loadSubmitStoryScreen);
 const VideoPlayerScreen = lazyWithRetry(loadVideoPlayerScreen);
 const SettingsScreen = lazyWithRetry(loadSettingsScreen);
+const NotificationsScreen = lazyWithRetry(loadNotificationsScreen);
 const AdminDashboard = lazyWithRetry(loadAdminDashboard);
 
 const resolveScreenFromPath = (): { screen: ViewScreen | null } => {
@@ -71,6 +76,9 @@ const resolveScreenFromPath = (): { screen: ViewScreen | null } => {
   }
   if (path === '/profil' || path === '/portrait') {
     return { screen: { type: 'profile' } };
+  }
+  if (path === '/notifications') {
+    return { screen: { type: 'notifications' } };
   }
   if (path.startsWith('/nation/')) {
     const nationId = path.replace('/nation/', '').trim();
@@ -111,6 +119,8 @@ const getScreenRouteInfo = (screen: ViewScreen): { path: string; title: string }
         path: `/organisation/${screen.organizationId}`,
         title: `Organisation — Les Jeux de Yony`,
       };
+    case 'notifications':
+      return { path: '/notifications', title: 'Notifications — Les Jeux de Yony' };
     case 'profile':
     case 'protagonist_profile':
     case 'settings':
@@ -131,7 +141,10 @@ export default function App() {
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
-  const [language, setLanguage] = useState<string>('fr');
+  const [language, setLanguage] = useState<string>(() => {
+    if (typeof window === 'undefined') return 'fr';
+    return localStorage.getItem('yony_language') || 'fr';
+  });
 
   useEffect(() => {
     const handlePopState = () => {
@@ -221,33 +234,33 @@ export default function App() {
   const isVideoPlayer = currentScreen.type === 'video_player';
 
   return (
-    <div
-      className={`h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col font-sans antialiased selection:bg-[#E8B13A]/25 selection:text-[#1C1917] relative ${
-        isVideoPlayer ? 'bg-[#05102E] text-white' : 'bg-[#FFFFFF] text-[#1C1917]'
-      }`}
-    >
-      {!isVideoPlayer && (
-        <Navbar
-          currentScreen={currentScreen}
-          onNavigate={setCurrentScreen}
-          onOpenAuth={(mode) => {
-            setAuthMode(mode);
-            setAuthModalOpen(true);
-          }}
-        />
-      )}
+      <div
+        className={`h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col font-sans antialiased selection:bg-[#E8B13A]/25 selection:text-[#1C1917] relative ${
+          isVideoPlayer ? 'bg-[#05102E] text-white' : 'bg-[#FFFFFF] text-[#1C1917]'
+        }`}
+      >
+        {!isVideoPlayer && (
+          <Navbar
+            currentScreen={currentScreen}
+            onNavigate={setCurrentScreen}
+            onOpenAuth={(mode) => {
+              setAuthMode(mode);
+              setAuthModalOpen(true);
+            }}
+          />
+        )}
 
-      <main className="flex-1 min-h-0 relative overflow-hidden flex flex-col">
-        <ChunkErrorBoundary resetKey={currentScreen.type}>
-          <Suspense
-            fallback={
-              <div
-                className={`w-full h-full ${
-                  isVideoPlayer ? 'bg-[#05102E]' : 'bg-[#FAFAF9]'
-                }`}
-              />
-            }
-          >
+        <main className="flex-1 min-h-0 relative z-10 overflow-hidden flex flex-col">
+          <ChunkErrorBoundary resetKey={currentScreen.type}>
+            <Suspense
+              fallback={
+                <div
+                  className={`w-full h-full ${
+                    isVideoPlayer ? 'bg-[#05102E]' : 'bg-[#FFFFFF]'
+                  }`}
+                />
+              }
+            >
             {(currentScreen.type === 'nations' ||
               currentScreen.type === 'ranking' ||
               currentScreen.type === 'focus' ||
@@ -271,6 +284,7 @@ export default function App() {
               <AmazonesCarouselScreen
                 onNavigate={setCurrentScreen}
                 initialAmazoneId={currentScreen.initialAmazoneId}
+                initialIndex={currentScreen.initialIndex}
               />
             )}
 
@@ -278,6 +292,8 @@ export default function App() {
               <NationProfileScreen
                 nationId={currentScreen.nationId}
                 initialSpace={currentScreen.initialSpace}
+                initialIndex={currentScreen.initialIndex}
+                returnTo={currentScreen.returnTo}
                 onNavigate={setCurrentScreen}
               />
             )}
@@ -286,6 +302,7 @@ export default function App() {
               <OrganizationProfileScreen
                 organizationId={currentScreen.organizationId}
                 returnToNationId={currentScreen.returnToNationId}
+                returnTo={currentScreen.returnTo}
                 onNavigate={setCurrentScreen}
               />
             )}
@@ -308,6 +325,11 @@ export default function App() {
                     ? currentScreen.currentDuoIndex
                     : 0
                 }
+                initialSlideIndex={
+                  currentScreen.type === 'duo_feed'
+                    ? currentScreen.initialSlideIndex
+                    : undefined
+                }
               />
             )}
 
@@ -320,11 +342,24 @@ export default function App() {
                     ? currentScreen.protagonistId
                     : undefined
                 }
+                returnTo={
+                  currentScreen.type === 'profile' ||
+                  currentScreen.type === 'protagonist_profile'
+                    ? currentScreen.returnTo
+                    : undefined
+                }
                 onNavigate={setCurrentScreen}
                 onOpenAuth={(mode = 'login') => {
                   setAuthMode(mode);
                   setAuthModalOpen(true);
                 }}
+              />
+            )}
+
+            {currentScreen.type === 'notifications' && (
+              <NotificationsScreen
+                onNavigate={setCurrentScreen}
+                returnTo={currentScreen.returnTo}
               />
             )}
 

@@ -634,7 +634,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-stone-900 pb-24">
+    <div className="min-h-screen bg-[#FFFFFF] text-stone-900 pb-24">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold border border-stone-800 animate-in fade-in slide-in-from-bottom-2">

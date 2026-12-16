@@ -6,6 +6,7 @@ import {
   AmazoneDetail,
   CanonicalPublication,
   CompetitionDuo,
+  CompetitionNotification,
   CompetitionRole,
   DelegationOverview,
   IndividualProfile,
@@ -135,12 +136,118 @@ class YonyCompetitionStore {
   duos: CompetitionDuo[] = [];
   juryVotes: Map<string, JuryBallot> = new Map(); // key: `${duoId}:${juryUserId}`
   users: Map<string, ServerUserRecord> = new Map(); // keyed by lowercase email
+  notifications: CompetitionNotification[] = [];
 
   constructor() {
     this.amazones = buildAll360Amazones(this.nations, this.ambassadors);
     this.duos = buildCompetitionDuos(this.nations);
     this.seedUsers();
     this.recomputeRankingsAndAmazones();
+    this.seedInitialNotifications();
+  }
+
+  private seedInitialNotifications() {
+    const byRank = [...this.nations].sort((a, b) => a.stats.rank - b.stats.rank);
+    const liberatedList = this.amazones.filter((a) => a.liberationStatus === 'LIBERATED');
+    const items: CompetitionNotification[] = [];
+
+    const firstLib = liberatedList[0];
+    if (firstLib) {
+      const n = this.nations.find((x) => x.id === firstLib.linkedNationId);
+      items.push({
+        id: `notif-init-amz-${firstLib.id}`,
+        kind: 'AMAZONE_LIBERATED',
+        title: `${n?.flag || '👑'} ${n?.name || firstLib.linkedNationName} a libéré une Amazone`,
+        description: `La valeur « ${firstLib.value} » est désormais libérée grâce à la progression de la délégation.`,
+        nationId: firstLib.linkedNationId,
+        nationFlag: n?.flag,
+        nationName: n?.name || firstLib.linkedNationName,
+        amazoneId: firstLib.id,
+        amazoneValue: firstLib.value,
+        deltaLabel: 'Amazone libérée',
+        createdAt: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
+      });
+    }
+
+    if (byRank[0]) {
+      items.push({
+        id: `notif-init-seeds-1`,
+        kind: 'SEEDS',
+        title: `${byRank[0].flag} ${byRank[0].name} a gagné 48 graines`,
+        description: `Progression portée à ${byRank[0].stats.points.toLocaleString('fr-FR')} points (#${byRank[0].stats.rank} au classement).`,
+        nationId: byRank[0].id,
+        nationFlag: byRank[0].flag,
+        nationName: byRank[0].name,
+        deltaLabel: '+48 graines',
+        createdAt: new Date(Date.now() - 1000 * 60 * 95).toISOString(),
+      });
+    }
+
+    const secondLib = liberatedList[1];
+    if (secondLib) {
+      const n = this.nations.find((x) => x.id === secondLib.linkedNationId);
+      items.push({
+        id: `notif-init-amz-${secondLib.id}`,
+        kind: 'AMAZONE_LIBERATED',
+        title: `${n?.flag || '👑'} ${n?.name || secondLib.linkedNationName} a libéré « ${secondLib.value} »`,
+        description: `Les quatre Ikin sacrés se sont alignés pour libérer cette figure symbolique.`,
+        nationId: secondLib.linkedNationId,
+        nationFlag: n?.flag,
+        nationName: n?.name || secondLib.linkedNationName,
+        amazoneId: secondLib.id,
+        amazoneValue: secondLib.value,
+        deltaLabel: '4 Ikin validés',
+        createdAt: new Date(Date.now() - 1000 * 60 * 180).toISOString(),
+      });
+    }
+
+    if (byRank[1]) {
+      items.push({
+        id: `notif-init-seeds-2`,
+        kind: 'SEEDS',
+        title: `${byRank[1].flag} ${byRank[1].name} a gagné 36 graines`,
+        description: `Forte résonance du jury sur les derniers Duos (${byRank[1].stats.points.toLocaleString('fr-FR')} pts).`,
+        nationId: byRank[1].id,
+        nationFlag: byRank[1].flag,
+        nationName: byRank[1].name,
+        deltaLabel: '+36 graines',
+        createdAt: new Date(Date.now() - 1000 * 60 * 300).toISOString(),
+      });
+    }
+
+    if (byRank[2]) {
+      items.push({
+        id: `notif-init-rank-3`,
+        kind: 'RANKING',
+        title: `${byRank[2].flag} ${byRank[2].name} rejoint le top 3`,
+        description: `${byRank[2].stats.liberatedAmazonesCount} Amazones libérées et ${byRank[2].stats.creationsCount} créations publiées.`,
+        nationId: byRank[2].id,
+        nationFlag: byRank[2].flag,
+        nationName: byRank[2].name,
+        deltaLabel: `#${byRank[2].stats.rank}`,
+        createdAt: new Date(Date.now() - 1000 * 60 * 520).toISOString(),
+      });
+    }
+
+    if (byRank[3]) {
+      items.push({
+        id: `notif-init-seeds-4`,
+        kind: 'SEEDS',
+        title: `${byRank[3].flag} ${byRank[3].name} a gagné 24 graines`,
+        description: `Nouvelles créations et votes enregistrés pour la délégation.`,
+        nationId: byRank[3].id,
+        nationFlag: byRank[3].flag,
+        nationName: byRank[3].name,
+        deltaLabel: '+24 graines',
+        createdAt: new Date(Date.now() - 1000 * 60 * 780).toISOString(),
+      });
+    }
+
+    this.notifications = items;
+  }
+
+  getNotifications(): CompetitionNotification[] {
+    return this.notifications;
   }
 
   private seedUsers() {
@@ -368,8 +475,17 @@ class YonyCompetitionStore {
       Math.max(48, Math.floor(totalGlobalPoints / 320))
     );
 
+    const extraUnlocked = Math.max(0, globalLiberated - 48);
+
     this.amazones = this.amazones.map((a) => {
-      const liberated = a.number <= globalLiberated;
+      const baseLiberated =
+        a.number === 3 ||
+        a.number === 5 ||
+        a.number === 7 ||
+        (a.number >= 8 && a.number <= 88 && a.number % 2 === 1);
+      const dynamicLiberated =
+        extraUnlocked > 0 && a.number > 88 && a.number <= 88 + extraUnlocked;
+      const liberated = baseLiberated || dynamicLiberated;
       return {
         ...a,
         liberationStatus: liberated ? 'LIBERATED' : 'PENDING',
@@ -689,6 +805,11 @@ class YonyCompetitionStore {
 
     // Attribution des points officiels aux deux nations représentées selon l'équilibre du vote
     if (isFirstVote) {
+      const prevLiberated = new Set(
+        this.amazones
+          .filter((a) => a.liberationStatus === 'LIBERATED')
+          .map((a) => a.id)
+      );
       const nA = this.nations.find((n) => n.id === duo.nationAId);
       const nB = this.nations.find((n) => n.id === duo.nationBId);
       const avg = (ballot.resonance + ballot.authenticity + ballot.impact) / 3;
@@ -697,6 +818,53 @@ class YonyCompetitionStore {
       if (nA) nA.stats.points += gainA;
       if (nB) nB.stats.points += gainB;
       this.recomputeRankingsAndAmazones();
+
+      const nowIso = new Date().toISOString();
+      if (nA) {
+        this.notifications.unshift({
+          id: `notif-vote-a-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          kind: 'SEEDS',
+          title: `${nA.flag} ${nA.name} a gagné ${gainA} graines`,
+          description: `Vote du jury sur le Duo « ${duo.sharedValue} » (${nA.stats.points.toLocaleString('fr-FR')} pts).`,
+          nationId: nA.id,
+          nationFlag: nA.flag,
+          nationName: nA.name,
+          deltaLabel: `+${gainA} graines`,
+          createdAt: nowIso,
+        });
+      }
+      if (nB) {
+        this.notifications.unshift({
+          id: `notif-vote-b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          kind: 'SEEDS',
+          title: `${nB.flag} ${nB.name} a gagné ${gainB} graines`,
+          description: `Vote du jury sur le Duo « ${duo.sharedValue} » (${nB.stats.points.toLocaleString('fr-FR')} pts).`,
+          nationId: nB.id,
+          nationFlag: nB.flag,
+          nationName: nB.name,
+          deltaLabel: `+${gainB} graines`,
+          createdAt: nowIso,
+        });
+      }
+      const newlyLiberated = this.amazones.filter(
+        (a) => a.liberationStatus === 'LIBERATED' && !prevLiberated.has(a.id)
+      );
+      for (const amz of newlyLiberated) {
+        const amzNation = this.nations.find((n) => n.id === amz.linkedNationId);
+        this.notifications.unshift({
+          id: `notif-lib-${amz.id}-${Date.now()}`,
+          kind: 'AMAZONE_LIBERATED',
+          title: `${amzNation?.flag || '👑'} ${amzNation?.name || amz.linkedNationName} a libéré « ${amz.value} »`,
+          description: `Nouvelle Amazone libérée suite aux points remportés en compétition.`,
+          nationId: amz.linkedNationId,
+          nationFlag: amzNation?.flag,
+          nationName: amzNation?.name || amz.linkedNationName,
+          amazoneId: amz.id,
+          amazoneValue: amz.value,
+          deltaLabel: 'Amazone libérée',
+          createdAt: nowIso,
+        });
+      }
     }
 
     const liberatedCount = this.amazones.filter((a) => a.liberationStatus === 'LIBERATED').length;
@@ -791,6 +959,17 @@ class YonyCompetitionStore {
     nation.stats.points += 15;
     nation.stats.creationsCount += 1;
     this.recomputeRankingsAndAmazones();
+    this.notifications.unshift({
+      id: `notif-pub-${newPub.id}`,
+      kind: 'PUBLICATION',
+      title: `${nation.flag} ${nation.name} · Nouvelle création publiée`,
+      description: `« ${newPub.title} » apporte 15 graines à la délégation.`,
+      nationId: nation.id,
+      nationFlag: nation.flag,
+      nationName: nation.name,
+      deltaLabel: '+15 graines',
+      createdAt: newPub.createdAt,
+    });
 
     return { ok: true, publication: newPub };
   }

@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, Film, Play, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Film, Pause, Play, Share, Volume2, VolumeX, X } from 'lucide-react';
 import { celestialAudio } from '../utils/celestialAudio';
 import { ViewScreen } from '../types';
 import { CompetitionDuo, CompetitionDuoJurySummary } from '../domain/types';
 import { yonyRepository } from '../domain/repository';
 import { ResonanceFaceToFaceCard } from './ResonanceFaceToFaceCard';
 import { VideoCardShareModal } from './VideoCardShareModal';
-import { ProfileSoloIcon, TvPlayerIcon } from './YonywoodBrandIcons';
 import { formatFirstLetterOnly } from '../utils/textFormatters';
 
 interface DuoFeedScreenProps {
@@ -15,6 +14,7 @@ interface DuoFeedScreenProps {
   initialDocId?: string;
   initialDuoId?: string;
   initialDuoIndex?: number;
+  initialSlideIndex?: 0 | 1 | 2;
   allowedSeriesIds?: string[];
 }
 
@@ -23,11 +23,12 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
   onOpenAuth,
   initialDuoId,
   initialDuoIndex = 0,
+  initialSlideIndex = 1,
 }) => {
   const [duos, setDuos] = useState<CompetitionDuo[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(initialDuoIndex);
-  const [slideIndex, setSlideIndex] = useState<0 | 1 | 2>(1);
+  const [slideIndex, setSlideIndex] = useState<0 | 1 | 2>(initialSlideIndex);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -67,10 +68,16 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
   const safeIndex = duos.length > 0 ? currentIndex % duos.length : 0;
   const currentDuo = duos[safeIndex];
 
+  const isInitialMountRef = useRef(true);
   useEffect(() => {
     setIsPlaying(false);
-    setSlideIndex(1);
-  }, [currentIndex]);
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      setSlideIndex(initialSlideIndex);
+    } else {
+      setSlideIndex(1);
+    }
+  }, [currentIndex, initialSlideIndex]);
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined;
@@ -214,7 +221,7 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
 
   if (loadingData) {
     return (
-      <div className="w-full h-full bg-white text-stone-700 flex items-center justify-center text-xs font-medium">
+      <div className="w-full h-full bg-[#FFFFFF] text-stone-700 flex items-center justify-center text-xs font-medium">
         Chargement des Duos officiels...
       </div>
     );
@@ -222,7 +229,7 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
 
   if (!currentDuo) {
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-white text-[#1C1917] space-y-3">
+      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#FFFFFF] text-[#1C1917] space-y-3">
         <Film className="w-10 h-10 text-stone-300" />
         <h3 className="font-heading text-lg font-semibold">Aucun Duo disponible</h3>
         <button
@@ -340,10 +347,12 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                       : 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease',
                   }}
                   className={`absolute aspect-[9/16] w-[min(calc(100vw-64px),calc((100dvh-250px)*9/16))] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] h-[min(400px,calc(100dvh-250px))] sm:h-[min(465px,calc(100dvh-225px))] md:h-[min(505px,calc(100dvh-205px))] rounded-2xl sm:rounded-3xl overflow-hidden border ${
-                    idx === 1 ? 'bg-[#003399]' : 'bg-[#071538]'
-                  } text-white flex flex-col justify-between select-none ${
+                    idx === 1 ? 'bg-white text-[#0B2A66]' : 'bg-[#071538] text-white'
+                  } flex flex-col justify-between select-none ${
                     isCenter
-                      ? 'border-[#E8B13A]/90 shadow-2xl ring-2 ring-[#003399]/25'
+                      ? idx === 1
+                        ? 'border-stone-200/90 shadow-[0_18px_46px_rgba(15,23,42,0.14)]'
+                        : 'border-[#E8B13A]/90 shadow-2xl ring-2 ring-[#003399]/25'
                       : 'border-white/20 shadow-lg cursor-pointer'
                   }`}
                 >
@@ -363,10 +372,24 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                       isActive={isCenter}
                       onNavigateToSlide={goToSlide}
                       onNavigateToPortrait={(id) =>
-                        onNavigate({ type: 'profile', protagonistId: id })
+                        onNavigate({
+                          type: 'profile',
+                          protagonistId: id,
+                          returnTo: {
+                            type: 'duo_feed',
+                            currentDuoIndex: safeIndex,
+                            initialSlideIndex: 1,
+                          },
+                        })
                       }
                       onVoteSuccess={(stats) => handleVoteSuccess(currentDuo.id, stats)}
                       onRequireAuth={onOpenAuth}
+                      onShare={() =>
+                        setShareModalItem({
+                          title: `${currentDuo.sharedValue || 'Rencontre'} · ${pA.name} × ${pB.name}`,
+                          id: currentDuo.id,
+                        })
+                      }
                     />
                   ) : (
                     (() => {
@@ -387,7 +410,15 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                onNavigate({ type: 'nation_profile', nationId });
+                                onNavigate({
+                                  type: 'nation_profile',
+                                  nationId,
+                                  returnTo: {
+                                    type: 'duo_feed',
+                                    currentDuoIndex: safeIndex,
+                                    initialSlideIndex: idx as 0 | 1 | 2,
+                                  },
+                                });
                               }}
                               className="inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#061233]/80 hover:bg-[#003399] border border-white/20 shadow-md max-w-[75%] cursor-pointer"
                             >
@@ -404,10 +435,14 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                                     e.stopPropagation();
                                     setIsMuted((m) => !m);
                                   }}
-                                  className="w-8 h-8 rounded-xl bg-black/70 text-white hover:bg-[#003399] border border-white/20 flex items-center justify-center cursor-pointer text-xs"
+                                  className="w-8 h-8 rounded-full bg-black/55 text-white hover:bg-[#003399] border border-white/25 flex items-center justify-center cursor-pointer"
                                   title={isMuted ? 'Activer le son' : 'Couper le son'}
                                 >
-                                  {isMuted ? '🔇' : '🔊'}
+                                  {isMuted ? (
+                                    <VolumeX className="w-3.5 h-3.5" />
+                                  ) : (
+                                    <Volume2 className="w-3.5 h-3.5" />
+                                  )}
                                 </button>
                               )}
 
@@ -417,14 +452,19 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                                   e.stopPropagation();
                                   setIsPlaying((p) => !p);
                                 }}
-                                className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-md ${
+                                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
                                   isThisVideoPlaying
                                     ? 'bg-[#003399] text-[#E8B13A] border border-[#E8B13A]'
-                                    : 'bg-black/70 text-white border border-white/20 hover:bg-[#003399]'
+                                    : 'bg-black/55 text-white border border-white/25 hover:bg-[#003399]'
                                 }`}
                                 title={isThisVideoPlaying ? 'Pause' : 'Lire'}
+                                aria-label={isThisVideoPlaying ? 'Mettre en pause' : 'Lire la vidéo'}
                               >
-                                <TvPlayerIcon className="w-4 h-4 text-current" />
+                                {isThisVideoPlaying ? (
+                                  <Pause className="w-3.5 h-3.5 fill-current" />
+                                ) : (
+                                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                                )}
                               </button>
                             </div>
                           </div>
@@ -455,11 +495,28 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                             <div className="absolute inset-0 bg-gradient-to-t from-[#05102E]/90 via-transparent to-[#05102E]/40 pointer-events-none" />
                           </div>
 
-                          {!isThisVideoPlaying && isCenter && (
-                            <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
-                              <div className="w-12 h-12 rounded-full bg-[#003399]/80 border border-[#E8B13A]/75 text-white flex items-center justify-center shadow-2xl">
-                                <Play className="w-5 h-5 ml-0.5 fill-white text-white" />
-                              </div>
+                          {isCenter && (
+                            <div
+                              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 pointer-events-auto"
+                              onMouseDown={(e) => e.stopPropagation()}
+                              onTouchStart={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  celestialAudio.playOrbSelect();
+                                  setShareModalItem({
+                                    title: `${pFirstName} · ${currentDuo.sharedValue || 'Duo'}`,
+                                    id: `${currentDuo.id}-${idx}`,
+                                  });
+                                }}
+                                className="w-8.5 h-8.5 rounded-full bg-black/55 hover:bg-[#003399] border border-white/25 text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                                title={`Partager ${pFirstName}`}
+                                aria-label={`Partager ${pFirstName}`}
+                              >
+                                <Share className="w-3.5 h-3.5" />
+                              </button>
                             </div>
                           )}
 
@@ -476,13 +533,20 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  onNavigate({ type: 'profile', protagonistId: protagonist.id });
+                                  onNavigate({
+                                    type: 'profile',
+                                    protagonistId: protagonist.id,
+                                    returnTo: {
+                                      type: 'duo_feed',
+                                      currentDuoIndex: safeIndex,
+                                      initialSlideIndex: idx as 0 | 1 | 2,
+                                    },
+                                  });
                                 }}
-                                className="inline-flex items-center gap-1.5 font-heading text-lg font-bold text-white drop-shadow truncate hover:text-[#E8B13A] transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug text-white drop-shadow truncate hover:text-[#E8B13A] transition-colors cursor-pointer"
                                 title={`Voir le profil de ${pFirstName}`}
                               >
                                 <span className="truncate">{pFirstName}</span>
-                                <ProfileSoloIcon className="w-3.5 h-3.5 shrink-0 opacity-85" />
                               </button>
                               {isThisVideoPlaying && (
                                 <div className="w-20 h-1 bg-white/25 rounded-full overflow-hidden mt-1.5">
@@ -493,17 +557,6 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                                 </div>
                               )}
                             </div>
-
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                goToSlide(1);
-                              }}
-                              className="shrink-0 px-2.5 py-1 rounded-xl bg-black/65 hover:bg-[#003399] border border-white/20 text-[11px] font-semibold text-white cursor-pointer"
-                            >
-                              Rencontre ↔
-                            </button>
                           </div>
                         </>
                       );
@@ -518,11 +571,11 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
 
       {showQuestionModal && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80"
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-transparent"
           onClick={() => setShowQuestionModal(false)}
         >
           <div
-            className="w-full max-w-sm bg-white text-stone-900 rounded-3xl p-5 shadow-2xl border border-stone-200 space-y-3"
+            className="w-[min(calc(100vw-64px),290px)] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] bg-white text-stone-900 rounded-3xl p-5 shadow-[0_18px_48px_rgba(15,23,42,0.24)] border border-stone-200 space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 border-b border-stone-100">

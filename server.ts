@@ -485,6 +485,10 @@ app.patch('/api/yony/profiles/:id/status', (req: Request, res: Response) => {
   res.json({ profile: result.profile });
 });
 
+app.get('/api/yony/notifications', (_req: Request, res: Response) => {
+  res.json({ notifications: yonyStore.getNotifications() });
+});
+
 app.get('/api/yony/organizations', (_req: Request, res: Response) => {
   res.json({ organizations: yonyStore.organizations });
 });

@@ -106,9 +106,12 @@ export const ReportModal: React.FC<ReportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/92 animate-in fade-in duration-200">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-transparent animate-in fade-in duration-200"
+    >
       <div 
-        className="relative w-full max-w-md bg-[#1C1917] border border-stone-800 rounded-3xl shadow-2xl overflow-hidden text-white"
+        className="relative w-[min(calc(100vw-64px),290px)] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] bg-[#1C1917] border border-stone-800 rounded-3xl shadow-[0_18px_48px_rgba(15,23,42,0.28)] overflow-hidden text-white"
         onClick={(e) => e.stopPropagation()}
       >
         {isSubmitted ? (

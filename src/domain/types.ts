@@ -253,3 +253,25 @@ export interface AuthenticatedSession {
     bio?: string;
   };
 }
+
+export type CompetitionNotificationKind =
+  | 'SEEDS'
+  | 'AMAZONE_LIBERATED'
+  | 'PUBLICATION'
+  | 'RANKING';
+
+export interface CompetitionNotification {
+  id: string;
+  kind: CompetitionNotificationKind;
+  title: string;
+  description: string;
+  nationId?: string;
+  nationFlag?: string;
+  nationName?: string;
+  amazoneId?: string;
+  amazoneValue?: string;
+  deltaLabel?: string;
+  createdAt: string;
+  read?: boolean;
+}
+

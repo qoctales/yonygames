@@ -468,25 +468,307 @@ const AMAZONE_VALUES = [
   'Lucidité',
   'Honneur',
   'Fidélité',
+  'Sérénité',
+  'Persévérance',
+  'Bienveillance',
+  'Gratitude',
+  'Humilité',
+  'Résilience',
+  'Solidarité',
+  'Audace',
+  'Clarté',
+  'Dignité',
+  'Loyauté',
+  'Transmission',
 ];
+
+export interface AmazoneValueCombination {
+  value: string;
+  factorA: string;
+  factorADesc: string;
+  factorB: string;
+  factorBDesc: string;
+  formula: string;
+  description: string;
+}
+
+export const AMAZONE_VALUE_COMBINATIONS: Record<string, AmazoneValueCombination> = {
+  Patience: {
+    value: 'Patience',
+    factorA: 'Sérénité',
+    factorADesc: 'La paix intérieure qui accueille le temps juste sans précipitation.',
+    factorB: 'Persévérance',
+    factorBDesc: 'La constance dans l’effort qui mène l’ouvrage jusqu’à son fruit.',
+    formula: 'Sérénité × Persévérance',
+    description:
+      'La Patience est la combinaison de la Sérénité et de la Persévérance : savoir mûrir chaque geste dans le calme tout en maintenant son cap.',
+  },
+  Courage: {
+    value: 'Courage',
+    factorA: 'Lucidité',
+    factorADesc: 'La clarté du regard qui mesure pleinement la réalité de l’épreuve.',
+    factorB: 'Élan',
+    factorBDesc: 'La force décidée qui choisit d’avancer malgré l’incertitude.',
+    formula: 'Lucidité × Élan',
+    description:
+      'Le Courage est la combinaison de la Lucidité et de l’Élan : voir l’obstacle tel qu’il est et choisir malgré tout d’ouvrir le passage.',
+  },
+  Équité: {
+    value: 'Équité',
+    factorA: 'Lucidité',
+    factorADesc: 'La compréhension fine de chaque situation et de ses nuances humaines.',
+    factorB: 'Justice',
+    factorBDesc: 'La droiture qui accorde à chacun sa juste part sans favoritisme.',
+    formula: 'Lucidité × Justice',
+    description:
+      'L’Équité est la combinaison de la Lucidité et de la Justice : juger avec justesse en tenant compte du réel et de la dignité de chacun.',
+  },
+  Sagesse: {
+    value: 'Sagesse',
+    factorA: 'Mémoire',
+    factorADesc: 'L’écoute fidèle des enseignements transmis par les lignées et l’expérience.',
+    factorB: 'Discernement',
+    factorBDesc: 'La capacité à distinguer l’essentiel de l’accessoire dans l’instant présent.',
+    formula: 'Mémoire × Discernement',
+    description:
+      'La Sagesse est la combinaison de la Mémoire et du Discernement : relier l’héritage des anciens aux choix éclairés d’aujourd’hui.',
+  },
+  Harmonie: {
+    value: 'Harmonie',
+    factorA: 'Racines',
+    factorADesc: 'L’ancrage profond dans son territoire, sa culture et sa vérité singulière.',
+    factorB: 'Souffle',
+    factorBDesc: 'L’ouverture vivante qui accorde son rythme au dialogue avec l’autre.',
+    formula: 'Racines × Souffle',
+    description:
+      'L’Harmonie est la combinaison des Racines et du Souffle : rester fidèle à son sol tout en vibrant à l’unisson des autres cultures.',
+  },
+  Liberté: {
+    value: 'Liberté',
+    factorA: 'Dignité',
+    factorADesc: 'La conscience souveraine de sa propre valeur et de son intégrité.',
+    factorB: 'Responsabilité',
+    factorBDesc: 'Le soin porté aux conséquences de ses actes pour la communauté.',
+    formula: 'Dignité × Responsabilité',
+    description:
+      'La Liberté est la combinaison de la Dignité et de la Responsabilité : s’affirmer debout tout en répondant de ses choix devant les siens.',
+  },
+  Justice: {
+    value: 'Justice',
+    factorA: 'Vérité',
+    factorADesc: 'La parole droite qui nomme les faits sans détour ni complaisance.',
+    factorB: 'Droiture',
+    factorBDesc: 'La fermeté morale qui protège l’équilibre et les plus vulnérables.',
+    formula: 'Vérité × Droiture',
+    description:
+      'La Justice est la combinaison de la Vérité et de la Droiture : établir ce qui est juste sur la clarté des faits et l’intégrité du cœur.',
+  },
+  Fraternité: {
+    value: 'Fraternité',
+    factorA: 'Accueil',
+    factorADesc: 'L’hospitalité sincère qui fait place à l’autre comme à un proche.',
+    factorB: 'Solidarité',
+    factorBDesc: 'L’entraide concrète qui partage les forces et soutient dans l’épreuve.',
+    formula: 'Accueil × Solidarité',
+    description:
+      'La Fraternité est la combinaison de l’Accueil et de la Solidarité : ouvrir sa porte puis marcher côte à côte dans la durée.',
+  },
+  Espérance: {
+    value: 'Espérance',
+    factorA: 'Confiance',
+    factorADesc: 'La foi active dans la fécondité des semences plantées aujourd’hui.',
+    factorB: 'Lumière',
+    factorBDesc: 'La clarté intérieure qui maintient l’horizon ouvert même dans la nuit.',
+    formula: 'Confiance × Lumière',
+    description:
+      'L’Espérance est la combinaison de la Confiance et de la Lumière : croire en la promesse de demain en éclairant le pas présent.',
+  },
+  Lucidité: {
+    value: 'Lucidité',
+    factorA: 'Regard',
+    factorADesc: 'L’attention patiente qui observe le monde sans se laisser distraire.',
+    factorB: 'Clarté',
+    factorBDesc: 'La netteté d’esprit qui dissipe les illusions et les préjugés.',
+    formula: 'Regard × Clarté',
+    description:
+      'La Lucidité est la combinaison du Regard et de la Clarté : observer avec attention pour comprendre avec justesse.',
+  },
+  Honneur: {
+    value: 'Honneur',
+    factorA: 'Parole',
+    factorADesc: 'L’engagement exprimé avec loyauté et respect de soi.',
+    factorB: 'Fidélité',
+    factorBDesc: 'La tenue de l’engagement dans les actes, même lorsque personne ne regarde.',
+    formula: 'Parole × Fidélité',
+    description:
+      'L’Honneur est la combinaison de la Parole et de la Fidélité : faire coïncider exactement ce que l’on promet et ce que l’on accomplit.',
+  },
+  Fidélité: {
+    value: 'Fidélité',
+    factorA: 'Mémoire',
+    factorADesc: 'Le souvenir vivant des alliances, des maîtres et des promesses fondatrices.',
+    factorB: 'Engagement',
+    factorBDesc: 'Le choix renouvelé chaque jour de rester présent au lien tissé.',
+    formula: 'Mémoire × Engagement',
+    description:
+      'La Fidélité est la combinaison de la Mémoire et de l’Engagement : honorer d’où l’on vient en demeurant fiable sur la durée.',
+  },
+  Sérénité: {
+    value: 'Sérénité',
+    factorA: 'Calme',
+    factorADesc: 'L’ancrage intérieur qui demeure stable au cœur du mouvement.',
+    factorB: 'Clarté',
+    factorBDesc: 'La limpidité d’esprit qui apaise le tumulte et éclaire la décision.',
+    formula: 'Calme × Clarté',
+    description:
+      'La Sérénité est la combinaison du Calme et de la Clarté : habiter le présent avec paix et discernement.',
+  },
+  Persévérance: {
+    value: 'Persévérance',
+    factorA: 'Patience',
+    factorADesc: 'L’art d’accorder à chaque œuvre le temps de sa maturation.',
+    factorB: 'Élan',
+    factorBDesc: 'La détermination renouvelée qui poursuit la route étape après étape.',
+    formula: 'Patience × Élan',
+    description:
+      'La Persévérance est la combinaison de la Patience et de l’Élan : avancer sans relâche au rythme juste.',
+  },
+  Bienveillance: {
+    value: 'Bienveillance',
+    factorA: 'Douceur',
+    factorADesc: 'La délicatesse du geste qui respecte la sensibilité d’autrui.',
+    factorB: 'Écoute',
+    factorBDesc: 'La présence attentive qui accueille la parole de l’autre sans jugement.',
+    formula: 'Douceur × Écoute',
+    description:
+      'La Bienveillance est la combinaison de la Douceur et de l’Écoute : veiller sur le lien humain avec chaleur et attention.',
+  },
+  Gratitude: {
+    value: 'Gratitude',
+    factorA: 'Mémoire',
+    factorADesc: 'La reconnaissance vivante de ce qui a été reçu des autres et de la terre.',
+    factorB: 'Joie',
+    factorBDesc: 'L’élan lumineux qui célèbre chaque don et chaque rencontre.',
+    formula: 'Mémoire × Joie',
+    description:
+      'La Gratitude est la combinaison de la Mémoire et de la Joie : honorer les bienfaits reçus et en multiplier l’éclat.',
+  },
+  Humilité: {
+    value: 'Humilité',
+    factorA: 'Vérité',
+    factorADesc: 'La connaissance simple et juste de ses forces comme de ses limites.',
+    factorB: 'Mesure',
+    factorBDesc: 'La sobriété du cœur qui laisse à chacun sa place légitime.',
+    formula: 'Vérité × Mesure',
+    description:
+      'L’Humilité est la combinaison de la Vérité et de la Mesure : grandir sans orgueil dans la justesse de sa condition.',
+  },
+  Résilience: {
+    value: 'Résilience',
+    factorA: 'Force',
+    factorADesc: 'La capacité à traverser les chocs sans perdre son axe vital.',
+    factorB: 'Espérance',
+    factorBDesc: 'La certitude qu’un renouveau peut germer au cœur même de l’épreuve.',
+    formula: 'Force × Espérance',
+    description:
+      'La Résilience est la combinaison de la Force et de l’Espérance : renaître plus solide et plus généreuse après la tempête.',
+  },
+  Solidarité: {
+    value: 'Solidarité',
+    factorA: 'Fraternité',
+    factorADesc: 'La conscience profonde d’appartenir à une même humanité partagée.',
+    factorB: 'Action',
+    factorBDesc: 'Le geste concret qui répond présent lorsque l’autre a besoin d’appui.',
+    formula: 'Fraternité × Action',
+    description:
+      'La Solidarité est la combinaison de la Fraternité et de l’Action : transformer l’élan du cœur en soutien tangible.',
+  },
+  Audace: {
+    value: 'Audace',
+    factorA: 'Courage',
+    factorADesc: 'La fermeté intérieure qui refuse de céder à la crainte.',
+    factorB: 'Vision',
+    factorBDesc: 'L’imagination créatrice qui entrevoit les chemins encore inexplorés.',
+    formula: 'Courage × Vision',
+    description:
+      'L’Audace est la combinaison du Courage et de la Vision : oser inventer ce qui n’existe pas encore.',
+  },
+  Clarté: {
+    value: 'Clarté',
+    factorA: 'Regard',
+    factorADesc: 'La justesse d’observation qui saisit l’essentiel au premier coup d’œil.',
+    factorB: 'Discernement',
+    factorBDesc: 'La capacité à ordonner les faits avec rigueur et transparence.',
+    formula: 'Regard × Discernement',
+    description:
+      'La Clarté est la combinaison du Regard et du Discernement : dissiper l’ombre par une parole et une pensée limpides.',
+  },
+  Dignité: {
+    value: 'Dignité',
+    factorA: 'Honneur',
+    factorADesc: 'La droiture intérieure qui ne se négocie ni ne s’efface.',
+    factorB: 'Respect',
+    factorBDesc: 'La considération inviolable portée à soi-même et à chaque être humain.',
+    formula: 'Honneur × Respect',
+    description:
+      'La Dignité est la combinaison de l’Honneur et du Respect : tenir son rang humain tout en élevant celui d’autrui.',
+  },
+  Loyauté: {
+    value: 'Loyauté',
+    factorA: 'Parole',
+    factorADesc: 'La promesse donnée sans réserve ni calcul.',
+    factorB: 'Constance',
+    factorBDesc: 'La fidélité à l’alliance à travers les saisons et les épreuves.',
+    formula: 'Parole × Constance',
+    description:
+      'La Loyauté est la combinaison de la Parole et de la Constance : demeurer un appui sûr en tout temps.',
+  },
+  Transmission: {
+    value: 'Transmission',
+    factorA: 'Sagesse',
+    factorADesc: 'La maîtrise patiemment acquise d’un art, d’un savoir ou d’une mémoire.',
+    factorB: 'Partage',
+    factorBDesc: 'La générosité qui confie ses secrets aux mains de la génération suivante.',
+    formula: 'Sagesse × Partage',
+    description:
+      'La Transmission est la combinaison de la Sagesse et du Partage : faire de l’héritage une flamme vivante.',
+  },
+};
+
+export function getAmazoneValueCombination(value: string): AmazoneValueCombination {
+  const match = AMAZONE_VALUE_COMBINATIONS[value];
+  if (match) return match;
+  return {
+    value,
+    factorA: 'Mémoire',
+    factorADesc: 'L’enracinement dans les savoirs et les lignées fondatrices.',
+    factorB: 'Élan',
+    factorBDesc: 'La création vivante tournée vers le partage entre nations.',
+    formula: 'Mémoire × Élan',
+    description: `${value} est la combinaison de la Mémoire et de l’Élan.`,
+  };
+}
 
 export function computeSacredSeeds(
   amazoneNumber: number,
   liberated: boolean,
   totalGlobalPoints = 15600
 ): SacredSeed[] {
-  const labels: Array<{ id: 'terre' | 'eau' | 'feu' | 'air'; label: string }> = [
-    { id: 'terre', label: 'Terre' },
-    { id: 'eau', label: 'Eau' },
-    { id: 'feu', label: 'Feu' },
-    { id: 'air', label: 'Air' },
+  const labels: Array<{ id: 'feu' | 'terre' | 'air' | 'eau'; label: string }> = [
+    { id: 'feu', label: 'Ikin de Feu' },
+    { id: 'terre', label: 'Ikin de Terre' },
+    { id: 'air', label: 'Ikin d’Air' },
+    { id: 'eau', label: 'Ikin d’Eau' },
   ];
   if (liberated) {
     return labels.map((l) => ({ ...l, unlocked: true }));
   }
   const unlockedCount = Math.min(
     3,
-    Math.max(1, ((totalGlobalPoints + amazoneNumber * 7) % 3) + 1)
+    Math.max(
+      1,
+      ((amazoneNumber + (amazoneNumber > 3 ? 2 : 0) + totalGlobalPoints) % 3) + 1
+    )
   );
   return labels.map((l, idx) => ({
     ...l,
@@ -670,6 +952,121 @@ export const INITIAL_AMBASSADORS: AmazoneAmbassador[] = [
     appointedAt: '2026-03-07',
     linkedPublicationIds: [],
   },
+  {
+    id: 'amb-008',
+    profileId: 'prof-fatou-costa',
+    fullName: 'Fatou Costa',
+    countryId: 'bresil',
+    countryName: 'Brésil',
+    countryFlag: '🇧🇷',
+    portraitUrl: '/assets/protagonists/fatou-diallo.jpg',
+    shortBio:
+      'Productrice culturelle et chorégraphe afro-atlantique à Salvador de Bahia, créatrice de ponts entre l’Afrique de l’Ouest et le Brésil.',
+    parcoursAndAchievements: [
+      'Directrice des Rencontres Culturelles Bahia × Cotonou',
+      'Curatrice du programme Jeunes Créateurs de Salvador',
+      'Ambassadrice de la valeur Fraternité aux Jeux de Yony 2026',
+    ],
+    projectOrCommitment:
+      'Développer des résidences artistiques croisées reliant percussions, danse et design urbain entre les deux rives de l’Atlantique.',
+    ambassadorRoleStatement:
+      'Pendant ces 360 jours, je fais vivre la fraternité créative entre Bahia et toutes les délégations des Jeux.',
+    assignedAmazoneNumber: 8,
+    appointedAt: '2026-03-08',
+    linkedPublicationIds: ['pub-br-del-1'],
+  },
+  {
+    id: 'amb-009',
+    profileId: 'prof-eleonore-vance',
+    fullName: 'Éléonore Vance',
+    countryId: 'canada',
+    countryName: 'Canada',
+    countryFlag: '🇨🇦',
+    portraitUrl: '/assets/protagonists/eleonore-vance.jpg',
+    shortBio:
+      'Réalisatrice et chercheuse en récits civiques à Montréal, engagée pour la transmission des voix communautaires.',
+    parcoursAndAchievements: [
+      'Lauréate du Prix du Documentaire Vivant de Montréal (2024)',
+      'Coordinatrice des ateliers d’archives audiovisuelles autochtones et diasporiques',
+      'Spécialiste titulaire Cinéma & Documentaire — Délégation Canada',
+    ],
+    projectOrCommitment:
+      'Ouvrir une plateforme d’écriture documentaire partagée pour les jeunes créatrices des nations participantes.',
+    ambassadorRoleStatement:
+      'Durant l’édition 2026, je porte l’espérance à travers les récits qui éclairent l’avenir commun.',
+    assignedAmazoneNumber: 9,
+    appointedAt: '2026-03-09',
+    linkedPublicationIds: ['pub-ca-del-1'],
+  },
+  {
+    id: 'amb-010',
+    profileId: 'prof-nadia-sato',
+    fullName: 'Dre Nadia Sato',
+    countryId: 'japon',
+    countryName: 'Japon',
+    countryFlag: '🇯🇵',
+    portraitUrl: '/assets/protagonists/researcher-phd.jpg',
+    shortBio:
+      'Chercheuse en sciences cognitives et transmission des gestes artisanaux à Kyoto.',
+    parcoursAndAchievements: [
+      'Docteure en cognition du geste et mémoire des métiers d’art (Kyoto)',
+      'Auteure de travaux sur la pédagogie par l’observation silencieuse',
+      'Spécialiste Innovation & Transmission — Délégation Japon',
+    ],
+    projectOrCommitment:
+      'Cartographier les savoir-faire manuels menacés pour faciliter leur apprentissage intergénérationnel.',
+    ambassadorRoleStatement:
+      'Cette année, j’incarne la lucidité qui observe avec justesse et préserve l’essentiel de chaque art.',
+    assignedAmazoneNumber: 10,
+    appointedAt: '2026-03-10',
+    linkedPublicationIds: ['pub-jp-del-1'],
+  },
+  {
+    id: 'amb-011',
+    profileId: 'prof-elena-bellini',
+    fullName: 'Elena Bellini',
+    countryId: 'italie',
+    countryName: 'Italie',
+    countryFlag: '🇮🇹',
+    portraitUrl: '/assets/protagonists/helene-saint-amand.jpg',
+    shortBio:
+      'Restauratrice de sculptures et commissaire d’expositions d’art contemporain entre Florence et Milan.',
+    parcoursAndAchievements: [
+      'Maître restauratrice des ateliers de Toscane',
+      'Commissaire des dialogues Matières & Mémoire en Europe',
+      'Spécialiste Arts visuels & Sculpture — Délégation Italie',
+    ],
+    projectOrCommitment:
+      'Créer des bourses d’échanges entre jeunes sculpteurs italiens et fondeurs de bronze ouest-africains.',
+    ambassadorRoleStatement:
+      'Pendant les 360 jours des Jeux, je défends l’honneur du geste artisanal fidèle à sa parole.',
+    assignedAmazoneNumber: 11,
+    appointedAt: '2026-03-11',
+    linkedPublicationIds: ['pub-it-del-1'],
+  },
+  {
+    id: 'amb-012',
+    profileId: 'prof-adjovi-mensah',
+    fullName: 'Adjovi Mensah',
+    countryId: 'ghana',
+    countryName: 'Ghana',
+    countryFlag: '🇬🇭',
+    portraitUrl: '/assets/protagonists/adjovi-blandine.jpg',
+    shortBio:
+      'Tisserande de Kente royal et styliste engagée à Kumasi, gardienne des symboles Adinkra.',
+    parcoursAndAchievements: [
+      'Fondatrice de la coopérative textile Adinkra Living Loom à Kumasi',
+      'Lauréate des Journées du Textile Panafricain d’Accra (2024)',
+      'Spécialiste Mode & Textiles — Délégation Ghana',
+    ],
+    projectOrCommitment:
+      'Transmettre la lecture des symboles Adinkra et garantir des revenus justes aux tisserandes rurales.',
+    ambassadorRoleStatement:
+      'Tout au long des Jeux, je porte la fidélité aux alliances fondatrices et aux savoirs tissés.',
+    assignedAmazoneNumber: 12,
+    appointedAt: '2026-03-12',
+    linkedPublicationIds: ['pub-gh-del-1'],
+  },
 ];
 
 export function buildAll360Amazones(
@@ -688,7 +1085,11 @@ export function buildAll360Amazones(
     const epithet = AMAZONE_EPITHETS[Math.floor(i / AMAZONE_ROOTS.length) % AMAZONE_EPITHETS.length];
     const nation = nations[i % nations.length];
     const category = SPECIALIST_CATEGORIES[i % SPECIALIST_CATEGORIES.length];
-    const liberated = number <= 48; // 48 premières libérées initialement sur les 360
+    const liberated =
+      number === 3 ||
+      number === 5 ||
+      number === 7 ||
+      (number >= 8 && number <= 88 && number % 2 === 1);
     const padded = String(number).padStart(3, '0');
     const matchedAmb = ambByNum.get(number) || null;
     const symbolicTitle = `Amazone #${padded} ${epithet}`;
@@ -1087,6 +1488,181 @@ export const INITIAL_PROFILES: IndividualProfile[] = [
     participationsCount: 6,
     duosCount: 1,
   },
+  {
+    id: 'prof-fatou-costa',
+    slug: 'fatou-costa',
+    name: 'Fatou Costa',
+    firstName: 'Fatou',
+    lastName: 'Costa',
+    handle: '@fatou_bahia',
+    nationId: 'bresil',
+    countryName: 'Brésil',
+    countryFlag: '🇧🇷',
+    city: 'Salvador de Bahia',
+    role: 'SPECIALIST',
+    status: 'ACTIVE',
+    categoryId: 'danse',
+    categoryLabel: 'Danse & Mouvement',
+    avatarUrl: '/assets/protagonists/fatou-diallo.jpg',
+    presentation:
+      'Productrice culturelle et chorégraphe afro-atlantique à Salvador de Bahia. Ambassadrice de l’Amazone #008 (Fraternité).',
+    quote: 'La fraternité est une traversée où chaque rythme répond à un autre.',
+    parcours: [
+      { id: 'pk-fc1', year: '2026', title: 'Ambassadrice Amazone #008', location: 'Salvador de Bahia', description: 'Résidences afro-atlantiques.' },
+    ],
+    participationsCount: 5,
+    duosCount: 2,
+  },
+  {
+    id: 'prof-eleonore-vance',
+    slug: 'eleonore-vance',
+    name: 'Éléonore Vance',
+    firstName: 'Éléonore',
+    lastName: 'Vance',
+    handle: '@eleonore_doc',
+    nationId: 'canada',
+    countryName: 'Canada',
+    countryFlag: '🇨🇦',
+    city: 'Montréal',
+    role: 'SPECIALIST',
+    status: 'ACTIVE',
+    categoryId: 'cinema',
+    categoryLabel: 'Cinéma & Documentaire',
+    avatarUrl: '/assets/protagonists/eleonore-vance.jpg',
+    presentation:
+      'Réalisatrice documentaire à Montréal. Ambassadrice de l’Amazone #009 (Espérance), elle accompagne les récits communautaires nordiques.',
+    quote: 'Filmer avec patience, c’est déjà ouvrir une fenêtre sur demain.',
+    parcours: [
+      { id: 'pk-ev1', year: '2026', title: 'Ambassadrice Amazone #009', location: 'Montréal', description: 'Ateliers d’archives vivantes.' },
+    ],
+    participationsCount: 4,
+    duosCount: 1,
+  },
+  {
+    id: 'prof-nadia-sato',
+    slug: 'nadia-sato',
+    name: 'Dre Nadia Sato',
+    firstName: 'Nadia',
+    lastName: 'Sato',
+    handle: '@nadia_kyoto',
+    nationId: 'japon',
+    countryName: 'Japon',
+    countryFlag: '🇯🇵',
+    city: 'Kyoto',
+    role: 'SPECIALIST',
+    status: 'ACTIVE',
+    categoryId: 'innovation',
+    categoryLabel: 'Innovation & Tech',
+    avatarUrl: '/assets/protagonists/researcher-phd.jpg',
+    presentation:
+      'Chercheuse à Kyoto dédiée à l’observation du geste artisanal et à sa transmission numérique. Ambassadrice de l’Amazone #010 (Lucidité).',
+    quote: 'La main garde une intelligence que les mots seuls ne savent pas dire.',
+    parcours: [
+      { id: 'pk-ns1', year: '2026', title: 'Ambassadrice Amazone #010', location: 'Kyoto', description: 'Cartographie des gestes d’artisans.' },
+    ],
+    participationsCount: 6,
+    duosCount: 2,
+  },
+  {
+    id: 'prof-elena-bellini',
+    slug: 'elena-bellini',
+    name: 'Elena Bellini',
+    firstName: 'Elena',
+    lastName: 'Bellini',
+    handle: '@elena_atelier',
+    nationId: 'italie',
+    countryName: 'Italie',
+    countryFlag: '🇮🇹',
+    city: 'Florence',
+    role: 'SPECIALIST',
+    status: 'ACTIVE',
+    categoryId: 'arts-visuels',
+    categoryLabel: 'Arts visuels & Sculpture',
+    avatarUrl: '/assets/protagonists/helene-saint-amand.jpg',
+    presentation:
+      'Restauratrice et sculptrice à Florence. Ambassadrice de l’Amazone #011 (Honneur), elle relie ateliers toscans et fondeurs africains.',
+    quote: 'La matière répond toujours à la droiture de l’intention.',
+    parcours: [
+      { id: 'pk-eb1', year: '2026', title: 'Ambassadrice Amazone #011', location: 'Florence', description: 'Échanges de sculpture et bronze.' },
+    ],
+    participationsCount: 5,
+    duosCount: 1,
+  },
+  {
+    id: 'prof-adjovi-mensah',
+    slug: 'adjovi-mensah',
+    name: 'Adjovi Mensah',
+    firstName: 'Adjovi',
+    lastName: 'Mensah',
+    handle: '@adjovi_kente',
+    nationId: 'ghana',
+    countryName: 'Ghana',
+    countryFlag: '🇬🇭',
+    city: 'Kumasi',
+    role: 'SPECIALIST',
+    status: 'ACTIVE',
+    categoryId: 'mode',
+    categoryLabel: 'Mode & Textiles',
+    avatarUrl: '/assets/protagonists/adjovi-blandine.jpg',
+    presentation:
+      'Tisserande de Kente royal et gardienne des symboles Adinkra à Kumasi. Ambassadrice de l’Amazone #012 (Fidélité).',
+    quote: 'Chaque motif tissé est une promesse tenue devant les anciens.',
+    parcours: [
+      { id: 'pk-am2', year: '2026', title: 'Ambassadrice Amazone #012', location: 'Kumasi', description: 'Coopérative Adinkra Living Loom.' },
+    ],
+    participationsCount: 7,
+    duosCount: 2,
+  },
+  {
+    id: 'prof-salma-bennani',
+    slug: 'salma-bennani',
+    name: 'Salma Bennani',
+    firstName: 'Salma',
+    lastName: 'Bennani',
+    handle: '@salma_fes',
+    nationId: 'maroc',
+    countryName: 'Maroc',
+    countryFlag: '🇲🇦',
+    city: 'Fès',
+    role: 'SPECIALIST',
+    status: 'ACTIVE',
+    categoryId: 'architecture',
+    categoryLabel: 'Architecture & Habitat',
+    avatarUrl: '/assets/images/expertises_artisanat_1792085293909.jpg',
+    presentation:
+      'Architecte spécialiste de la terre crue et du zellige géométrique entre Fès et la vallée du Draa.',
+    quote: 'La géométrie traditionnelle respire avec le climat et l’hospitalité.',
+    parcours: [
+      { id: 'pk-sb1', year: '2026', title: 'Spécialiste Architecture — Maroc', location: 'Fès', description: 'Ateliers de terre crue durable.' },
+    ],
+    participationsCount: 4,
+    duosCount: 1,
+  },
+  {
+    id: 'prof-meera-nair',
+    slug: 'meera-nair',
+    name: 'Meera Nair',
+    firstName: 'Meera',
+    lastName: 'Nair',
+    handle: '@meera_jaipur',
+    nationId: 'inde',
+    countryName: 'Inde',
+    countryFlag: '🇮🇳',
+    city: 'Jaipur',
+    role: 'SPECIALIST',
+    status: 'ACTIVE',
+    categoryId: 'artisanat',
+    categoryLabel: 'Artisanat & Matières',
+    avatarUrl: '/assets/images/marques_tech_1792086434196.jpg',
+    presentation:
+      'Maître teinturière à l’indigo naturel et chercheuse en ingénierie frugale à Jaipur.',
+    quote: 'La sobriété des moyens révèle la richesse des savoir-faire.',
+    parcours: [
+      { id: 'pk-mn1', year: '2026', title: 'Spécialiste Artisanat — Inde', location: 'Jaipur', description: 'Teintures végétales et indigo.' },
+    ],
+    participationsCount: 4,
+    duosCount: 1,
+  },
 ];
 
 /**
@@ -1098,7 +1674,7 @@ export const INITIAL_PROFILES: IndividualProfile[] = [
 export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   {
     id: 'pub-bj-del-1',
-    title: 'La délégation d’artisanat du Bénin en répétition générale',
+    title: 'Tissage royal de Ganvié',
     nationId: 'benin',
     space: 'delegation',
     categoryId: 'artisanat',
@@ -1117,7 +1693,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-del-2',
-    title: 'Sénan Agossa — Innovation solaire pour les écoles lacustres',
+    title: 'Ingénierie solaire civique',
     nationId: 'benin',
     space: 'delegation',
     categoryId: 'innovation',
@@ -1135,7 +1711,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-cul-1',
-    title: 'Mémoires des Amazones d’Abomey : le chant des gardiennes',
+    title: 'Chant des Amazones',
     nationId: 'benin',
     space: 'culture',
     categoryId: 'patrimoine',
@@ -1154,7 +1730,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-cul-2',
-    title: 'Les perles de bronze et le feu de Ouidah',
+    title: 'Bronzes de Ouidah',
     nationId: 'benin',
     space: 'culture',
     categoryId: 'arts-visuels',
@@ -1171,7 +1747,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-spo-1',
-    title: 'Électrification solaire de 24 ateliers des Jeux',
+    title: 'Énergie solaire rurale',
     nationId: 'benin',
     space: 'sponsors',
     categoryId: 'ecologie',
@@ -1190,7 +1766,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-spo-2',
-    title: 'Bourses de résidence textile Ganvié × Abomey',
+    title: 'Résidences textiles',
     nationId: 'benin',
     space: 'sponsors',
     categoryId: 'mode',
@@ -1209,7 +1785,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-prj-1',
-    title: 'Ateliers Solaires d’Abomey — Projet collectif 2026',
+    title: 'Ateliers d’Abomey',
     nationId: 'benin',
     space: 'projets',
     categoryId: 'innovation',
@@ -1229,7 +1805,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-fr-del-1',
-    title: 'Claire Moreau & les compagnons de Lyon',
+    title: 'Architecture frugale',
     nationId: 'france',
     space: 'delegation',
     categoryId: 'architecture',
@@ -1246,7 +1822,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-fr-spo-1',
-    title: 'Résidences Miroirs 2026 — Lyon × Cotonou',
+    title: 'Résidences Miroirs',
     nationId: 'france',
     space: 'sponsors',
     categoryId: 'cinema',
@@ -1265,7 +1841,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-sn-cul-1',
-    title: 'Sabar Atlantique — Archive vivante de Moussa Diop',
+    title: 'Sabar Atlantique',
     nationId: 'senegal',
     space: 'culture',
     categoryId: 'musique',
@@ -1283,7 +1859,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-pe-prj-1',
-    title: 'Observatoire des Semences d’Altitude — Cusco',
+    title: 'Semences des Andes',
     nationId: 'perou',
     space: 'projets',
     categoryId: 'gastronomie',
@@ -1302,7 +1878,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-sika-2',
-    title: 'Les motifs royaux de Ganvié',
+    title: 'Motifs de Ganvié',
     nationId: 'benin',
     space: 'culture',
     categoryId: 'artisanat',
@@ -1319,7 +1895,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-senan-vid',
-    title: 'Énergie solaire des lagunes',
+    title: 'Lagunes solaires',
     nationId: 'benin',
     space: 'projets',
     categoryId: 'innovation',
@@ -1337,7 +1913,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-pe-amara-vid',
-    title: 'Tissage d’altitude à Cusco',
+    title: 'Tissage de Cusco',
     nationId: 'perou',
     space: 'culture',
     categoryId: 'mode',
@@ -1355,7 +1931,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-pe-amara-img',
-    title: 'Les semences de la Vallée Sacrée',
+    title: 'Vallée Sacrée',
     nationId: 'perou',
     space: 'projets',
     categoryId: 'gastronomie',
@@ -1372,7 +1948,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-fr-claire-vid',
-    title: 'Architecture de terre & bois',
+    title: 'Terre & Bois',
     nationId: 'france',
     space: 'delegation',
     categoryId: 'architecture',
@@ -1390,7 +1966,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-kpedetin-vid',
-    title: 'L’art du bronze à Ouidah',
+    title: 'L’art du bronze',
     nationId: 'benin',
     space: 'culture',
     categoryId: 'arts-visuels',
@@ -1408,7 +1984,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-bj-kpedetin-img',
-    title: 'Pièces d’orfèvrerie d’Abomey',
+    title: 'Orfèvrerie d’Abomey',
     nationId: 'benin',
     space: 'delegation',
     categoryId: 'arts-visuels',
@@ -1425,7 +2001,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-sn-ayaba-vid',
-    title: 'Les ruchers des mangroves',
+    title: 'Ruchers de mangrove',
     nationId: 'senegal',
     space: 'culture',
     categoryId: 'ecologie',
@@ -1443,7 +2019,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-sn-ayaba-img',
-    title: 'Récolte d’ambre au Sine-Saloum',
+    title: 'Miel du Sine-Saloum',
     nationId: 'senegal',
     space: 'projets',
     categoryId: 'ecologie',
@@ -1460,7 +2036,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-ci-senami-vid',
-    title: 'Voix des bâtisseuses de Grand-Bassam',
+    title: 'Voix de Grand-Bassam',
     nationId: 'cote-divoire',
     space: 'culture',
     categoryId: 'cinema',
@@ -1478,7 +2054,7 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
   },
   {
     id: 'pub-ci-senami-img',
-    title: 'Mémoires des marchés atlantiques',
+    title: 'Mémoires atlantiques',
     nationId: 'cote-divoire',
     space: 'delegation',
     categoryId: 'cinema',
@@ -1492,6 +2068,147 @@ export const INITIAL_PUBLICATIONS: CanonicalPublication[] = [
     status: 'PUBLISHED',
     juryScoreAvg: 87,
     createdAt: '2026-02-14T11:00:00Z',
+  },
+  {
+    id: 'pub-br-del-1',
+    title: 'Rythmes de Bahia',
+    nationId: 'bresil',
+    space: 'delegation',
+    categoryId: 'danse',
+    authorId: 'prof-fatou-costa',
+    authorName: 'Fatou Costa',
+    authorRole: 'SPECIALIST',
+    mediaType: 'video',
+    mediaUrl: '/sample.mp4',
+    posterUrl: '/assets/protagonists/fatou-diallo.jpg',
+    durationLabel: '01:32',
+    synopsis: 'Répétition des créations chorégraphiques de la délégation brésilienne.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 90,
+    createdAt: '2026-02-13T11:00:00Z',
+  },
+  {
+    id: 'pub-br-cul-1',
+    title: 'Chants d’Amazonie',
+    nationId: 'bresil',
+    space: 'culture',
+    categoryId: 'ecologie',
+    authorId: 'prof-fatou-costa',
+    authorName: 'Fatou Costa',
+    authorRole: 'SPECIALIST',
+    mediaType: 'image',
+    mediaUrl: '/assets/images/sagesses_resilience_1792083778313.jpg',
+    posterUrl: '/assets/images/sagesses_resilience_1792083778313.jpg',
+    synopsis: 'Dialogue culturel entre musiciens de Bahia et gardiens forestiers.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 89,
+    createdAt: '2026-02-12T11:00:00Z',
+  },
+  {
+    id: 'pub-ca-del-1',
+    title: 'Récits de Montréal',
+    nationId: 'canada',
+    space: 'delegation',
+    categoryId: 'cinema',
+    authorId: 'prof-eleonore-vance',
+    authorName: 'Éléonore Vance',
+    authorRole: 'SPECIALIST',
+    mediaType: 'video',
+    mediaUrl: '/sample.mp4',
+    posterUrl: '/assets/protagonists/eleonore-vance.jpg',
+    durationLabel: '01:44',
+    synopsis: 'Ateliers d’archives audiovisuelles portés par la délégation canadienne.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 88,
+    createdAt: '2026-02-11T11:00:00Z',
+  },
+  {
+    id: 'pub-jp-del-1',
+    title: 'Gestes de Kyoto',
+    nationId: 'japon',
+    space: 'delegation',
+    categoryId: 'innovation',
+    authorId: 'prof-nadia-sato',
+    authorName: 'Dre Nadia Sato',
+    authorRole: 'SPECIALIST',
+    mediaType: 'video',
+    mediaUrl: '/sample.mp4',
+    posterUrl: '/assets/protagonists/researcher-phd.jpg',
+    durationLabel: '01:28',
+    synopsis: 'Transmission des savoir-faire manuels et kintsugi contemporain.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 91,
+    createdAt: '2026-02-10T11:00:00Z',
+  },
+  {
+    id: 'pub-it-del-1',
+    title: 'Sculpture en Toscane',
+    nationId: 'italie',
+    space: 'delegation',
+    categoryId: 'arts-visuels',
+    authorId: 'prof-elena-bellini',
+    authorName: 'Elena Bellini',
+    authorRole: 'SPECIALIST',
+    mediaType: 'video',
+    mediaUrl: '/sample.mp4',
+    posterUrl: '/assets/protagonists/helene-saint-amand.jpg',
+    durationLabel: '01:50',
+    synopsis: 'Restauration de patrimoine et dialogue avec les fondeurs de Ouidah.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 90,
+    createdAt: '2026-02-09T11:00:00Z',
+  },
+  {
+    id: 'pub-gh-del-1',
+    title: 'Kente de Kumasi',
+    nationId: 'ghana',
+    space: 'delegation',
+    categoryId: 'mode',
+    authorId: 'prof-adjovi-mensah',
+    authorName: 'Adjovi Mensah',
+    authorRole: 'SPECIALIST',
+    mediaType: 'video',
+    mediaUrl: '/sample.mp4',
+    posterUrl: '/assets/protagonists/adjovi-blandine.jpg',
+    durationLabel: '01:35',
+    synopsis: 'Tissage d’apparat et géométrie sacrée des maîtresses tisserandes du Ghana.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 92,
+    createdAt: '2026-02-08T11:00:00Z',
+  },
+  {
+    id: 'pub-ma-del-1',
+    title: 'Zellige de Fès',
+    nationId: 'maroc',
+    space: 'delegation',
+    categoryId: 'architecture',
+    authorId: 'prof-salma-bennani',
+    authorName: 'Salma Bennani',
+    authorRole: 'SPECIALIST',
+    mediaType: 'image',
+    mediaUrl: '/assets/images/expertises_artisanat_1792085293909.jpg',
+    posterUrl: '/assets/images/expertises_artisanat_1792085293909.jpg',
+    synopsis: 'Architecture bioclimatique et artisanat géométrique de la délégation marocaine.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 89,
+    createdAt: '2026-02-07T11:00:00Z',
+  },
+  {
+    id: 'pub-in-del-1',
+    title: 'Indigo de Jaipur',
+    nationId: 'inde',
+    space: 'delegation',
+    categoryId: 'artisanat',
+    authorId: 'prof-meera-nair',
+    authorName: 'Meera Nair',
+    authorRole: 'SPECIALIST',
+    mediaType: 'image',
+    mediaUrl: '/assets/images/marques_tech_1792086434196.jpg',
+    posterUrl: '/assets/images/marques_tech_1792086434196.jpg',
+    synopsis: 'Rencontre entre soieries naturelles et technologies durables.',
+    status: 'PUBLISHED',
+    juryScoreAvg: 88,
+    createdAt: '2026-02-06T11:00:00Z',
   },
 ];
 

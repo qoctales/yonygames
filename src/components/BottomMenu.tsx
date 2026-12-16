@@ -1,7 +1,7 @@
 import React from 'react';
-import { Globe2, Shield, User } from 'lucide-react';
+import { Crown, Globe2, User } from 'lucide-react';
 import { ViewScreen } from '../types';
-import { DuocumentairesTvIcon } from './YonywoodBrandIcons';
+import { DuoSplitEggIcon } from './YonywoodBrandIcons';
 
 interface BottomMenuProps {
   currentScreen: ViewScreen;
@@ -32,6 +32,7 @@ export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigat
     currentScreen.type === 'profile' ||
     currentScreen.type === 'protagonist_profile' ||
     currentScreen.type === 'organization_profile' ||
+    currentScreen.type === 'notifications' ||
     currentScreen.type === 'settings' ||
     currentScreen.type === 'submit_story' ||
     currentScreen.type === 'admin_dashboard';
@@ -48,7 +49,7 @@ export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigat
     {
       id: 'duos',
       label: 'Duos',
-      icon: DuocumentairesTvIcon,
+      icon: DuoSplitEggIcon,
       isActive: isDuosActive,
       onClick: () => onNavigate({ type: 'duo_feed' }),
       screenId: 'menu-item-duos',
@@ -56,7 +57,7 @@ export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigat
     {
       id: 'amazones',
       label: 'Amazones',
-      icon: Shield,
+      icon: Crown,
       isActive: isAmazonesActive,
       onClick: () => onNavigate({ type: 'amazones' }),
       screenId: 'menu-item-amazones',
@@ -98,18 +99,10 @@ export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigat
                     : 'bg-transparent text-stone-600 group-hover:bg-stone-100/80'
                 }`}
               >
-                {item.id === 'duos' ? (
-                  <DuocumentairesTvIcon
-                    className="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
-                    strokeWidth={1.75}
-                    isActive={item.isActive}
-                  />
-                ) : (
-                  <Icon
-                    className="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
-                    strokeWidth={1.75}
-                  />
-                )}
+                <Icon
+                  className="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
+                  strokeWidth={1.75}
+                />
               </div>
 
               <span
