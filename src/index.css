@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-heading: 'Nunito', system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-editorial: 'Nunito', system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+    
+    --color-bg: #FFFFFF;
+    --color-surface: #FFFFFF;
+    --color-text: #1C1917;
+    --color-text-secondary: #57534E;
+    --color-border: #E7E5E4;
+    --color-accent-solar: #E8B13A;
+    --color-accent-earth: #003399;
+    --color-clairiere-tint: #FAFAF9;
+    
+    --color-bg-dark: #05102E;
+    --color-surface-dark: #071538;
+    --color-text-dark: #F5F1E8;
+    --color-text-dark-secondary: #A8B3C9;
+
+    --color-yony-blue: #003399;
+    --color-yony-gold: #E8B13A;
+    --color-terracotta: #003399;
+    --color-terracotta-hover: #002673;
+
+    /* Couleurs d'en-tête officielles Les Jeux de Yony */
+    --color-header-logo: #003399;
+    --color-header-stories: #05102E;
+    --color-header-stories-gradient: #05102E;
+    --color-header-bg: #FFFFFF;
+    --story-ring-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+
+    /* Design tokens */
+    --gold: #E8B13A;
+    --terracotta: #003399;
+    --gold-spoke: #E8B13A;
+    --muted: #78716C;
+
+    --icon-stroke-width: 1.75;
+    --icon-color-idle: #44403C;
+    --icon-color-active: #FFFFFF;
+    --icon-bg-active: #003399;
+    --icon-size-default: 24px;
+    --icon-size-card: 36px;
+  }
+
+  html, body {
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safe Area Support for Notch and Dynamic Island / Home Indicator */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  h1, h2, h3, h4, .font-editorial, .font-heading {
+    font-family: var(--font-heading);
+    font-style: normal;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2 {
+    font-weight: 600;
+  }
+
+  h3, h4 {
+    font-weight: 500;
+  }
+}
+
+.font-editorial {
+  font-family: 'Nunito', system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.005em;
+}
+
+.font-heading {
+  font-family: 'Nunito', system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-style: normal;
+  letter-spacing: 0.005em;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Custom organic mask for protagonist universe portraits */
+.mask-organic {
+  border-radius: 46% 54% 48% 52% / 51% 47% 53% 49%;
+}
+
+.mask-organic-alt {
+  border-radius: 53% 47% 54% 46% / 48% 53% 47% 52%;
+}
+
+/* Subtle organic aura */
+.aura-solar {
+  background: radial-gradient(circle, rgba(200, 155, 60, 0.18) 0%, rgba(200, 155, 60, 0.04) 55%, transparent 70%);
+}
+
+.aura-clairiere {
+  background: radial-gradient(circle, rgba(243, 233, 210, 0.9) 0%, rgba(245, 241, 232, 0.3) 65%, transparent 80%);
+}
+
+/* Animation de respiration pour les halos du soleil (Portraits) */
+@keyframes breatheSvg {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.22;
+  }
+}
+
+.animate-breathe-svg {
+  transform-origin: 50px 50px;
+  transform-box: view-box;
+  animation: breatheSvg 4s ease-in-out infinite;
+}
+
+@keyframes breatheSvgInner {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.35;
+  }
+}
+
+.animate-breathe-svg-inner {
+  transform-origin: 50px 50px;
+  transform-box: view-box;
+  animation: breatheSvgInner 4s ease-in-out infinite;
+}
+
+/* Halos de respiration céleste discrète pour la Matrice */
+@keyframes matrixAuraDrift {
+  0% {
+    transform: translate(-5%, -5%) scale(0.98);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate(8%, 8%) scale(1.05);
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate(-5%, -5%) scale(0.98);
+    opacity: 0.18;
+  }
+}
+
+.animate-matrix-aura {
+  animation: matrixAuraDrift 20s ease-in-out infinite;
+}
+
+/* Animation de pulsation douce pour le halo fin du niveau 1 Lumières */
+@keyframes pulseHaloLumiere {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-halo {
+  animation: pulseHaloLumiere 3.2s ease-in-out infinite;
+}
+
+@keyframes fadeInFineRing {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-ring-1 {
+  animation: fadeInFineRing 500ms ease-out 0ms both;
+}
+
+.animate-fade-in-ring-2 {
+  animation: fadeInFineRing 500ms ease-out 80ms both;
+}
+
+.animate-fade-in-ring-3 {
+  animation: fadeInFineRing 500ms ease-out 160ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-halo,
+  .animate-fade-in-ring-1,
+  .animate-fade-in-ring-2,
+  .animate-fade-in-ring-3,
+  .animate-breathe-svg,
+  .animate-breathe-svg-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Utilitaires de défilement masqué multi-navigateurs (iOS, Android, Chrome, Safari, Firefox) */
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner,
+.no-scrollbar::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar-thumb,
+.no-scrollbar::-webkit-scrollbar-track,
+[class*="overflow-x-auto"]::-webkit-scrollbar,
+[class*="overflow-x-auto"]::-webkit-scrollbar-thumb,
+[class*="overflow-x-auto"]::-webkit-scrollbar-track,
+[class*="overflow-y-auto"]::-webkit-scrollbar,
+[class*="overflow-y-auto"]::-webkit-scrollbar-thumb,
+[class*="overflow-y-auto"]::-webkit-scrollbar-track {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  -webkit-appearance: none !important;
+}
+
+*,
+.no-scrollbar,
+[class*="overflow-x-auto"],
+[class*="overflow-y-auto"] {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+  -webkit-overflow-scrolling: auto !important;
+}
+
+/* Logo officiel YonyWood — Redimensionnement réactif fluide via clamp() */
+.yonywood-header-logo {
+  /* Mobile (< 600px) : 50 à 55 % de la largeur, max 240px */
+  width: clamp(195px, 56vw, 240px);
+  height: auto;
+  aspect-ratio: 1615.2 / 384;
+  max-width: 100%;
+}
+
+@media (min-width: 600px) {
+  /* Tablette (600 à 1024px) : 240 à 280px */
+  .yonywood-header-logo {
+    width: clamp(240px, 32vw, 280px);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Web / Desktop (> 1024px) : 270 à 305px */
+  .yonywood-header-logo {
+    width: clamp(270px, 22vw, 305px);
+  }
+}
+
+/* Animation onde sonore moderne, fluide et aérienne */
+@keyframes modernWave {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.6;
+  }
+}
+
+.animate-modern-wave {
+  animation: modernWave 0.8s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+
+
+
