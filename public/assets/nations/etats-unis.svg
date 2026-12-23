@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-etats-unis" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#111C3D"/>
+  <stop offset="45%" stop-color="#29487A"/>
+  <stop offset="74%" stop-color="#E17C3E"/>
+  <stop offset="100%" stop-color="#F7CA69"/>
+    </linearGradient>
+    <radialGradient id="sun-etats-unis" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-etats-unis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-etats-unis)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="270" r="144" fill="url(#sun-etats-unis)"/>
+    <!-- Mesas monumentales du Sud-Ouest sous un ciel étoilé -->
+    <path d="M0,452 L360,452 L360,640 L0,640 Z" fill="#843827" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#BA5234" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="18,452 46,320 112,318 136,452"/>
+      <polygon points="218,452 246,296 312,294 338,452"/>
+      <polygon points="148,452 162,366 196,366 208,452" fill="#9E4229"/>
+    </g>
+    <!-- Rivière serpentant dans le canyon au crépuscule -->
+    <path d="M168,452 Q140,515 210,558 Q258,590 198,640 L124,640 Q186,586 138,548 Q98,512 152,452 Z" fill="#2A4D7D" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M148,584 Q172,574 188,586" stroke="#FCD678" stroke-width="2.5" fill="none"/>
+    <!-- Silhouette de pins & sauge du désert -->
+    <g fill="#231D22" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,640 L0,520 Q56,535 92,585 L92,640 Z"/>
+      <path d="M360,640 L360,512 Q302,532 268,586 L268,640 Z"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

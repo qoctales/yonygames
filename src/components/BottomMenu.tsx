@@ -1,7 +1,13 @@
 import React from 'react';
-import { Crown, Globe2, User } from 'lucide-react';
 import { ViewScreen } from '../types';
-import { DuoSplitEggIcon } from './YonywoodBrandIcons';
+import {
+  AmazonesCrownIcon,
+  DuosIntersectingCirclesIcon,
+  NationsGlobeIcon,
+  VoyageEggIcon,
+} from './YonywoodBrandIcons';
+
+import { useI18n } from '../i18n/i18nContext';
 
 interface BottomMenuProps {
   currentScreen: ViewScreen;
@@ -9,6 +15,8 @@ interface BottomMenuProps {
 }
 
 export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigate }) => {
+  const { t } = useI18n();
+
   if (currentScreen.type === 'video_player') {
     return null;
   }
@@ -28,47 +36,42 @@ export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigat
 
   const isAmazonesActive = currentScreen.type === 'amazones';
 
-  const isProfileActive =
-    currentScreen.type === 'profile' ||
-    currentScreen.type === 'protagonist_profile' ||
-    currentScreen.type === 'organization_profile' ||
-    currentScreen.type === 'notifications' ||
-    currentScreen.type === 'settings' ||
-    currentScreen.type === 'submit_story' ||
-    currentScreen.type === 'admin_dashboard';
+  const isVoyageActive =
+    currentScreen.type === 'voyage' ||
+    currentScreen.type === 'voyage_destination';
 
   const menuItems = [
     {
       id: 'nations',
-      label: 'Nations',
-      icon: Globe2,
+      label: t.nav.nations,
+      icon: NationsGlobeIcon,
       isActive: isNationsActive,
       onClick: () => onNavigate({ type: 'nations' }),
       screenId: 'menu-item-nations',
     },
     {
       id: 'duos',
-      label: 'Duos',
-      icon: DuoSplitEggIcon,
+      label: t.nav.duos,
+      icon: DuosIntersectingCirclesIcon,
       isActive: isDuosActive,
       onClick: () => onNavigate({ type: 'duo_feed' }),
       screenId: 'menu-item-duos',
     },
     {
       id: 'amazones',
-      label: 'Amazones',
-      icon: Crown,
+      label: t.nav.amazones,
+      icon: AmazonesCrownIcon,
       isActive: isAmazonesActive,
       onClick: () => onNavigate({ type: 'amazones' }),
       screenId: 'menu-item-amazones',
     },
     {
-      id: 'profile',
-      label: 'Profil',
-      icon: User,
-      isActive: isProfileActive,
-      onClick: () => onNavigate({ type: 'profile' }),
-      screenId: 'menu-item-profile',
+      id: 'voyage',
+      label: t.nav.voyage,
+      icon: VoyageEggIcon,
+      isActive: isVoyageActive,
+      onClick: () => onNavigate({ type: 'voyage' }),
+      screenId: 'menu-item-voyage',
     },
   ];
 
@@ -80,7 +83,7 @@ export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigat
         className="pointer-events-auto max-w-[380px] sm:max-w-[420px] mx-auto bg-white/95 border border-stone-200/90 rounded-full shadow-2xl shadow-stone-900/10 px-2 sm:px-3 py-1 sm:py-1.5 flex items-center justify-between gap-1"
       >
         {menuItems.map((item) => {
-          const Icon = item.icon as any;
+          const Icon = item.icon;
           return (
             <button
               key={item.id}
@@ -93,14 +96,15 @@ export const BottomMenu: React.FC<BottomMenuProps> = ({ currentScreen, onNavigat
               }`}
             >
               <div
-                className={`w-8 h-8 sm:w-10 sm:h-10 aspect-square shrink-0 rounded-full flex items-center justify-center transition-all duration-200 ${
+                className={`w-8 h-8 sm:w-10 sm:h-10 aspect-square shrink-0 rounded-full flex items-center justify-center transition-colors duration-200 ${
                   item.isActive
-                    ? 'bg-[#003399] text-[#E8B13A] shadow-sm'
+                    ? 'bg-transparent'
                     : 'bg-transparent text-stone-600 group-hover:bg-stone-100/80'
                 }`}
               >
                 <Icon
-                  className="w-4.5 h-4.5 sm:w-5 sm:h-5 shrink-0"
+                  isActive={item.isActive}
+                  className="w-5 h-5 sm:w-5.5 sm:h-5.5 shrink-0"
                   strokeWidth={1.75}
                 />
               </div>

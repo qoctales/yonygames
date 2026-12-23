@@ -25,7 +25,19 @@ import { AmazoneHeroineArt, hasHeroineArtwork } from './AmazoneHeroineArt';
 import { celestialAudio } from '../../utils/celestialAudio';
 import { HeaderCenterPortal } from '../HeaderCenterPortal';
 import { VideoCardShareModal } from '../VideoCardShareModal';
-import { ElegantInfoIcon } from '../YonywoodBrandIcons';
+import { OpenBookIcon } from '../YonywoodBrandIcons';
+import { useAuth } from '../../services/authContext';
+import { useI18n } from '../../i18n/i18nContext';
+import { getLocalizedAmazoneValue } from '../../data/amazoneValuesI18n';
+
+function shuffleCards<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 interface AmazonesCarouselScreenProps {
   onNavigate: (screen: ViewScreen) => void;
@@ -49,17 +61,29 @@ type InfoModalState =
 
 const NATION_FLAGS: Record<string, string> = {
   benin: '🇧🇯',
-  france: '🇫🇷',
-  senegal: '🇸🇳',
+  'sao-tome-et-principe': '🇸🇹',
+  gabon: '🇬🇦',
+  'afrique-du-sud': '🇿🇦',
+  madagascar: '🇲🇬',
+  ethiopie: '🇪🇹',
+  egypte: '🇪🇬',
+  maroc: '🇲🇦',
+  'suede-sapmi': '🇸🇪',
+  turquie: '🇹🇷',
+  inde: '🇮🇳',
+  vietnam: '🇻🇳',
   japon: '🇯🇵',
+  indonesie: '🇮🇩',
+  australie: '🇦🇺',
+  vanuatu: '🇻🇺',
+  aotearoa: '🇳🇿',
+  'rapa-nui': '🇨🇱',
   perou: '🇵🇪',
   bresil: '🇧🇷',
-  maroc: '🇲🇦',
-  'cote-divoire': '🇨🇮',
-  canada: '🇨🇦',
-  inde: '🇮🇳',
-  ghana: '🇬🇭',
-  italie: '🇮🇹',
+  colombie: '🇨🇴',
+  mexique: '🇲🇽',
+  jamaique: '🇯🇲',
+  'etats-unis': '🇺🇸',
 };
 
 const SacredSeedsRow: React.FC<{ seeds: SacredSeed[] }> = ({ seeds }) => {
@@ -109,6 +133,9 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
   initialAmazoneId,
   initialIndex,
 }) => {
+  const { competitionActor } = useAuth();
+  const { lang, t } = useI18n();
+  const isDelegationMember = Boolean(competitionActor);
   const [filter, setFilter] = useState<AmazoneFilter>('all');
   const [search, setSearch] = useState('');
   const [amazones, setAmazones] = useState<AmazoneCatalogEntry[]>([]);
@@ -131,15 +158,21 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
     try {
       const data = await yonyRepository.getAmazones(status, q);
       const completeItems = data.items.filter(
-        (a) => Boolean(a.ambassador) && hasHeroineArtwork(a.value)
+        (a) =>
+          Boolean(a.ambassador) &&
+          Boolean(a.ambassador?.portraitUrl) &&
+          hasHeroineArtwork(a.value)
       );
-      setAmazones(completeItems);
+      const shouldShuffle =
+        !isDelegationMember && !initialAmazoneId && q === '' && status === 'all';
+      const finalItems = shouldShuffle ? shuffleCards(completeItems) : completeItems;
+      setAmazones(finalItems);
       if (initialAmazoneId && q === '' && status === 'all') {
-        const idx = completeItems.findIndex((a) => a.id === initialAmazoneId);
+        const idx = finalItems.findIndex((a) => a.id === initialAmazoneId);
         setActiveIndex(idx >= 0 ? idx : initialIndex ?? 0);
       } else if (typeof initialIndex === 'number' && q === '' && status === 'all') {
         setActiveIndex(
-          completeItems.length > 0 ? Math.min(initialIndex, completeItems.length - 1) : 0
+          finalItems.length > 0 ? Math.min(initialIndex, finalItems.length - 1) : 0
         );
       } else {
         setActiveIndex(0);
@@ -168,57 +201,59 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
 
   return (
     <div className="w-full h-full max-h-full pb-20 sm:pb-24 pt-safe overflow-hidden flex flex-col justify-between bg-[#FFFFFF] text-[#1C1917] select-none">
-      {/* Zone commune centrée dans le header : Valeurs libérées / À libérer + Recherche */}
-      <HeaderCenterPortal>
-        <div className="w-full max-w-[380px] sm:max-w-[410px] bg-stone-100 border border-stone-200/90 rounded-2xl p-1 flex items-center gap-1 shadow-xs">
-          <button
-            type="button"
-            onClick={() => toggleFilter('LIBERATED')}
-            className={`px-2.5 h-7.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              filter === 'LIBERATED'
-                ? 'bg-[#003399] text-white shadow-xs'
-                : 'text-stone-700 hover:bg-white/70'
-            }`}
-          >
-            Valeurs libérées
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleFilter('PENDING')}
-            className={`px-2.5 h-7.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              filter === 'PENDING'
-                ? 'bg-[#003399] text-white shadow-xs'
-                : 'text-stone-700 hover:bg-white/70'
-            }`}
-          >
-            À libérer
-          </button>
+      {/* Barre de filtres et recherche réservée aux membres de délégation */}
+      {isDelegationMember && (
+        <HeaderCenterPortal>
+          <div className="w-full max-w-[380px] sm:max-w-[410px] bg-stone-100 border border-stone-200/90 rounded-2xl p-1 flex items-center gap-1 shadow-xs">
+            <button
+              type="button"
+              onClick={() => toggleFilter('LIBERATED')}
+              className={`px-2.5 h-7.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                filter === 'LIBERATED'
+                  ? 'bg-[#003399] text-white shadow-xs'
+                  : 'text-stone-700 hover:bg-white/70'
+              }`}
+            >
+              Valeurs libérées
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleFilter('PENDING')}
+              className={`px-2.5 h-7.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                filter === 'PENDING'
+                  ? 'bg-[#003399] text-white shadow-xs'
+                  : 'text-stone-700 hover:bg-white/70'
+              }`}
+            >
+              À libérer
+            </button>
 
-          <div className="w-px h-4.5 bg-stone-200 mx-0.5 shrink-0" />
+            <div className="w-px h-4.5 bg-stone-200 mx-0.5 shrink-0" />
 
-          <div className="relative flex-1 min-w-0">
-            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => handleSearch(e.target.value)}
-              placeholder="Rechercher..."
-              aria-label="Rechercher une valeur ou une ambassadrice"
-              className="w-full h-7.5 pl-7.5 pr-6 rounded-xl bg-white/85 focus:bg-white text-xs text-stone-900 placeholder:text-stone-400 outline-none border border-transparent focus:border-[#003399]/30 transition-colors"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => handleSearch('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
-                aria-label="Effacer"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            )}
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => handleSearch(e.target.value)}
+                placeholder="Rechercher..."
+                aria-label="Rechercher une valeur ou une ambassadrice"
+                className="w-full h-7.5 pl-7.5 pr-6 rounded-xl bg-white/85 focus:bg-white text-xs text-stone-900 placeholder:text-stone-400 outline-none border border-transparent focus:border-[#003399]/30 transition-colors"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => handleSearch('')}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                  aria-label="Effacer"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      </HeaderCenterPortal>
+        </HeaderCenterPortal>
+      )}
 
       {/* Carrousel 3D fenêtré des Amazones (clic sur la carte centrale inactif, réservé aux futures vidéos) */}
       {loading && amazones.length === 0 ? (
@@ -236,7 +271,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
           nextAriaLabel="Amazone suivante"
           emptyState={
             <div className="text-center space-y-2">
-              <p className="text-sm text-stone-600">Aucune Amazone correspondante.</p>
+              <p className="text-sm text-stone-600">{t.amazones.empty}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -245,7 +280,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                 }}
                 className="px-4 py-1.5 rounded-xl bg-[#003399] text-white text-xs font-semibold cursor-pointer"
               >
-                Tout afficher
+                {t.amazones.showAll}
               </button>
             </div>
           }
@@ -260,6 +295,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
               ? amb.countryFlag
               : NATION_FLAGS[entry.linkedNationId] || '🌍';
             const countryName = amb ? amb.countryName : entry.linkedNationName;
+            const localizedVal = getLocalizedAmazoneValue(entry.value, lang);
 
             return (
               <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-b from-[#003399] via-[#00246B] to-[#05102E] text-white">
@@ -303,8 +339,15 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                 >
                   <SacredSeedsRow seeds={entry.sacredSeeds} />
 
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {showSymbolicFace && (
+                      <span className="text-[8.5px] font-semibold uppercase tracking-[0.14em] px-2 py-[3px] rounded-full bg-black/45 backdrop-blur-sm border border-white/20 text-white/90">
+                        {t.amazones.illustration}
+                      </span>
+                    )}
+
                   {amb && isCenter && (
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <>
                       {isThisPlaying && (
                         <button
                           type="button"
@@ -355,8 +398,9 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                           <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                         )}
                       </button>
-                    </div>
+                    </>
                   )}
+                  </div>
                 </div>
 
                 {/* Milieu droite vertical : Information + Partage */}
@@ -397,7 +441,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                           : `En savoir plus sur l’Amazone ${entry.value}`
                       }
                     >
-                      <ElegantInfoIcon className="w-4 h-4" />
+                      <OpenBookIcon className="w-4 h-4" />
                     </button>
 
                     <button
@@ -427,43 +471,45 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                     onTouchStart={(e) => e.stopPropagation()}
                   >
                     <div className="min-w-0 flex-1 space-y-1">
-                      <p className="text-[10px] uppercase tracking-[0.14em] text-[#E8B13A] font-semibold truncate">
-                        {entry.value}
-                      </p>
-
                       {amb && !showSymbolicFace ? (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            celestialAudio.playOrbSelect();
-                            onNavigate({
-                              type: 'profile',
-                              protagonistId: amb.profileId,
-                              returnTo: {
-                                type: 'amazones',
-                                initialAmazoneId: entry.id,
-                                initialIndex: activeIndex,
-                              },
-                            });
-                          }}
-                          className="flex items-baseline gap-1.5 max-w-full text-left font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug hover:text-[#E8B13A] transition-colors cursor-pointer"
-                          title={`Ouvrir le profil de ${firstName}`}
-                        >
-                          <span className="truncate">{firstName}</span>
-                          <span className="text-[11px] font-medium text-white/75 shrink-0">
-                            · Égérie
-                          </span>
-                        </button>
+                        <>
+                          <p className="text-[10px] uppercase tracking-[0.14em] text-[#E8B13A] font-semibold truncate">
+                            {localizedVal.label}
+                          </p>
+
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              celestialAudio.playOrbSelect();
+                              onNavigate({
+                                type: 'profile',
+                                protagonistId: amb.profileId,
+                                returnTo: {
+                                  type: 'amazones',
+                                  initialAmazoneId: entry.id,
+                                  initialIndex: activeIndex,
+                                },
+                              });
+                            }}
+                            className="flex items-baseline gap-1.5 max-w-full text-left font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug hover:text-[#E8B13A] transition-colors cursor-pointer"
+                            title={firstName}
+                          >
+                            <span className="truncate">{firstName}</span>
+                            <span className="text-[11px] font-medium text-white/75 shrink-0">
+                              · {t.amazones.yonyStar}
+                            </span>
+                          </button>
+
+                          <p className="text-[11.5px] sm:text-xs text-white/85 font-medium truncate">
+                            {countryFlag} {countryName}
+                          </p>
+                        </>
                       ) : (
-                        <p className="font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug truncate">
-                          {entry.liberationStatus === 'LIBERATED' ? 'Libérée' : 'À libérer'}
+                        <p className="font-heading text-base sm:text-[17px] font-semibold tracking-tight leading-snug text-[#E8B13A] truncate">
+                          {localizedVal.label}
                         </p>
                       )}
-
-                      <p className="text-[11.5px] sm:text-xs text-white/85 font-medium truncate">
-                        {countryFlag} {countryName}
-                      </p>
                     </div>
 
                     {amb && (
@@ -485,12 +531,12 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                         className="relative w-[52px] h-[88px] sm:w-[58px] sm:h-[98px] shrink-0 rounded-xl overflow-hidden border border-white/70 ring-1 ring-[#E8B13A]/55 bg-[#05102E] shadow-[0_10px_24px_rgba(0,0,0,0.48)] hover:scale-[1.04] active:scale-95 transition-transform duration-200 cursor-pointer"
                         title={
                           showSymbolicFace
-                            ? `Afficher ${firstName}, égérie`
+                            ? `Afficher ${firstName}, Yony Star`
                             : `Afficher l’Amazone ${entry.value}`
                         }
                         aria-label={
                           showSymbolicFace
-                            ? `Afficher ${firstName}, égérie`
+                            ? `Afficher ${firstName}, Yony Star`
                             : `Afficher l’Amazone ${entry.value}`
                         }
                       >
@@ -512,12 +558,13 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                 ) : (
                   <div className="relative z-10 pt-2 space-y-0.5">
                     <p className="text-[10px] uppercase tracking-wider text-[#E8B13A] font-semibold truncate">
-                      {entry.value}
+                      {localizedVal.label}
                     </p>
-                    <p className="font-heading text-xs sm:text-sm font-semibold text-white/95 truncate">
-                      {countryFlag}{' '}
-                      {amb && !showSymbolicFace ? `${firstName} · Égérie` : countryName}
-                    </p>
+                    {amb && !showSymbolicFace && (
+                      <p className="font-heading text-xs sm:text-sm font-semibold text-white/95 truncate">
+                        {countryFlag} {firstName} · {t.amazones.yonyStar}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -607,7 +654,7 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
               <div className="relative z-10 space-y-3">
                 <div className="pr-7 space-y-0.5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#003399]">
-                    Égérie · {selectedInfoModal.amazone.value}
+                    Yony Star · {selectedInfoModal.amazone.value}
                   </p>
                   <h3 className="font-heading text-lg font-bold text-stone-900 leading-tight">
                     {selectedInfoModal.ambassador.fullName}
@@ -723,34 +770,74 @@ export const AmazonesCarouselScreen: React.FC<AmazonesCarouselScreenProps> = ({
                 <X className="w-3.5 h-3.5" />
               </button>
 
-              <div className="relative z-10 px-2 space-y-3">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
-                  {selectedInfoModal.amazone.liberationStatus === 'LIBERATED'
-                    ? 'Amazone libérée'
-                    : 'Amazone à libérer'}
-                </p>
+              {(() => {
+                const modalVal = getLocalizedAmazoneValue(
+                  selectedInfoModal.combo.value,
+                  lang
+                );
+                return (
+                  <div className="relative z-10 px-1 space-y-3">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      {selectedInfoModal.amazone.liberationStatus === 'LIBERATED'
+                        ? t.amazones.liberated
+                        : t.amazones.toLiberate}
+                    </p>
 
-                <h3 className="font-heading text-xl font-bold text-[#003399] tracking-tight">
-                  {selectedInfoModal.combo.value}
-                </h3>
+                    <h3 className="font-heading text-xl font-bold text-[#003399] tracking-tight">
+                      {modalVal.label}
+                    </h3>
 
-                <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#E8B13A]/75 to-transparent mx-auto" />
+                    <p className="inline-flex items-center justify-center gap-1.5 font-heading text-[13px] sm:text-[14px] font-semibold text-stone-800">
+                      <span>{modalVal.factorA}</span>
+                      <span className="text-[#E8B13A] font-bold">×</span>
+                      <span>{modalVal.factorB}</span>
+                    </p>
 
-                <p className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-heading text-[13.5px] sm:text-[15px] font-semibold text-stone-800">
-                  <span>{selectedInfoModal.combo.factorA}</span>
-                  <span className="text-[#E8B13A] font-bold">×</span>
-                  <span>{selectedInfoModal.combo.factorB}</span>
-                </p>
+                    <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#E8B13A]/75 to-transparent mx-auto" />
 
-                {selectedInfoModal.amazone.ambassador && (
-                  <p className="text-[11px] text-stone-500 pt-1">
-                    Égérie :{' '}
-                    <span className="font-semibold text-stone-800">
-                      {selectedInfoModal.amazone.ambassador.fullName.split(/\s+/)[0]}
-                    </span>
-                  </p>
-                )}
-              </div>
+                    <div className="space-y-1 text-center">
+                      <p className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#B57B00]">
+                        {t.amazones.impactHeading}
+                      </p>
+                      <p className="text-[11.5px] text-stone-700 leading-relaxed">
+                        {modalVal.harmony}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const valueKey = selectedInfoModal.amazone.value;
+                        const amazoneId = selectedInfoModal.amazone.id;
+                        setSelectedInfoModal(null);
+                        celestialAudio.playOrbSelect();
+                        onNavigate({
+                          type: 'join',
+                          initialRole: 'YONY_STAR',
+                          initialAmazoneValue: valueKey,
+                          returnTo: {
+                            type: 'amazones',
+                            initialAmazoneId: amazoneId,
+                            initialIndex: activeIndex,
+                          },
+                        });
+                      }}
+                      className="w-full py-2.5 rounded-xl bg-[#003399] hover:bg-[#002673] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      {t.amazones.becomeYonyStar}
+                    </button>
+
+                    {selectedInfoModal.amazone.ambassador && (
+                      <p className="text-[10.5px] text-stone-500">
+                        {t.amazones.yonyStar} :{' '}
+                        <span className="font-semibold text-stone-800">
+                          {selectedInfoModal.amazone.ambassador.fullName.split(/\s+/)[0]}
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           )}
         </div>

@@ -250,12 +250,12 @@ export const AdminSeriesTab: React.FC<AdminSeriesTabProps> = ({
               </form>
             </div>
 
-            {/* Égéries et Collectif */}
+            {/* Yony Stars et Collectif */}
             <div className="bg-white p-6 rounded-3xl border border-stone-200 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold font-serif text-stone-900">
-                    Égéries & Collectif Documentaire
+                    Yony Stars & Collectif Documentaire
                   </h3>
                   <p className="text-xs text-stone-500">
                     Figures d'incarnation et passeurs rattachés à cette série
@@ -275,7 +275,7 @@ export const AdminSeriesTab: React.FC<AdminSeriesTabProps> = ({
                     />
                     <div>
                       <div className="text-xs font-bold text-stone-900">{eff.name}</div>
-                      <div className="text-[10px] text-stone-500">{eff.role || 'Égérie de la Série'}</div>
+                      <div className="text-[10px] text-stone-500">{eff.role || 'Yony Star de la Série'}</div>
                       <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-[#A2482B]/10 text-[#A2482B] text-[9px] font-bold">
                         {eff.status || 'EFFIGIE_SERIE'}
                       </span>

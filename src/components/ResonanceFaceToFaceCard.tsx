@@ -1,18 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, Share, Users } from 'lucide-react';
+import { CheckCircle2, Share } from 'lucide-react';
 import { celestialAudio } from '../utils/celestialAudio';
 import { Protagonist } from '../types';
-import { CompetitionDuoJurySummary } from '../domain/types';
-import { canVoteOnDuo } from '../../shared/competitionRules';
+import { CompetitionDuoJurySummary, SacredSeedId } from '../domain/types';
+import { canVoteOnDuo, getIkinForCategory } from '../../shared/competitionRules';
 import { useAuth } from '../services/authContext';
 import { yonyRepository } from '../domain/repository';
+import { IKIN_PALETTES, IkinSeedIcon } from './yony/IkinSeeds';
 
 interface ResonanceFaceToFaceCardProps {
   protagonistA: Protagonist;
   protagonistB: Protagonist;
   nationALabel?: string;
   nationBLabel?: string;
+  categoryId?: string;
   categoryLabel?: string;
+  ikinElement?: SacredSeedId;
   sharedValue?: string;
   sharedValueFormula?: string;
   seriesTitle?: string;
@@ -52,8 +55,10 @@ export const ResonanceFaceToFaceCard: React.FC<ResonanceFaceToFaceCardProps> = (
   protagonistB,
   nationALabel,
   nationBLabel,
+  categoryId,
+  categoryLabel,
+  ikinElement,
   sharedValue,
-  sharedValueFormula,
   duoId = 'default-duo',
   juryStats,
   isActive = true,
@@ -132,74 +137,11 @@ export const ResonanceFaceToFaceCard: React.FC<ResonanceFaceToFaceCardProps> = (
   const votesCount = juryStats?.votesCount ?? 0;
   const thumbPercent = 100 - displayedA;
   const rightBarWidthPercent = Math.max(0, Math.min(100, 100 - thumbPercent));
+  const resolvedIkin: SacredSeedId = ikinElement || getIkinForCategory(categoryId);
+  const ikinPalette = IKIN_PALETTES[resolvedIkin] || IKIN_PALETTES.terre;
 
   return (
     <div className="relative w-full h-full max-h-full rounded-2xl sm:rounded-3xl overflow-hidden bg-white text-[#0B2A66] px-3.5 py-3.5 sm:px-4.5 sm:py-5 flex flex-col select-none">
-      {/* Courbes décoratives douces : deux arcs en haut à gauche et deux arcs en bas à droite */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 140 140"
-        className="pointer-events-none absolute top-0 left-0 w-24 h-24 sm:w-28 sm:h-28 z-10"
-      >
-        <defs>
-          <linearGradient id="duoArcTopWarm" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F5D99B" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#E6EFFB" stopOpacity="0.06" />
-          </linearGradient>
-          <linearGradient id="duoArcTopBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#9FC5F2" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="#DCEBFB" stopOpacity="0.14" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M 0,0 L 82,0 C 66,46 38,74 0,88 Z"
-          fill="url(#duoArcTopWarm)"
-        />
-        <path
-          d="M 82,0 L 106,0 C 86,58 50,92 0,112 L 0,88 C 38,74 66,46 82,0 Z"
-          fill="url(#duoArcTopBlue)"
-        />
-        <path
-          d="M 106,0 C 86,58 50,92 0,112"
-          fill="none"
-          stroke="#9CC0EE"
-          strokeOpacity="0.28"
-          strokeWidth="1.2"
-        />
-      </svg>
-
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 140 140"
-        className="pointer-events-none absolute bottom-0 right-0 w-24 h-24 sm:w-28 sm:h-28 z-10"
-      >
-        <defs>
-          <linearGradient id="duoArcBottomWarm" x1="100%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#F5D99B" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#E6EFFB" stopOpacity="0.06" />
-          </linearGradient>
-          <linearGradient id="duoArcBottomBlue" x1="100%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#9FC5F2" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="#DCEBFB" stopOpacity="0.14" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M 140,140 L 58,140 C 74,94 102,66 140,52 Z"
-          fill="url(#duoArcBottomWarm)"
-        />
-        <path
-          d="M 58,140 L 34,140 C 54,82 90,48 140,28 L 140,52 C 102,66 74,94 58,140 Z"
-          fill="url(#duoArcBottomBlue)"
-        />
-        <path
-          d="M 34,140 C 54,82 90,48 140,28"
-          fill="none"
-          stroke="#9CC0EE"
-          strokeOpacity="0.28"
-          strokeWidth="1.2"
-        />
-      </svg>
-
       {/* Haut droite : Partage discret sans chevaucher les portraits */}
       {isActive && onShare && (
         <div
@@ -223,16 +165,19 @@ export const ResonanceFaceToFaceCard: React.FC<ResonanceFaceToFaceCardProps> = (
         </div>
       )}
 
-      {/* 1. HAUT CENTRÉ : VALEUR & COMBINAISON */}
-      <div className="relative z-20 w-full shrink-0 text-center pt-1.5 sm:pt-2.5 pb-3 sm:pb-4 px-7">
-        <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#003399] tracking-tight leading-none">
-          {sharedValue || 'Équité'}
+      {/* 1. HAUT CENTRÉ : VALEUR · CATÉGORIE */}
+      <div className="relative z-20 w-full shrink-0 text-center pt-1 sm:pt-2 pb-2.5 sm:pb-3.5 px-7">
+        <h3 className="font-heading text-base sm:text-lg font-bold tracking-tight leading-tight flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5">
+          <span className="text-[#003399]">
+            {sharedValue || 'Équité'}
+          </span>
+          <span className="text-stone-400" aria-hidden="true">
+            ·
+          </span>
+          <span className="inline-block bg-[linear-gradient(90deg,#A81E2A_0%,#D2492B_26%,#C87514_50%,#2A7DB8_76%,#0B4FA8_100%)] bg-clip-text text-transparent">
+            {categoryLabel || 'Danse'}
+          </span>
         </h3>
-        {sharedValueFormula && (
-          <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs font-medium italic text-[#153570]/85 truncate">
-            {sharedValueFormula}
-          </p>
-        )}
       </div>
 
       {/* 2. FACE À FACE DES DEUX PORTRAITS (PROPORTION 9/16 ÉLANCÉE) */}
@@ -245,21 +190,21 @@ export const ResonanceFaceToFaceCard: React.FC<ResonanceFaceToFaceCardProps> = (
           className="group flex-1 min-w-0 flex flex-col items-center cursor-pointer transition-transform active:scale-95"
           title={`Voir ${displayNameA}`}
         >
-          <div className="relative w-full aspect-[9/14.8] sm:aspect-[9/15.5] rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/80 shadow-md bg-stone-100 group-hover:scale-[1.02] transition-transform">
+          <div className="relative w-full aspect-[9/13.5] sm:aspect-[9/14.1] rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/80 shadow-md bg-stone-100 group-hover:scale-[1.02] transition-transform">
             <img
               src={protagonistA.photoUrl}
               alt={displayNameA}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover pointer-events-none"
+              className="w-full h-full object-cover object-top pointer-events-none"
               loading="eager"
               decoding="async"
             />
           </div>
-          <span className="mt-2 text-xs sm:text-[13.5px] font-heading font-bold text-[#003399] leading-tight truncate max-w-full">
+          <span className="mt-1.5 sm:mt-2 text-xs sm:text-[13.5px] font-heading font-bold text-[#003399] leading-tight truncate max-w-full">
             {displayNameA}
           </span>
           {nationALabel && (
-            <span className="mt-0.5 sm:mt-1 text-[10px] sm:text-[10.5px] font-medium text-[#1D3970]/85 leading-tight truncate max-w-full">
+            <span className="mt-0.5 text-[10px] sm:text-[10.5px] font-medium text-[#1D3970]/85 leading-tight truncate max-w-full">
               {nationALabel}
             </span>
           )}
@@ -273,30 +218,30 @@ export const ResonanceFaceToFaceCard: React.FC<ResonanceFaceToFaceCardProps> = (
           className="group flex-1 min-w-0 flex flex-col items-center cursor-pointer transition-transform active:scale-95"
           title={`Voir ${displayNameB}`}
         >
-          <div className="relative w-full aspect-[9/14.8] sm:aspect-[9/15.5] rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/80 shadow-md bg-stone-100 group-hover:scale-[1.02] transition-transform">
+          <div className="relative w-full aspect-[9/13.5] sm:aspect-[9/14.1] rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200/80 shadow-md bg-stone-100 group-hover:scale-[1.02] transition-transform">
             <img
               src={protagonistB.photoUrl}
               alt={displayNameB}
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover pointer-events-none"
+              className="w-full h-full object-cover object-top pointer-events-none"
               loading="eager"
               decoding="async"
             />
           </div>
-          <span className="mt-2 text-xs sm:text-[13.5px] font-heading font-bold text-[#003399] leading-tight truncate max-w-full">
+          <span className="mt-1.5 sm:mt-2 text-xs sm:text-[13.5px] font-heading font-bold text-[#003399] leading-tight truncate max-w-full">
             {displayNameB}
           </span>
           {nationBLabel && (
-            <span className="mt-0.5 sm:mt-1 text-[10px] sm:text-[10.5px] font-medium text-[#1D3970]/85 leading-tight truncate max-w-full">
+            <span className="mt-0.5 text-[10px] sm:text-[10.5px] font-medium text-[#1D3970]/85 leading-tight truncate max-w-full">
               {nationBLabel}
             </span>
           )}
         </button>
       </div>
 
-      {/* 3. CURSEUR ABAISSÉ + COMPTEUR DE VOTES */}
-      <div className="relative z-20 w-full shrink-0 mt-auto pt-3 sm:pt-4">
-        <div className="flex items-center justify-between text-xs sm:text-[13px] tabular-nums mb-1.5">
+      {/* 3. GRAINE IKIN À GAGNER + CURSEUR ABAISSÉ + COMPTEUR DE VOTES */}
+      <div className="relative z-20 w-full shrink-0 mt-auto pt-2 sm:pt-3">
+        <div className="flex items-end justify-between text-xs sm:text-[13px] tabular-nums mb-1">
           <span
             className={
               displayedA >= displayedB
@@ -306,6 +251,18 @@ export const ResonanceFaceToFaceCard: React.FC<ResonanceFaceToFaceCardProps> = (
           >
             {displayedA}%
           </span>
+
+          <div
+            className="flex flex-col items-center justify-end"
+            title={`${ikinPalette.name} à gagner`}
+            aria-label={`${ikinPalette.name} à gagner`}
+          >
+            <IkinSeedIcon
+              id={resolvedIkin}
+              className="w-6 h-7 sm:w-7 sm:h-8 drop-shadow-[0_1px_2px_rgba(15,23,42,0.12)]"
+            />
+          </div>
+
           <span
             className={
               displayedB >= displayedA
@@ -352,8 +309,7 @@ export const ResonanceFaceToFaceCard: React.FC<ResonanceFaceToFaceCardProps> = (
           )}
         </div>
 
-        <p className="pt-2 sm:pt-2.5 flex items-center justify-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium text-stone-500 tabular-nums">
-          <Users className="w-3 h-3 text-stone-400 shrink-0" />
+        <p className="pt-2 sm:pt-2.5 text-center text-[10.5px] sm:text-[11px] font-medium text-stone-500 tabular-nums">
           <span>
             {votesCount} {votesCount > 1 ? 'votes' : 'vote'}
           </span>

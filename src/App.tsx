@@ -39,8 +39,34 @@ const loadNotificationsScreen = () =>
   import('./components/yony/NotificationsScreen').then((m) => ({
     default: m.NotificationsScreen,
   }));
-const loadAdminDashboard = () =>
-  import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }));
+const loadAdminValidationScreen = () =>
+  import('./components/yony/AdminValidationScreen').then((m) => ({
+    default: m.AdminValidationScreen,
+  }));
+const loadMembersDirectoryScreen = () =>
+  import('./components/yony/MembersDirectoryScreen').then((m) => ({
+    default: m.MembersDirectoryScreen,
+  }));
+const loadVoyageCarouselScreen = () =>
+  import('./components/yony/VoyageCarouselScreen').then((m) => ({
+    default: m.VoyageCarouselScreen,
+  }));
+const loadVoyageDestinationScreen = () =>
+  import('./components/yony/VoyageDestinationScreen').then((m) => ({
+    default: m.VoyageDestinationScreen,
+  }));
+const loadVisionCarouselScreen = () =>
+  import('./components/yony/VisionCarouselScreen').then((m) => ({
+    default: m.VisionCarouselScreen,
+  }));
+const loadRejoindreSwipeScreen = () =>
+  import('./components/yony/RejoindreSwipeScreen').then((m) => ({
+    default: m.RejoindreSwipeScreen,
+  }));
+const loadFounderSpaceScreen = () =>
+  import('./components/yony/FounderSpaceScreen').then((m) => ({
+    default: m.FounderSpaceScreen,
+  }));
 
 const NationsCarouselScreen = lazyWithRetry(loadNationsCarouselScreen);
 const AmazonesCarouselScreen = lazyWithRetry(loadAmazonesCarouselScreen);
@@ -52,7 +78,13 @@ const SubmitStoryScreen = lazyWithRetry(loadSubmitStoryScreen);
 const VideoPlayerScreen = lazyWithRetry(loadVideoPlayerScreen);
 const SettingsScreen = lazyWithRetry(loadSettingsScreen);
 const NotificationsScreen = lazyWithRetry(loadNotificationsScreen);
-const AdminDashboard = lazyWithRetry(loadAdminDashboard);
+const AdminValidationScreen = lazyWithRetry(loadAdminValidationScreen);
+const MembersDirectoryScreen = lazyWithRetry(loadMembersDirectoryScreen);
+const VoyageCarouselScreen = lazyWithRetry(loadVoyageCarouselScreen);
+const VoyageDestinationScreen = lazyWithRetry(loadVoyageDestinationScreen);
+const VisionCarouselScreen = lazyWithRetry(loadVisionCarouselScreen);
+const RejoindreSwipeScreen = lazyWithRetry(loadRejoindreSwipeScreen);
+const FounderSpaceScreen = lazyWithRetry(loadFounderSpaceScreen);
 
 const resolveScreenFromPath = (): { screen: ViewScreen | null } => {
   if (typeof window === 'undefined') return { screen: null };
@@ -79,6 +111,29 @@ const resolveScreenFromPath = (): { screen: ViewScreen | null } => {
   }
   if (path === '/notifications') {
     return { screen: { type: 'notifications' } };
+  }
+  const hash = window.location.hash.toLowerCase();
+  if (path === '/fondateur' || path === '/founder' || hash === '#fondateur' || hash === '#founder') {
+    return { screen: { type: 'founder' } };
+  }
+  if (path === '/vision') {
+    return { screen: { type: 'vision' } };
+  }
+  if (path === '/rejoindre' || path === '/inscription' || path === '/register' || path === '/join') {
+    return { screen: { type: 'join' } };
+  }
+  if (path === '/membres' || path === '/annuaire') {
+    return { screen: { type: 'members' } };
+  }
+  if (path === '/admin' || path === '/administration') {
+    return { screen: { type: 'admin_dashboard' } };
+  }
+  if (path === '/voyage' || path === '/oeuf') {
+    return { screen: { type: 'voyage' } };
+  }
+  if (path.startsWith('/voyage/')) {
+    const nationId = path.replace('/voyage/', '').trim();
+    if (nationId) return { screen: { type: 'voyage_destination', nationId } };
   }
   if (path.startsWith('/nation/')) {
     const nationId = path.replace('/nation/', '').trim();
@@ -121,6 +176,23 @@ const getScreenRouteInfo = (screen: ViewScreen): { path: string; title: string }
       };
     case 'notifications':
       return { path: '/notifications', title: 'Notifications — Les Jeux de Yony' };
+    case 'vision':
+      return { path: '/vision', title: 'Vision — Les Jeux de Yony' };
+    case 'founder':
+      return { path: '/fondateur', title: 'Espace Fondateur — Les Jeux de Yony' };
+    case 'join':
+      return { path: '/rejoindre', title: 'Rejoindre — Les Jeux de Yony' };
+    case 'members':
+      return { path: '/membres', title: 'Annuaire des membres — Les Jeux de Yony' };
+    case 'voyage':
+      return { path: '/voyage', title: 'Le Voyage de l’Œuf — Les Jeux de Yony' };
+    case 'voyage_destination':
+      return {
+        path: `/voyage/${screen.nationId}`,
+        title: `Voyage de l’Œuf · ${screen.nationId} — Les Jeux de Yony`,
+      };
+    case 'admin_dashboard':
+      return { path: '/admin', title: 'Administration — Les Jeux de Yony' };
     case 'profile':
     case 'protagonist_profile':
     case 'settings':
@@ -147,12 +219,16 @@ export default function App() {
   });
 
   useEffect(() => {
-    const handlePopState = () => {
+    const handleLocationChange = () => {
       const { screen } = resolveScreenFromPath();
       if (screen) setCurrentScreen(screen);
     };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -203,6 +279,7 @@ export default function App() {
         loadNationsCarouselScreen,
         loadDuoFeedScreen,
         loadAmazonesCarouselScreen,
+        loadVoyageCarouselScreen,
         loadIndividualProfileScreen,
       ];
       for (const load of loaders) {
@@ -386,11 +463,68 @@ export default function App() {
               />
             )}
 
-            {currentScreen.type === 'admin_dashboard' && (
-              <AdminDashboard
+            {currentScreen.type === 'vision' && (
+              <VisionCarouselScreen onNavigate={setCurrentScreen} />
+            )}
+
+            {currentScreen.type === 'founder' && (
+              <FounderSpaceScreen onNavigate={setCurrentScreen} />
+            )}
+
+            {currentScreen.type === 'join' && (
+              <RejoindreSwipeScreen
                 onNavigate={setCurrentScreen}
-                initialTab={currentScreen.tab}
+                initialRole={currentScreen.initialRole}
+                initialAmazoneValue={currentScreen.initialAmazoneValue}
+                returnTo={currentScreen.returnTo}
               />
+            )}
+
+            {currentScreen.type === 'members' && (
+              <div className="w-full h-full overflow-y-auto">
+                <MembersDirectoryScreen
+                  onBack={() => setCurrentScreen(currentScreen.returnTo || { type: 'nations' })}
+                  onOpenProfile={(profileId) =>
+                    setCurrentScreen({
+                      type: 'profile',
+                      protagonistId: profileId,
+                      returnTo: { type: 'members' },
+                    })
+                  }
+                  onOpenRegister={() =>
+                    setCurrentScreen({ type: 'join', returnTo: { type: 'members' } })
+                  }
+                />
+              </div>
+            )}
+
+            {currentScreen.type === 'voyage' && (
+              <VoyageCarouselScreen
+                onNavigate={setCurrentScreen}
+                initialNationId={currentScreen.initialNationId}
+              />
+            )}
+
+            {currentScreen.type === 'voyage_destination' && (
+              <VoyageDestinationScreen
+                nationId={currentScreen.nationId}
+                onNavigate={setCurrentScreen}
+              />
+            )}
+
+            {currentScreen.type === 'admin_dashboard' && (
+              <div className="w-full h-full overflow-y-auto">
+                <AdminValidationScreen
+                  onBack={() => setCurrentScreen({ type: 'nations' })}
+                  onOpenProfile={(profileId) =>
+                    setCurrentScreen({
+                      type: 'profile',
+                      protagonistId: profileId,
+                      returnTo: { type: 'admin_dashboard' },
+                    })
+                  }
+                />
+              </div>
             )}
           </Suspense>
         </ChunkErrorBoundary>
@@ -405,6 +539,8 @@ export default function App() {
         onClose={() => setAuthModalOpen(false)}
         initialMode={authMode}
         onSuccess={() => setAuthModalOpen(false)}
+        onOpenFullRegister={() => setCurrentScreen({ type: 'join' })}
+        onOpenAdminClaim={() => setCurrentScreen({ type: 'admin_dashboard' })}
       />
     </div>
   );

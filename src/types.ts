@@ -777,7 +777,18 @@ export type ViewScreen =
       returnToProtagonistId?: string; 
       initialModal?: 'orders' | 'contributions';
     }
+  | { type: 'vision' }
+  | { type: 'founder' }
   | { type: 'notifications'; returnTo?: ViewScreen }
+  | {
+      type: 'join';
+      initialRole?: 'YONY_STAR' | 'NATION_MEMBER' | 'SPONSOR' | 'PARTNER_CULTURE';
+      initialAmazoneValue?: string;
+      returnTo?: ViewScreen;
+    }
+  | { type: 'members'; returnTo?: ViewScreen }
+  | { type: 'voyage'; initialNationId?: string }
+  | { type: 'voyage_destination'; nationId: string }
   | { type: 'settings'; returnTo?: 'profile' | 'duo_feed' }
   | { type: 'portfolio'; returnToDuoId?: string; returnToDuoIndex?: number; returnToDocId?: string }
   | { type: 'transactions'; initialTab?: 'achats' | 'projets' | 'parts'; returnToDuoId?: string; returnToDuoIndex?: number; returnToDocId?: string }

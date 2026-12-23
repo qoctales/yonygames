@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-indonesie" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#102247"/>
+  <stop offset="40%" stop-color="#2A5885"/>
+  <stop offset="72%" stop-color="#E4964B"/>
+  <stop offset="100%" stop-color="#FCE094"/>
+    </linearGradient>
+    <radialGradient id="sun-indonesie" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-indonesie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-indonesie)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="240" r="145" fill="url(#sun-indonesie)"/>
+    <!-- Volcan sacré & ciel doré -->
+    <path d="M0,315 L92,262 L176,172 L264,264 L360,315 L360,360 L0,360 Z" fill="#2A4C59" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176,172 L212,216 L186,214 L154,224 Z" fill="#51787C" opacity="0.55"/>
+    <!-- Rizières en terrasses étagées façon gravure -->
+    <path d="M0,350 Q120,322 250,348 Q315,360 360,346 L360,415 L0,415 Z" fill="#2D7554" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0,402 Q105,375 225,402 Q300,418 360,396 L360,470 L0,470 Z" fill="#3B8E60" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0,456 Q140,425 270,458 Q320,470 360,454 L360,535 L0,535 Z" fill="#26684D" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0,518 Q155,488 360,524 L360,640 L0,640 Z" fill="#17453A" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Miroir d'eau dans les rizières -->
+    <path d="M44,376 Q148,362 238,384 Q145,392 44,376 Z" fill="#F8CA6E" fill-opacity="0.65"/>
+    <path d="M98,434 Q205,418 312,440 Q208,452 98,434 Z" fill="#F4B254" fill-opacity="0.6"/>
+    <!-- Temple balinais Candi Bentar et palmiers -->
+    <g fill="#1D222B" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M236,522 L254,432 L274,432 L274,522 Z"/>
+      <path d="M294,522 L294,432 L314,432 L332,522 Z"/>
+      <path d="M26,560 Q14,458 28,368" fill="none" stroke="#182224" stroke-width="5"/>
+      <path d="M28,368 Q-8,354 -14,376 Q6,374 28,368 M28,368 Q6,334 26,322 Q28,346 28,368 M28,368 Q56,338 78,356 Q50,364 28,368" fill="#182224"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

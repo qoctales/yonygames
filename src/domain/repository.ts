@@ -1,17 +1,25 @@
 import {
+  AdminOverviewStats,
   AmazoneCatalogEntry,
   AmazoneDetail,
+  ApprovalStatus,
   AuthenticatedSession,
   CanonicalPublication,
+  CommunityMemberSummary,
   CompetitionDuo,
   CompetitionNotification,
+  CompetitionRole,
   DelegationOverview,
+  EmailNotificationRecord,
   IndividualProfile,
   MemberStatus,
+  MembershipApplication,
   Nation,
   NationSpace,
   OrganizationProfile,
   PublicationStatus,
+  RegisterPayload as RecruitmentRegisterPayload,
+  SocialLinks,
 } from './types';
 
 export interface CreatePublicationInput {
@@ -274,18 +282,111 @@ export class ApiCompetitionRepository implements CompetitionRepository {
     });
   }
 
-  async register(payload: {
-    name: string;
-    email: string;
-    password: string;
-    nationId?: string;
-    role?: string;
-    categoryId?: string;
-    accountType?: 'INDIVIDUAL' | 'ORGANIZATION';
-  }): Promise<AuthenticatedSession> {
-    return await apiFetch<AuthenticatedSession>('/api/auth/register', {
+  async register(
+    payload: Partial<RecruitmentRegisterPayload> & {
+      name: string;
+      email: string;
+      password: string;
+      accountType?: 'INDIVIDUAL' | 'ORGANIZATION';
+    }
+  ): Promise<AuthenticatedSession & { application?: MembershipApplication }> {
+    return await apiFetch<AuthenticatedSession & { application?: MembershipApplication }>(
+      '/api/auth/register',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    );
+  }
+
+  async getAdminStatus(): Promise<{
+    needsClaim: boolean;
+    adminEmail: string;
+    hasEnvPasscode: boolean;
+  }> {
+    return await apiFetch('/api/yony/admin/status');
+  }
+
+  async claimSuperAdmin(password: string, name?: string): Promise<AuthenticatedSession> {
+    return await apiFetch<AuthenticatedSession>('/api/yony/admin/claim', {
       method: 'POST',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ password, name }),
+    });
+  }
+
+  async getAdminOverview(): Promise<AdminOverviewStats> {
+    return await apiFetch<AdminOverviewStats>('/api/yony/admin/overview');
+  }
+
+  async getAdminApplications(filters?: {
+    status?: string;
+    track?: string;
+    nationId?: string;
+    q?: string;
+  }): Promise<MembershipApplication[]> {
+    const params = new URLSearchParams();
+    if (filters?.status && filters.status !== 'ALL') params.set('status', filters.status);
+    if (filters?.track && filters.track !== 'ALL') params.set('track', filters.track);
+    if (filters?.nationId && filters.nationId !== 'ALL') params.set('nationId', filters.nationId);
+    if (filters?.q?.trim()) params.set('q', filters.q.trim());
+    const qs = params.toString();
+    const data = await apiFetch<{ applications: MembershipApplication[] }>(
+      `/api/yony/admin/applications${qs ? `?${qs}` : ''}`
+    );
+    return data.applications;
+  }
+
+  async reviewApplication(
+    applicationId: string,
+    input: { decision: ApprovalStatus; assignedRole?: CompetitionRole; adminNote?: string }
+  ): Promise<MembershipApplication> {
+    const data = await apiFetch<{ application: MembershipApplication }>(
+      `/api/yony/admin/applications/${encodeURIComponent(applicationId)}/review`,
+      {
+        method: 'POST',
+        body: JSON.stringify(input),
+      }
+    );
+    return data.application;
+  }
+
+  async getAdminEmails(): Promise<{
+    emails: EmailNotificationRecord[];
+    emailDeliveryConfigured: boolean;
+    adminEmail: string;
+  }> {
+    return await apiFetch('/api/yony/admin/emails');
+  }
+
+  async getMembersDirectory(filters?: {
+    track?: string;
+    nationId?: string;
+    origin?: 'ALL' | 'SEEDED' | 'NEW';
+    q?: string;
+  }): Promise<CommunityMemberSummary[]> {
+    const params = new URLSearchParams();
+    if (filters?.track && filters.track !== 'ALL') params.set('track', filters.track);
+    if (filters?.nationId && filters.nationId !== 'ALL') params.set('nationId', filters.nationId);
+    if (filters?.origin && filters.origin !== 'ALL') params.set('origin', filters.origin);
+    if (filters?.q?.trim()) params.set('q', filters.q.trim());
+    const qs = params.toString();
+    const data = await apiFetch<{ members: CommunityMemberSummary[] }>(
+      `/api/yony/members${qs ? `?${qs}` : ''}`
+    );
+    return data.members;
+  }
+
+  async updateOwnProfile(input: {
+    name?: string;
+    city?: string;
+    bio?: string;
+    motivation?: string;
+    socialLinks?: SocialLinks;
+    avatarUrl?: string;
+  }): Promise<{ user: AuthenticatedSession['user']; profile: IndividualProfile | null }> {
+    return await apiFetch('/api/yony/profiles/me', {
+      method: 'PATCH',
+      body: JSON.stringify(input),
     });
   }
 

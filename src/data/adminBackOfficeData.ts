@@ -49,7 +49,7 @@ export const INITIAL_ADMIN_USERS: AdminUserAccount[] = [
       contractSigned: true,
       submittedAt: '2026-02-01',
       verifiedAt: '2026-02-03',
-      notes: 'Contrat d\'égérie et cession de droits signés.'
+      notes: 'Contrat de Yony Star et cession de droits signés.'
     },
     sharesCount: 45,
     createdAt: '2026-02-01',
@@ -744,7 +744,7 @@ export const INITIAL_COOPTATIONS: CooptationItem[] = [
     seriesTitle: 'Benin < > ...',
     referentId: 'usr-creator-amina',
     referentName: 'Amina Traoré',
-    referentRole: 'Égérie Référente',
+    referentRole: 'Yony Star Référente',
     recommendedPersonName: 'Sayri Quispe',
     recommendedPersonEmail: 'sayri.quispe@cusco-semences.pe',
     recommendedPersonProfile: 'Gardien des semences de maïs pourpre dans la Vallée Sacrée de Cusco',
@@ -762,7 +762,7 @@ export const INITIAL_COOPTATIONS: CooptationItem[] = [
     seriesTitle: 'Blacks One < > Beyond Eve',
     referentId: 'usr-creator-koffi',
     referentName: 'Koffi Mensah',
-    referentRole: 'Égérie Forgeron',
+    referentRole: 'Yony Star Forgeron',
     recommendedPersonName: 'Aïssatou Ndiaye',
     recommendedPersonEmail: 'aissatou.ndiaye@dakar-cinema.sn',
     recommendedPersonProfile: 'Réalisatrice indépendante et documentariste de mémoire féminine',

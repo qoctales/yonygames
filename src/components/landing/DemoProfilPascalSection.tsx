@@ -379,7 +379,7 @@ export const DemoProfilPascalSection: React.FC = () => {
                     />
                     <div>
                       <span className="text-[9px] uppercase font-bold text-[#A2482B] bg-[#A2482B]/10 px-2 py-0.5 rounded-full">
-                        Génération 1 • Égérie
+                        Génération 1 • Yony Star
                       </span>
                       <h4 className="font-bold text-xs text-stone-900 mt-0.5">Pascal Cossi</h4>
                       <p className="text-[10px] text-stone-600">Président de Voir Autrement • Prêtre du Fâ</p>

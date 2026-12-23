@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg-maroc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A1C46"/>
+      <stop offset="55%" stop-color="#8C3F37"/>
+      <stop offset="100%" stop-color="#1D1226"/>
+    </linearGradient>
+    <radialGradient id="halo-maroc" cx="50%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#FAD27A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FAD27A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin-maroc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6A07B"/>
+      <stop offset="100%" stop-color="#AC7652"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg-maroc)"/>
+  <path d="M40,640 L40,120 Q180,44 320,120 L320,640" fill="none" stroke="#F2BE48" stroke-opacity="0.28" stroke-width="3"/>
+  <circle cx="180" cy="230" r="175" fill="url(#halo-maroc)"/>
+
+  <!-- Chevelure arrière -->
+  <path d="M98,210 Q74,282 88,382 Q132,395 156,348 L204,348 Q228,395 272,382 Q286,282 262,210 Q246,124 180,120 Q114,124 98,210 Z" fill="#1C1211" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Épaules & Vêtement culturel détaillé -->
+  <path d="M46,640 L68,438 Q90,374 148,358 L212,358 Q270,374 292,438 L314,640 Z" fill="#0F4D54" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166,360 L166,640 M194,360 L194,640" stroke="#F2BE48" stroke-width="4"/><path d="M150,364 L180,416 L210,364" fill="none" stroke="#F2BE48" stroke-width="3"/>
+
+  <!-- Cou -->
+  <path d="M156,294 L152,366 Q180,384 208,366 L204,294 Z" fill="url(#skin-maroc)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180" cy="368" r="7" fill="#F2BE48" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Visage dessiné façon roman graphique -->
+  <path d="M124,196 Q124,142 180,142 Q236,142 236,196 Q236,252 216,284 Q198,312 180,314 Q162,312 144,284 Q124,252 124,196 Z" fill="url(#skin-maroc)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="240" rx="11" ry="6" fill="#C7686B" opacity="0.22"/>
+  <ellipse cx="216" cy="240" rx="11" ry="6" fill="#C7686B" opacity="0.22"/>
+
+  <!-- Boucles d'oreilles -->
+  <circle cx="122" cy="238" r="5" fill="#F2BE48" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="238" cy="238" r="5" fill="#F2BE48" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sourcils & Yeux expressifs -->
+  <path d="M138,200 Q154,192 169,199" fill="none" stroke="#1C1211" stroke-width="3" stroke-linecap="round"/>
+  <path d="M222,200 Q206,192 191,199" fill="none" stroke="#1C1211" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <path d="M140,214 Q155,205 169,214 Q155,222 140,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="155" cy="213.5" r="5.2" fill="#2E1E16"/>
+    <circle cx="155" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="157" cy="211.5" r="1.5" fill="#FFFFFF"/>
+    <path d="M191,214 Q205,205 220,214 Q205,222 191,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="205" cy="213.5" r="5.2" fill="#2E1E16"/>
+    <circle cx="205" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="207" cy="211.5" r="1.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Nez & sourire chaleureux -->
+  <path d="M180,212 L177,245 Q180,249 185,246" fill="none" stroke="#AC7652" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M163,272 Q180,267 197,272 Q180,287 163,272 Z" fill="#A8484E" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166,274 Q180,280 194,274" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.4"/>
+
+  <!-- Mèches frontales -->
+  <path d="M122,190 Q132,144 180,138 Q228,144 238,190 Q220,162 180,160 Q140,162 122,190 Z" fill="#1C1211" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.6"/>
+</svg>

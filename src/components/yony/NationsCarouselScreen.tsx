@@ -3,23 +3,19 @@ import {
   ChevronRight,
   Pause,
   Play,
-  Search,
   Share,
-  Shuffle,
-  Trophy,
   Volume2,
   VolumeX,
-  X,
 } from 'lucide-react';
 import { Nation } from '../../domain/types';
 import { yonyRepository } from '../../domain/repository';
 import { ViewScreen } from '../../types';
 import { ImmersiveCarousel3D } from './ImmersiveCarousel3D';
 import { celestialAudio } from '../../utils/celestialAudio';
-import { HeaderCenterPortal } from '../HeaderCenterPortal';
 import { VideoCardShareModal } from '../VideoCardShareModal';
 import { NationInfoModal } from './NationInfoModal';
-import { ElegantInfoIcon } from '../YonywoodBrandIcons';
+import { OpenBookIcon } from '../YonywoodBrandIcons';
+import { EditorialArtworkBackdrop } from './EditorialArtworkBackdrop';
 
 interface NationsCarouselScreenProps {
   onNavigate: (screen: ViewScreen) => void;
@@ -29,11 +25,8 @@ interface NationsCarouselScreenProps {
 
 export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
   onNavigate,
-  initialMode = 'ranking',
   initialNationId,
 }) => {
-  const [mode, setMode] = useState<'random' | 'ranking'>(initialMode);
-  const [search, setSearch] = useState('');
   const [nations, setNations] = useState<Nation[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -46,100 +39,35 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
     setPlayingVideoId(null);
   }, [activeIndex]);
 
-  const loadNations = async (targetMode: 'random' | 'ranking', query: string) => {
-    setLoading(true);
-    try {
-      const sortParam = targetMode === 'ranking' ? 'rank' : 'random';
-      const list = await yonyRepository.getNations(sortParam, query);
-      setNations(list);
-      if (initialNationId && query === '') {
-        const idx = list.findIndex((n) => n.id === initialNationId);
-        setActiveIndex(idx >= 0 ? idx : 0);
-      } else {
-        setActiveIndex(0);
-      }
-    } catch {
-      setNations([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    void loadNations(mode, search);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode]);
+    let active = true;
+    const loadNations = async () => {
+      setLoading(true);
+      try {
+        const list = await yonyRepository.getNations('rank', '');
+        if (!active) return;
+        setNations(list);
+        if (initialNationId) {
+          const idx = list.findIndex((n) => n.id === initialNationId);
+          setActiveIndex(idx >= 0 ? idx : 0);
+        } else {
+          setActiveIndex(0);
+        }
+      } catch {
+        if (active) setNations([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
 
-  const handleSearchChange = (val: string) => {
-    setSearch(val);
-    void loadNations(mode, val);
-  };
+    void loadNations();
+    return () => {
+      active = false;
+    };
+  }, [initialNationId]);
 
   return (
     <div className="w-full h-full max-h-full pb-20 sm:pb-24 pt-safe overflow-hidden flex flex-col justify-between bg-[#FFFFFF] text-[#1C1917] select-none">
-      <HeaderCenterPortal>
-        <div className="w-full max-w-[330px] bg-stone-100 border border-stone-200/90 rounded-2xl p-1 flex items-center gap-1 shadow-xs">
-          <button
-            type="button"
-            onClick={() => {
-              setMode('ranking');
-              celestialAudio.playOrbSelect();
-            }}
-            aria-label="Trier par classement"
-            title="Classement"
-            className={`w-7.5 h-7.5 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
-              mode === 'ranking'
-                ? 'bg-[#003399] text-[#E8B13A] shadow-xs'
-                : 'text-stone-600 hover:bg-white/70'
-            }`}
-          >
-            <Trophy className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode('random');
-              void loadNations('random', search);
-              celestialAudio.playOrbSelect();
-            }}
-            aria-label="Ordre aléatoire"
-            title="Aléatoire"
-            className={`w-7.5 h-7.5 rounded-xl flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
-              mode === 'random'
-                ? 'bg-[#003399] text-[#E8B13A] shadow-xs'
-                : 'text-stone-600 hover:bg-white/70'
-            }`}
-          >
-            <Shuffle className="w-3.5 h-3.5" />
-          </button>
-
-          <div className="w-px h-4.5 bg-stone-200 mx-0.5 shrink-0" />
-
-          <div className="relative flex-1 min-w-0">
-            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Choisir une nation..."
-              aria-label="Rechercher une nation"
-              className="w-full h-7.5 pl-7.5 pr-6 rounded-xl bg-white/85 focus:bg-white text-xs text-stone-900 placeholder:text-stone-400 outline-none border border-transparent focus:border-[#003399]/30 transition-colors"
-            />
-            {search && (
-              <button
-                type="button"
-                onClick={() => handleSearchChange('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
-                aria-label="Effacer"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            )}
-          </div>
-        </div>
-      </HeaderCenterPortal>
-
       {/* Carrousel 3D immersif des Nations */}
       {loading && nations.length === 0 ? (
         <div className="flex-1 flex items-center justify-center text-xs font-medium text-stone-500">
@@ -161,15 +89,8 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
           emptyState={
             <div className="text-center space-y-2">
               <p className="text-sm font-medium text-stone-700">
-                Aucune nation ne correspond à « {search} ».
+                Aucune nation disponible pour le moment.
               </p>
-              <button
-                type="button"
-                onClick={() => handleSearchChange('')}
-                className="px-4 py-1.5 rounded-xl bg-[#003399] text-white text-xs font-semibold cursor-pointer"
-              >
-                Afficher toutes les nations
-              </button>
             </div>
           }
           renderCard={(nation, { isCenter, diff }) => {
@@ -180,14 +101,14 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
                 {isThisPlaying ? (
                   <video
                     src="/sample.mp4"
-                    poster={nation.coverUrl}
+                    poster={nation.coverUrl || undefined}
                     autoPlay
                     loop
                     muted={isMuted}
                     playsInline
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                   />
-                ) : (
+                ) : nation.coverUrl ? (
                   <img
                     src={nation.coverUrl}
                     alt={nation.name}
@@ -196,10 +117,15 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                   />
+                ) : (
+                  <EditorialArtworkBackdrop
+                    code={nation.code}
+                    accentColor={nation.emblemAccent}
+                  />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#061233]/92 via-transparent to-[#061233]/35 pointer-events-none" />
 
-                {/* Haut : Icône vidéo classique en haut à droite sur la carte centrale */}
+                {/* Haut : Contrôles vidéo en haut à droite sur la carte centrale */}
                 <div
                   className="relative z-10 flex items-center justify-end gap-1.5"
                   onMouseDown={(e) => e.stopPropagation()}
@@ -254,7 +180,7 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
                   )}
                 </div>
 
-                {/* Milieu droite vertical : Info pays au-dessus + Partage en dessous */}
+                {/* Milieu droite vertical : Livre ouvert + Partage */}
                 {isCenter && (
                   <div
                     className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-2"
@@ -272,7 +198,7 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
                       title={`En savoir plus sur ${nation.name}`}
                       aria-label={`En savoir plus sur ${nation.name}`}
                     >
-                      <ElegantInfoIcon className="w-4 h-4" />
+                      <OpenBookIcon className="w-4 h-4" />
                     </button>
 
                     <button
@@ -294,26 +220,20 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
                   </div>
                 )}
 
-                {/* Bas épuré : Drapeau + Nom, Rang neutre, Continent + accès discret */}
+                {/* Bas épuré : Drapeau + Nom, Continent + accès discret */}
                 {isCenter ? (
                   <div
                     className="relative z-10 space-y-1 pt-4"
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-base leading-none drop-shadow shrink-0">
-                          {nation.flag}
-                        </span>
-                        <h2 className="font-heading text-base sm:text-[17px] font-semibold tracking-tight truncate drop-shadow">
-                          {nation.name}
-                        </h2>
-                      </div>
-
-                      <span className="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-black/50 text-white/95 border-white/20">
-                        #{nation.stats.rank}
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-base leading-none drop-shadow shrink-0">
+                        {nation.flag}
                       </span>
+                      <h2 className="font-heading text-base sm:text-[17px] font-semibold tracking-tight truncate drop-shadow">
+                        {nation.name}
+                      </h2>
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
@@ -340,15 +260,10 @@ export const NationsCarouselScreen: React.FC<NationsCarouselScreenProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <div className="relative z-10 flex items-center justify-between gap-1.5 pt-2">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-sm leading-none shrink-0">{nation.flag}</span>
-                      <span className="font-heading text-xs sm:text-sm font-medium text-white/95 truncate">
-                        {nation.name}
-                      </span>
-                    </div>
-                    <span className="shrink-0 text-[10px] font-semibold text-white/75">
-                      #{nation.stats.rank}
+                  <div className="relative z-10 flex items-center gap-1.5 pt-2 min-w-0">
+                    <span className="text-sm leading-none shrink-0">{nation.flag}</span>
+                    <span className="font-heading text-xs sm:text-sm font-medium text-white/95 truncate">
+                      {nation.name}
                     </span>
                   </div>
                 )}

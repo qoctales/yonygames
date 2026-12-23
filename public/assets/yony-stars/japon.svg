@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg-japon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111634"/>
+      <stop offset="55%" stop-color="#2A406E"/>
+      <stop offset="100%" stop-color="#0A1024"/>
+    </linearGradient>
+    <radialGradient id="halo-japon" cx="50%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#FBC2CF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FBC2CF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin-japon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1CFC0"/>
+      <stop offset="100%" stop-color="#CCA08D"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg-japon)"/>
+  <circle cx="68" cy="128" r="6" fill="#FBC2CF" opacity="0.7"/><circle cx="296" cy="154" r="7" fill="#FBC2CF" opacity="0.7"/><circle cx="268" cy="112" r="5" fill="#FBC2CF" opacity="0.6"/>
+  <circle cx="180" cy="230" r="175" fill="url(#halo-japon)"/>
+
+  <!-- Chevelure arrière -->
+  <path d="M104,205 Q92,278 122,312 L238,312 Q268,278 256,205 Q244,126 180,124 Q116,126 104,205 Z" fill="#14151E" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Épaules & Vêtement culturel détaillé -->
+  <path d="M46,640 L68,438 Q90,374 148,358 L212,358 Q270,374 292,438 L314,640 Z" fill="#1B3668" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132,362 L212,482 L176,482 L114,376 Z" fill="#F4EDE2" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M228,362 L148,482 L184,482 L246,376 Z" fill="#274E8E" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><rect x="92" y="482" width="176" height="46" fill="#C48F33" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cou -->
+  <path d="M156,294 L152,366 Q180,384 208,366 L204,294 Z" fill="url(#skin-japon)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+
+  <!-- Visage dessiné façon roman graphique -->
+  <path d="M124,196 Q124,142 180,142 Q236,142 236,196 Q236,252 216,284 Q198,312 180,314 Q162,312 144,284 Q124,252 124,196 Z" fill="url(#skin-japon)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="240" rx="11" ry="6" fill="#D57D87" opacity="0.22"/>
+  <ellipse cx="216" cy="240" rx="11" ry="6" fill="#D57D87" opacity="0.22"/>
+
+  <!-- Boucles d'oreilles -->
+  <circle cx="122" cy="238" r="5" fill="#E8B84B" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="238" cy="238" r="5" fill="#E8B84B" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sourcils & Yeux expressifs -->
+  <path d="M138,200 Q154,192 169,199" fill="none" stroke="#14151E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M222,200 Q206,192 191,199" fill="none" stroke="#14151E" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <path d="M140,214 Q155,205 169,214 Q155,222 140,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="155" cy="213.5" r="5.2" fill="#1D181A"/>
+    <circle cx="155" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="157" cy="211.5" r="1.5" fill="#FFFFFF"/>
+    <path d="M191,214 Q205,205 220,214 Q205,222 191,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="205" cy="213.5" r="5.2" fill="#1D181A"/>
+    <circle cx="205" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="207" cy="211.5" r="1.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Nez & sourire chaleureux -->
+  <path d="M180,212 L177,245 Q180,249 185,246" fill="none" stroke="#CCA08D" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M163,272 Q180,267 197,272 Q180,287 163,272 Z" fill="#B54856" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166,274 Q180,280 194,274" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.4"/>
+
+  <!-- Mèches frontales -->
+  <path d="M122,190 Q132,144 180,138 Q228,144 238,190 Q220,162 180,160 Q140,162 122,190 Z" fill="#14151E" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="214" y1="126" x2="246" y2="156" stroke="#E8B84B" stroke-width="3" stroke-linecap="round"/><circle cx="248" cy="158" r="5" fill="#FBC2CF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.6"/>
+</svg>

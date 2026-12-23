@@ -9,17 +9,29 @@ interface NationGeoFact {
 
 const NATION_GEO_FACTS: Record<string, NationGeoFact> = {
   benin: { population: '14,1 M', location: 'Afrique de l’Ouest · Porto-Novo' },
-  france: { population: '68,4 M', location: 'Europe · Paris' },
-  senegal: { population: '18,5 M', location: 'Afrique de l’Ouest · Dakar' },
+  'sao-tome-et-principe': { population: '235 k', location: 'Afrique centrale · São Tomé' },
+  gabon: { population: '2,5 M', location: 'Afrique centrale · Libreville' },
+  'afrique-du-sud': { population: '63,2 M', location: 'Afrique australe · Pretoria / Le Cap' },
+  madagascar: { population: '31,9 M', location: 'Océan Indien · Antananarivo' },
+  ethiopie: { population: '132 M', location: 'Afrique de l’Est · Addis-Abeba' },
+  egypte: { population: '116 M', location: 'Afrique du Nord · Le Caire' },
+  maroc: { population: '37,8 M', location: 'Afrique du Nord · Rabat' },
+  'suede-sapmi': { population: '10,6 M', location: 'Europe du Nord · Stockholm & Sápmi' },
+  turquie: { population: '85,4 M', location: 'Eurasie · Ankara / Istanbul' },
+  inde: { population: '1,44 Md', location: 'Asie du Sud · New Delhi' },
+  vietnam: { population: '100,9 M', location: 'Asie du Sud-Est · Hanoï' },
   japon: { population: '123,8 M', location: 'Asie de l’Est · Tokyo' },
+  indonesie: { population: '283 M', location: 'Asie du Sud-Est · Jakarta' },
+  australie: { population: '27,2 M', location: 'Océanie · Canberra' },
+  vanuatu: { population: '335 k', location: 'Océanie · Port-Vila' },
+  aotearoa: { population: '5,3 M', location: 'Océanie · Wellington' },
+  'rapa-nui': { population: '8 k', location: 'Océanie · Hanga Roa' },
   perou: { population: '34,4 M', location: 'Amérique du Sud · Lima' },
   bresil: { population: '212,6 M', location: 'Amérique du Sud · Brasília' },
-  maroc: { population: '37,8 M', location: 'Afrique du Nord · Rabat' },
-  'cote-divoire': { population: '31,9 M', location: 'Afrique de l’Ouest · Yamoussoukro' },
-  canada: { population: '41,3 M', location: 'Amérique du Nord · Ottawa' },
-  inde: { population: '1,44 Md', location: 'Asie du Sud · New Delhi' },
-  ghana: { population: '34,8 M', location: 'Afrique de l’Ouest · Accra' },
-  italie: { population: '58,9 M', location: 'Europe · Rome' },
+  colombie: { population: '52,8 M', location: 'Amérique du Sud · Bogotá' },
+  mexique: { population: '130,8 M', location: 'Amérique du Nord · Mexico' },
+  jamaique: { population: '2,8 M', location: 'Caraïbes · Kingston' },
+  'etats-unis': { population: '340 M', location: 'Amérique du Nord · Washington' },
 };
 
 interface NationInfoModalProps {
@@ -121,7 +133,7 @@ export const NationInfoModal: React.FC<NationInfoModalProps> = ({
         <div className="relative z-10 max-h-[88dvh] overflow-y-auto no-scrollbar p-5 space-y-3">
           <div className="pr-6 space-y-0.5">
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#003399]">
-              Classement #{nation.stats.rank}
+              {nation.continent}
             </p>
             <h3 className="font-heading text-lg font-bold text-stone-900 leading-tight flex items-center gap-1.5">
               <span>{nation.flag}</span>

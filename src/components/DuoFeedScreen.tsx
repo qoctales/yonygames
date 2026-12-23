@@ -362,7 +362,9 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                       protagonistB={pB}
                       nationALabel={`${currentDuo.nationAFlag} ${currentDuo.nationAName}`}
                       nationBLabel={`${currentDuo.nationBFlag} ${currentDuo.nationBName}`}
+                      categoryId={currentDuo.categoryId}
                       categoryLabel={currentDuo.categoryLabel}
+                      ikinElement={currentDuo.ikinElement}
                       sharedValue={currentDuo.sharedValue}
                       sharedValueFormula={currentDuo.sharedValueFormula}
                       seriesTitle={rawSeriesTitle}
@@ -400,7 +402,7 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                           : `${currentDuo.nationBFlag} ${currentDuo.nationBName}`;
                       const nationId = idx === 0 ? currentDuo.nationAId : currentDuo.nationBId;
                       const videoUrl = protagonist.videoAvatarUrl || '/sample.mp4';
-                      const pFirstName = protagonist.name.split(' ')[0];
+                      const pFirstName = protagonist.firstName || protagonist.name.split(' ')[0];
                       const isThisVideoPlaying = isCenter && isPlaying;
 
                       return (
@@ -526,8 +528,16 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                             onTouchStart={(e) => e.stopPropagation()}
                           >
                             <div className="min-w-0">
-                              <p className="text-[10px] uppercase tracking-wider text-[#E8B13A] font-semibold truncate">
-                                {formatFirstLetterOnly(currentDuo.categoryLabel)}
+                              <p className="flex items-baseline gap-1.5 text-xs font-bold tracking-wide truncate">
+                                <span className="text-[#E8B13A]">
+                                  {currentDuo.sharedValue || 'Équité'}
+                                </span>
+                                <span className="text-stone-400" aria-hidden="true">
+                                  ·
+                                </span>
+                                <span className="text-white">
+                                  {formatFirstLetterOnly(currentDuo.categoryLabel)}
+                                </span>
                               </p>
                               <button
                                 type="button"
@@ -548,6 +558,11 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                               >
                                 <span className="truncate">{pFirstName}</span>
                               </button>
+                              {protagonist.role && (
+                                <p className="text-[11px] text-white/80 font-medium leading-tight truncate">
+                                  {protagonist.role}
+                                </p>
+                              )}
                               {isThisVideoPlaying && (
                                 <div className="w-20 h-1 bg-white/25 rounded-full overflow-hidden mt-1.5">
                                   <div

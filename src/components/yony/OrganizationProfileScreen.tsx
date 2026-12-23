@@ -22,7 +22,7 @@ import { ImmersiveCarousel3D } from './ImmersiveCarousel3D';
 import { celestialAudio } from '../../utils/celestialAudio';
 import { HeaderCenterPortal } from '../HeaderCenterPortal';
 import { VideoCardShareModal } from '../VideoCardShareModal';
-import { ElegantInfoIcon } from '../YonywoodBrandIcons';
+import { OpenBookIcon } from '../YonywoodBrandIcons';
 
 interface OrganizationProfileScreenProps {
   organizationId: string;
@@ -210,50 +210,25 @@ export const OrganizationProfileScreen: React.FC<OrganizationProfileScreenProps>
   }
 
   const { organization, nations } = detail;
-  const primaryNation =
-    nations.find((n) => n.id === organization.nationId) || nations[0];
 
   return (
     <div className="w-full h-full max-h-full pb-20 sm:pb-24 pt-safe overflow-hidden flex flex-col justify-between bg-[#FFFFFF] text-[#1C1917] select-none">
-      {/* En-tête minimal centré dans le header : Bouton Retour, Nom du Sponsor & Nation */}
+      {/* En-tête épuré centré : flèche minimaliste + nom du sponsor uniquement */}
       <HeaderCenterPortal>
-        <div className="flex items-center justify-center gap-2 min-w-0 max-w-full">
+        <div className="flex items-center justify-center gap-2 min-w-0 max-w-full px-1">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold shrink-0 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full text-[#003399] hover:bg-stone-100/90 active:scale-95 flex items-center justify-center shrink-0 transition-all cursor-pointer"
             title="Retour"
+            aria-label="Retour"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#003399]" />
-            <span>Retour</span>
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
           </button>
 
-          <h1 className="font-heading text-sm sm:text-base font-bold text-[#003399] truncate">
+          <h1 className="font-heading text-[15px] sm:text-base font-semibold tracking-tight text-[#003399] leading-tight truncate">
             {organization.name}
           </h1>
-
-          {primaryNation && (
-            <button
-              type="button"
-              onClick={() => {
-                celestialAudio.playOrbSelect();
-                onNavigate({
-                  type: 'nation_profile',
-                  nationId: primaryNation.id,
-                  initialSpace: 'sponsors',
-                  returnTo: {
-                    type: 'organization_profile',
-                    organizationId: organization.id,
-                    returnToNationId,
-                    returnTo,
-                  },
-                });
-              }}
-              className="text-xs text-stone-600 hover:text-[#003399] font-medium truncate cursor-pointer shrink-0 bg-stone-100 px-2.5 py-1 rounded-xl"
-            >
-              {primaryNation.flag} {primaryNation.name}
-            </button>
-          )}
         </div>
       </HeaderCenterPortal>
 
@@ -304,12 +279,21 @@ export const OrganizationProfileScreen: React.FC<OrganizationProfileScreenProps>
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#05102E]/95 via-transparent to-[#05102E]/35 pointer-events-none" />
 
-              {/* Haut : contrôles vidéo classiques à droite */}
+              {/* Haut : étiquette discrète Sponsor à gauche + contrôles vidéo à droite */}
               <div
-                className="relative z-10 flex items-center justify-end gap-1.5"
+                className="relative z-10 flex items-center justify-between gap-2"
                 onMouseDown={(e) => e.stopPropagation()}
                 onTouchStart={(e) => e.stopPropagation()}
               >
+                {organization.orgType === 'SPONSOR' ? (
+                  <span className="text-[8.5px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] px-2 py-[3px] rounded-full bg-[#E8B13A]/92 text-[#061233] shadow-xs">
+                    Sponsor
+                  </span>
+                ) : (
+                  <span />
+                )}
+
+                <div className="flex items-center gap-1.5">
                 {isThisPlaying && (
                   <button
                     type="button"
@@ -351,6 +335,7 @@ export const OrganizationProfileScreen: React.FC<OrganizationProfileScreenProps>
                     )}
                   </button>
                 )}
+                </div>
               </div>
 
               {/* Milieu droite vertical : Information projet + Partage */}
@@ -371,7 +356,7 @@ export const OrganizationProfileScreen: React.FC<OrganizationProfileScreenProps>
                     title={`À propos de ${card.title}`}
                     aria-label={`À propos de ${card.title}`}
                   >
-                    <ElegantInfoIcon className="w-4 h-4" />
+                    <OpenBookIcon className="w-4 h-4" />
                   </button>
 
                   <button

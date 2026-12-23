@@ -24,7 +24,7 @@ interface AdminUsersTabProps {
 }
 
 const ALL_BUSINESS_ROLES: { id: BusinessRole; label: string; desc: string }[] = [
-  { id: 'egerie', label: 'Égérie', desc: 'Figure d\'incarnation d\'une série' },
+  { id: 'egerie', label: 'Yony Star', desc: 'Figure d\'incarnation d\'une série' },
   { id: 'membre_coopte', label: 'Membre coopté', desc: 'Membre admis par cooptation avec filiation' },
   { id: 'acteur_documentaire', label: 'Acteur documentaire', desc: 'Intervenant à l\'image ou témoin' },
   { id: 'auteur', label: 'Auteur', desc: 'Auteur d\'histoires et récits du réel' },
@@ -130,7 +130,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
             <span>Gestion des Utilisateurs & Double Matrice de Rôles</span>
           </h2>
           <p className="text-xs text-stone-500 mt-1 max-w-3xl">
-            Séparation stricte entre les <strong className="text-stone-800">rôles métier</strong> (égérie, acteur, producteur, référent cooptation...) et les <strong className="text-stone-800">rôles administratifs</strong> (superadmin, responsable éditorial, financier...). Un utilisateur peut cumuler plusieurs attributions selon ses habilitations.
+            Séparation stricte entre les <strong className="text-stone-800">rôles métier</strong> (Yony Star, acteur, producteur, référent cooptation...) et les <strong className="text-stone-800">rôles administratifs</strong> (superadmin, responsable éditorial, financier...). Un utilisateur peut cumuler plusieurs attributions selon ses habilitations.
           </p>
         </div>
 
@@ -468,7 +468,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                   type="text"
                   value={editJustification}
                   onChange={e => setEditJustification(e.target.value)}
-                  placeholder="Ex: Attribution du rôle d'égérie suite à la validation du contrat de coproduction"
+                  placeholder="Ex: Attribution du rôle de Yony Star suite à la validation du contrat de coproduction"
                   className="w-full h-9 px-3 rounded-xl bg-stone-50 border border-stone-300 text-xs text-stone-900 focus:border-[#A2482B] outline-hidden"
                   required
                 />

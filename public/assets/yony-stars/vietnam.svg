@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg-vietnam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F243C"/>
+      <stop offset="55%" stop-color="#24586B"/>
+      <stop offset="100%" stop-color="#091826"/>
+    </linearGradient>
+    <radialGradient id="halo-vietnam" cx="50%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#F8D488" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F8D488" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin-vietnam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBC3A6"/>
+      <stop offset="100%" stop-color="#C69674"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg-vietnam)"/>
+  <circle cx="62" cy="148" r="14" fill="#E84A3E" opacity="0.6"/><circle cx="298" cy="178" r="12" fill="#F8C85C" opacity="0.6"/>
+  <circle cx="180" cy="230" r="175" fill="url(#halo-vietnam)"/>
+
+  <!-- Chevelure arrière -->
+  <g fill="#13141D" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="180" cy="118" r="32"/><ellipse cx="180" cy="194" rx="64" ry="62"/></g>
+
+  <!-- Épaules & Vêtement culturel détaillé -->
+  <path d="M46,640 L68,438 Q90,374 148,358 L212,358 Q270,374 292,438 L314,640 Z" fill="#0F6B5E" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150,354 L210,354 L206,386 L154,386 Z" fill="#0F6B5E" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M180,386 Q216,422 252,462" fill="none" stroke="#F4C95D" stroke-width="3"/><circle cx="206" cy="402" r="6" fill="#F8C85C" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cou -->
+  <path d="M156,294 L152,366 Q180,384 208,366 L204,294 Z" fill="url(#skin-vietnam)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+
+  <!-- Visage dessiné façon roman graphique -->
+  <path d="M124,196 Q124,142 180,142 Q236,142 236,196 Q236,252 216,284 Q198,312 180,314 Q162,312 144,284 Q124,252 124,196 Z" fill="url(#skin-vietnam)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="240" rx="11" ry="6" fill="#D2797D" opacity="0.22"/>
+  <ellipse cx="216" cy="240" rx="11" ry="6" fill="#D2797D" opacity="0.22"/>
+
+  <!-- Boucles d'oreilles -->
+  <circle cx="122" cy="238" r="5" fill="#F4C95D" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="238" cy="238" r="5" fill="#F4C95D" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sourcils & Yeux expressifs -->
+  <path d="M138,200 Q154,192 169,199" fill="none" stroke="#13141D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M222,200 Q206,192 191,199" fill="none" stroke="#13141D" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <path d="M140,214 Q155,205 169,214 Q155,222 140,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="155" cy="213.5" r="5.2" fill="#221814"/>
+    <circle cx="155" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="157" cy="211.5" r="1.5" fill="#FFFFFF"/>
+    <path d="M191,214 Q205,205 220,214 Q205,222 191,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="205" cy="213.5" r="5.2" fill="#221814"/>
+    <circle cx="205" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="207" cy="211.5" r="1.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Nez & sourire chaleureux -->
+  <path d="M180,212 L177,245 Q180,249 185,246" fill="none" stroke="#C69674" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M163,272 Q180,267 197,272 Q180,287 163,272 Z" fill="#B65054" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166,274 Q180,280 194,274" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.4"/>
+
+  <!-- Mèches frontales -->
+  <path d="M122,190 Q132,144 180,138 Q228,144 238,190 Q220,162 180,160 Q140,162 122,190 Z" fill="#13141D" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="140" y1="108" x2="218" y2="132" stroke="#E8B13A" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.6"/>
+</svg>

@@ -92,6 +92,29 @@
         "createdAt": { "type": "string" }
       },
       "required": ["type", "name", "phoneWhatsApp"]
+    },
+    "FounderApplication": {
+      "title": "FounderApplication",
+      "description": "Candidatures et prises de contact reçues depuis le parcours Rejoindre en cartes (Yony Star, Membre de Nation, Sponsor, Partenaire)",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["YONY_STAR", "NATION_MEMBER", "SPONSOR", "PARTNER_CULTURE"] },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "country": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nationId": { "type": "string", "maxLength": 80 },
+        "amazoneValue": { "type": "string", "maxLength": 80 },
+        "organizationName": { "type": "string", "maxLength": 120 },
+        "socialLink": { "type": "string", "maxLength": 300 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "contact": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "lang": { "type": "string", "enum": ["fr", "en", "es", "pt"] },
+        "status": { "type": "string", "enum": ["NEW", "CONTACTED", "VALIDATED"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "firstName", "lastName", "country", "bio", "contact", "lang", "status", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -114,6 +137,10 @@
     "/participations/{participationId}": {
       "schema": "Participation",
       "description": "Collection des promesses de coproduction et candidatures citoyennes"
+    },
+    "/founder_applications/{applicationId}": {
+      "schema": "FounderApplication",
+      "description": "Candidatures privées reçues via le parcours Rejoindre (lecture et gestion réservées au fondateur)"
     }
   }
 }

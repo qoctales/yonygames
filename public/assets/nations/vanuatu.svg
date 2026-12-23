@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-vanuatu" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#0A1736"/>
+  <stop offset="42%" stop-color="#1F3E77"/>
+  <stop offset="72%" stop-color="#D9763E"/>
+  <stop offset="100%" stop-color="#F5B552"/>
+    </linearGradient>
+    <radialGradient id="sun-vanuatu" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-vanuatu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-vanuatu)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="296" r="142" fill="url(#sun-vanuatu)"/>
+    <!-- Île volcanique & lagon corallien du Pacifique -->
+    <path d="M0,362 L78,284 L132,240 L196,294 L276,258 L360,362 Z" fill="#1D4A4C" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132,240 Q146,214 166,204 Q142,226 154,254 Z" fill="#F6B87A" fill-opacity="0.55"/>
+    <rect x="0" y="362" width="360" height="278" fill="url(#water-vanuatu)"/>
+    <path d="M0,362 L360,362" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0,455 Q180,440 360,462 L360,640 L0,640 Z" fill="#146473" fill-opacity="0.72"/>
+    <!-- Pirogue à balancier traditionnelle -->
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M114,496 Q180,516 248,494 L232,516 Q180,528 130,514 Z" fill="#3D2418"/>
+      <line x1="154" y1="504" x2="128" y2="530" stroke="#24150E" stroke-width="2.5"/>
+      <line x1="204" y1="504" x2="180" y2="530" stroke="#24150E" stroke-width="2.5"/>
+      <path d="M112,530 L204,530" stroke="#3D2418" stroke-width="4.5"/>
+      <path d="M178,408 L178,504" stroke="#24150E" stroke-width="2.2"/>
+      <path d="M178,410 Q218,450 226,492 Q196,494 178,488 Z" fill="#FCE7BC"/>
+    </g>
+    <!-- Fougères arborescentes & palmes -->
+    <g fill="#122B29" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,640 L0,478 Q38,488 64,534 L64,640 Z"/>
+      <path d="M24,490 Q-10,432 22,380 Q44,422 24,490 Z"/><path d="M24,490 Q66,440 94,474 Q54,486 24,490 Z"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

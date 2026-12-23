@@ -5,9 +5,11 @@ import {
   CheckCheck,
   ChevronRight,
   Crown,
+  ShieldCheck,
   Sparkles,
   Sprout,
   Trophy,
+  UserPlus,
 } from 'lucide-react';
 import { CompetitionNotification } from '../../domain/types';
 import { yonyRepository } from '../../domain/repository';
@@ -118,7 +120,11 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   const handleOpenNotification = (notif: CompetitionNotification) => {
     celestialAudio.playOrbSelect();
     markAsRead(notif.id);
-    if (notif.amazoneId) {
+    if (notif.kind === 'NEW_APPLICATION') {
+      onNavigate({ type: 'admin_dashboard' });
+    } else if (notif.kind === 'APPLICATION_DECISION' && notif.profileId) {
+      onNavigate({ type: 'profile', protagonistId: notif.profileId });
+    } else if (notif.amazoneId) {
       onNavigate({ type: 'amazones', initialAmazoneId: notif.amazoneId });
     } else if (notif.nationId) {
       onNavigate({
@@ -131,6 +137,18 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
 
   const renderIcon = (kind: CompetitionNotification['kind']) => {
     switch (kind) {
+      case 'NEW_APPLICATION':
+        return (
+          <div className="w-9 h-9 rounded-2xl bg-[#003399]/10 text-[#003399] flex items-center justify-center shrink-0">
+            <UserPlus className="w-4.5 h-4.5" />
+          </div>
+        );
+      case 'APPLICATION_DECISION':
+        return (
+          <div className="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-4.5 h-4.5" />
+          </div>
+        );
       case 'AMAZONE_LIBERATED':
         return (
           <div className="w-9 h-9 rounded-2xl bg-[#003399]/10 text-[#003399] flex items-center justify-center shrink-0">
@@ -161,21 +179,21 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   return (
     <div className="w-full h-full max-h-full bg-[#FFFFFF] text-[#1C1917] flex flex-col overflow-hidden select-none">
       <HeaderCenterPortal>
-        <div className="flex items-center justify-center gap-2.5 min-w-0 max-w-full">
+        <div className="flex items-center justify-center gap-2 min-w-0 max-w-full px-1">
           <button
             type="button"
             onClick={() => {
               celestialAudio.playOrbSelect();
               onNavigate(returnTo || { type: 'profile' });
             }}
-            className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold shrink-0 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full text-[#003399] hover:bg-stone-100/90 active:scale-95 flex items-center justify-center shrink-0 transition-all cursor-pointer"
             title="Retour"
+            aria-label="Retour"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#003399]" />
-            <span>Retour</span>
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.75} />
           </button>
 
-          <h1 className="font-heading text-sm sm:text-base font-bold text-[#003399] truncate">
+          <h1 className="font-heading text-[15px] sm:text-base font-semibold tracking-tight text-[#003399] truncate">
             Notifications
           </h1>
 
@@ -246,7 +264,12 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
             <div className="space-y-2.5">
               {filtered.map((notif) => {
                 const isRead = readIds.has(notif.id);
-                const isInteractive = Boolean(notif.amazoneId || notif.nationId);
+                const isInteractive = Boolean(
+                  notif.amazoneId ||
+                    notif.nationId ||
+                    notif.kind === 'NEW_APPLICATION' ||
+                    notif.profileId
+                );
 
                 return (
                   <div

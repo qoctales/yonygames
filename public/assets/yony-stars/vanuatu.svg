@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg-vanuatu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E243D"/>
+      <stop offset="55%" stop-color="#1C6270"/>
+      <stop offset="100%" stop-color="#091A24"/>
+    </linearGradient>
+    <radialGradient id="halo-vanuatu" cx="50%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#F8CF78" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F8CF78" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin-vanuatu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#724229"/>
+      <stop offset="100%" stop-color="#4B2817"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg-vanuatu)"/>
+  <path d="M0,442 Q180,418 360,442 L360,640 L0,640 Z" fill="#0B3B45" opacity="0.45"/>
+  <circle cx="180" cy="230" r="175" fill="url(#halo-vanuatu)"/>
+
+  <!-- Chevelure arrière -->
+  <g fill="#140E0D" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="180" cy="182" r="82"/><circle cx="122" cy="176" r="36"/><circle cx="238" cy="176" r="36"/><circle cx="180" cy="128" r="38"/></g>
+
+  <!-- Épaules & Vêtement culturel détaillé -->
+  <path d="M46,640 L68,438 Q90,374 148,358 L212,358 Q270,374 292,438 L314,640 Z" fill="#146E78" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108,384 Q180,428 252,384 L268,424 Q180,472 92,424 Z" fill="#D4A96A" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cou -->
+  <path d="M156,294 L152,366 Q180,384 208,366 L204,294 Z" fill="url(#skin-vanuatu)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148,358 Q180,386 212,358" fill="none" stroke="#FFFDF5" stroke-width="5" stroke-dasharray="6 4"/>
+
+  <!-- Visage dessiné façon roman graphique -->
+  <path d="M124,196 Q124,142 180,142 Q236,142 236,196 Q236,252 216,284 Q198,312 180,314 Q162,312 144,284 Q124,252 124,196 Z" fill="url(#skin-vanuatu)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="240" rx="11" ry="6" fill="#9D4842" opacity="0.22"/>
+  <ellipse cx="216" cy="240" rx="11" ry="6" fill="#9D4842" opacity="0.22"/>
+
+  <!-- Boucles d'oreilles -->
+  <circle cx="122" cy="238" r="5" fill="#FCE3A6" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="238" cy="238" r="5" fill="#FCE3A6" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sourcils & Yeux expressifs -->
+  <path d="M138,200 Q154,192 169,199" fill="none" stroke="#140E0D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M222,200 Q206,192 191,199" fill="none" stroke="#140E0D" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <path d="M140,214 Q155,205 169,214 Q155,222 140,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="155" cy="213.5" r="5.2" fill="#23130C"/>
+    <circle cx="155" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="157" cy="211.5" r="1.5" fill="#FFFFFF"/>
+    <path d="M191,214 Q205,205 220,214 Q205,222 191,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="205" cy="213.5" r="5.2" fill="#23130C"/>
+    <circle cx="205" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="207" cy="211.5" r="1.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Nez & sourire chaleureux -->
+  <path d="M180,212 L177,245 Q180,249 185,246" fill="none" stroke="#4B2817" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M163,272 Q180,267 197,272 Q180,287 163,272 Z" fill="#7C3532" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166,274 Q180,280 194,274" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.4"/>
+
+  <!-- Mèches frontales -->
+  <path d="M122,190 Q132,144 180,138 Q228,144 238,190 Q220,162 180,160 Q140,162 122,190 Z" fill="#140E0D" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="118" cy="184" r="12" fill="#E34B42" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="184" r="4" fill="#F8C846"/>
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.6"/>
+</svg>

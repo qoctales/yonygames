@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-japon" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#0A1736"/>
+  <stop offset="42%" stop-color="#1F3E77"/>
+  <stop offset="72%" stop-color="#D9763E"/>
+  <stop offset="100%" stop-color="#F5B552"/>
+    </linearGradient>
+    <radialGradient id="sun-japon" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-japon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-japon)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="290" r="142" fill="url(#sun-japon)"/>
+    <!-- Mont Fuji majestueux sous crépuscule doré -->
+    <path d="M0,378 L88,332 L152,256 Q180,252 208,256 L272,332 L360,378 L360,415 L0,415 Z" fill="#2C4270" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152,256 Q180,252 208,256 L224,284 L204,276 L190,292 L176,278 L158,290 L138,280 Z" fill="#FFF3DC" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Lac miroir & Torii de cèdre rouge vermillon sur l'eau -->
+    <rect x="0" y="378" width="360" height="262" fill="url(#water-japon)"/>
+    <path d="M0,378 L360,378" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M98,358 Q180,374 262,358 L256,370 Q180,384 104,370 Z" fill="#B52B27"/>
+      <rect x="116" y="382" width="128" height="10" fill="#B52B27"/>
+      <rect x="132" y="368" width="12" height="122" fill="#A62320"/>
+      <rect x="216" y="368" width="12" height="122" fill="#A62320"/>
+    </g>
+    <!-- Branches de cerisier sakura en premier plan -->
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,185 Q76,174 128,136" fill="none" stroke="#1E1418" stroke-width="5"/>
+      <path d="M360,210 Q284,195 242,158" fill="none" stroke="#1E1418" stroke-width="4.5"/>
+    </g>
+    <g fill="#FBB9CA" stroke="#B24C6B" stroke-width="0.9">
+      <circle cx="52" cy="176" r="8"/><circle cx="88" cy="158" r="10"/><circle cx="122" cy="138" r="7"/>
+      <circle cx="72" cy="192" r="6"/><circle cx="298" cy="188" r="9"/><circle cx="256" cy="162" r="8"/>
+      <circle cx="328" cy="196" r="7"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

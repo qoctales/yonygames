@@ -186,7 +186,7 @@ export const CooptationModal: React.FC<CooptationModalProps> = ({
                 >
                   <option value="membre_coopte">Membre coopté (témoignage et transmission)</option>
                   <option value="acteur_documentaire">Acteur documentaire (intervenant filmé clé)</option>
-                  <option value="egerie">Effigie référente de thématique</option>
+                  <option value="egerie">Yony Star référente de thématique</option>
                   <option value="distributeur_communautaire">Distributeur & relais communautaire</option>
                 </select>
               </div>

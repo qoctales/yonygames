@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-vietnam" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#102247"/>
+  <stop offset="40%" stop-color="#2A5885"/>
+  <stop offset="72%" stop-color="#E4964B"/>
+  <stop offset="100%" stop-color="#FCE094"/>
+    </linearGradient>
+    <radialGradient id="sun-vietnam" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-vietnam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-vietnam)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="274" r="142" fill="url(#sun-vietnam)"/>
+    <circle cx="180" cy="276" r="36" fill="#FFF0BA" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Pains de sucre calcaires de la baie d'Hạ Long dans la brume dorée -->
+    <path d="M12,374 L38,248 Q52,218 72,248 L96,374 Z" fill="#3B5B78" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84,374 L112,262 Q128,236 144,262 L168,374 Z" fill="#4E6F8A" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M214,374 L244,220 Q262,190 282,220 L314,374 Z" fill="#2F4D6B" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M294,374 L320,256 Q336,232 350,256 L360,374 Z" fill="#253E59" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Eaux calmes de la baie -->
+    <rect x="0" y="372" width="360" height="268" fill="url(#water-vietnam)"/>
+    <path d="M0,372 L360,372" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12,372 L96,372 L86,420 L22,420 Z" fill="#253E59" fill-opacity="0.35"/>
+    <path d="M214,372 L314,372 L302,438 L226,438 Z" fill="#1E354E" fill-opacity="0.4"/>
+    <!-- Sampan en bois avec lanterne rouge chaude -->
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110,504 Q180,524 252,498 L234,524 Q180,540 126,522 Z" fill="#2E1D16"/>
+      <path d="M150,505 Q172,476 196,504 Z" fill="#A96E42"/>
+      <circle cx="142" cy="488" r="6" fill="#F24B3D"/>
+    </g>
+    <!-- Feuilles de bambou encadrant la scène -->
+    <g stroke="#132229" stroke-width="4" fill="#18332E">
+      <path d="M12,640 Q26,480 8,330" fill="none"/>
+      <path d="M8,382 Q44,368 62,386 Q32,394 8,382 Z" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14,444 Q52,430 74,448 Q40,458 14,444 Z" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M348,640 Q334,475 350,320" fill="none"/>
+      <path d="M348,376 Q310,362 292,380 Q322,390 348,376 Z" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

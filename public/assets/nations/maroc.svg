@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-maroc" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#0A1736"/>
+  <stop offset="42%" stop-color="#1F3E77"/>
+  <stop offset="72%" stop-color="#D9763E"/>
+  <stop offset="100%" stop-color="#F5B552"/>
+    </linearGradient>
+    <radialGradient id="sun-maroc" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-maroc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-maroc)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="285" r="145" fill="url(#sun-maroc)"/>
+    <!-- Montagnes de l'Atlas -->
+    <path d="M0,318 L66,245 L126,282 L192,218 L268,274 L322,238 L360,275 L360,350 L0,350 Z" fill="#463D6E" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M192,218 L218,245 L186,262 L166,244 Z" fill="#FBE5BA" opacity="0.72"/>
+    <path d="M0,340 Q88,308 178,332 Q272,302 360,330 L360,400 L0,400 Z" fill="#B55B35" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Kasbah / Ksar en pisé ocre-terracotta -->
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="44" y="348" width="92" height="122" fill="#C96A3B"/>
+      <rect x="52" y="330" width="24" height="22" fill="#B65B30"/>
+      <rect x="104" y="330" width="24" height="22" fill="#B65B30"/>
+      <rect x="148" y="318" width="76" height="152" fill="#D97B46"/>
+      <rect x="166" y="294" width="40" height="28" fill="#C56A39"/>
+      <rect x="234" y="356" width="84" height="114" fill="#A9532D"/>
+      <!-- Fenêtres & lanternes chaudes -->
+      <path d="M174,368 Q186,350 198,368 L198,392 L174,392 Z" fill="#FFE08C"/>
+      <path d="M78,388 Q90,372 102,388 L102,412 L78,412 Z" fill="#FFE08C"/>
+      <path d="M266,392 Q276,378 286,392 L286,412 L266,412 Z" fill="#FFE08C"/>
+    </g>
+    <!-- Arc outrepassé (zellige) et bassin au premier plan -->
+    <rect x="0" y="470" width="360" height="170" fill="#1C2C4E" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M55,640 L55,510 Q180,458 305,510 L305,640 Z" fill="#12305A" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108,640 L108,524 Q180,486 252,524 L252,640 Z" fill="url(#water-maroc)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="180" cy="582" rx="46" ry="5" fill="#FBE091" opacity="0.6"/>
+    <path d="M168,530 Q180,518 192,530 L187,550 L173,550 Z" fill="#FFD670" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Arc de cadrage mauresque en premier plan -->
+    <path d="M0,0 L360,0 L360,640 L328,640 L328,155 Q318,92 260,68 Q180,20 100,68 Q42,92 32,155 L32,640 L0,640 Z" fill="#1B223C" fill-opacity="0.92" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32,155 Q42,92 100,68 Q180,20 260,68 Q318,92 328,155" fill="none" stroke="#E8B13A" stroke-width="2.2"/>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

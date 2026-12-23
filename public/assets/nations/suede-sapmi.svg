@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-suede-sapmi" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#061026"/>
+  <stop offset="38%" stop-color="#0D2B4E"/>
+  <stop offset="70%" stop-color="#185C6E"/>
+  <stop offset="100%" stop-color="#1D2F57"/>
+    </linearGradient>
+    <radialGradient id="sun-suede-sapmi" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-suede-sapmi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-suede-sapmi)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+    <!-- Aurore boréale ondulante vert-émeraude & bleu glacier -->
+    <path d="M-10,165 Q68,85 154,132 Q242,175 370,74 L370,192 Q252,250 154,205 Q64,165 -10,235 Z" fill="#3EE6B4" fill-opacity="0.34"/>
+    <path d="M0,195 Q95,120 186,162 Q276,204 360,118 L360,210 Q274,274 176,232 Q85,192 0,250 Z" fill="#7BF7C6" fill-opacity="0.22"/>
+    <circle cx="282" cy="112" r="24" fill="#F4F8FF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Montagnes enneigées du Sápmi -->
+    <path d="M0,348 L74,252 L144,306 L218,228 L298,298 L360,255 L360,400 L0,400 Z" fill="#1E3B63" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M218,228 L252,262 L226,274 L196,256 Z" fill="#DCEBFB"/>
+    <path d="M74,252 L98,284 L74,292 L54,278 Z" fill="#DCEBFB"/>
+    <!-- Lac glacé reflétant l'aurore -->
+    <rect x="0" y="395" width="360" height="245" fill="#132A4B" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38,448 Q165,434 316,456" stroke="#5CE8BE" stroke-opacity="0.5" stroke-width="5" fill="none"/>
+    <path d="M62,484 Q188,470 294,492" stroke="#9EEBF7" stroke-opacity="0.38" stroke-width="4" fill="none"/>
+    <!-- Colline enneigée + Lávvu traditionnel sámi éclairé de l'intérieur -->
+    <path d="M0,510 Q140,468 360,516 L360,640 L0,640 Z" fill="#D5E4F5" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M126,506 L180,388 L234,506 Q180,520 126,506 Z" fill="#3B2922" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M168,509 L180,455 L192,509 Z" fill="#FFB94E" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Sapins nordiques & bouleaux -->
+    <g fill="#0F2038" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26,535 L48,430 L70,535 Z M32,488 L48,408 L64,488 Z"/>
+      <path d="M286,545 L314,422 L342,545 Z M294,490 L314,398 L334,490 Z"/>
+      <path d="M0,640 L0,545 Q90,562 180,552 Q270,542 360,565 L360,640 Z" fill="#162944"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

@@ -3,10 +3,11 @@ import {
   X,
   Mail,
   Lock,
-  User,
   ArrowRight,
   AlertCircle,
   ShieldCheck,
+  UserPlus,
+  KeyRound,
 } from 'lucide-react';
 import { useAuth } from '../services/authContext';
 import { DemoAccountOption, yonyRepository } from '../domain/repository';
@@ -17,6 +18,8 @@ interface AuthModalProps {
   onClose: () => void;
   initialMode?: 'login' | 'register';
   onSuccess?: () => void;
+  onOpenFullRegister?: () => void;
+  onOpenAdminClaim?: () => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
@@ -24,28 +27,36 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   onClose,
   initialMode = 'login',
   onSuccess,
+  onOpenFullRegister,
+  onOpenAdminClaim,
 }) => {
-  const { login, register } = useAuth();
-  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
-  const [nationId, setNationId] = useState('benin');
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [demoAccounts, setDemoAccounts] = useState<DemoAccountOption[]>([]);
+  const [needsAdminClaim, setNeedsAdminClaim] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
+    if (initialMode === 'register' && onOpenFullRegister) {
+      onClose();
+      onOpenFullRegister();
+      return;
+    }
     yonyRepository
       .getDemoAccounts()
       .then(setDemoAccounts)
       .catch(() => setDemoAccounts([]));
-  }, [isOpen]);
+    yonyRepository
+      .getAdminStatus()
+      .then((st) => setNeedsAdminClaim(st.needsClaim))
+      .catch(() => {});
+  }, [isOpen, initialMode]);
 
   if (!isOpen) return null;
 
-  // Connexion par compte de démonstration via véritable vérification mot de passe côté serveur
   const handleDemoAccountLogin = async (accountEmail: string) => {
     setError(null);
     setIsLoading(true);
@@ -67,41 +78,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!email.trim() || !password) {
+      setError('Adresse e-mail et mot de passe requis.');
+      return;
+    }
     setIsLoading(true);
-
     try {
-      if (mode === 'login') {
-        if (!email.trim() || !password) {
-          setError('Adresse e-mail et mot de passe requis.');
-          setIsLoading(false);
-          return;
-        }
-        const res = await login(email, password);
-        if (res.success) {
-          onSuccess?.();
-          onClose();
-        } else {
-          setError(res.message || 'Identifiants invalides.');
-        }
+      const res = await login(email, password);
+      if (res.success) {
+        onSuccess?.();
+        onClose();
       } else {
-        if (!email.trim() || !name.trim() || password.length < 4) {
-          setError('Nom, e-mail et mot de passe (4 caractères min.) requis.');
-          setIsLoading(false);
-          return;
-        }
-        const res = await register({
-          name: name.trim(),
-          email: email.trim(),
-          password,
-          nationId,
-          accountType: 'INDIVIDUAL',
-        });
-        if (res.success) {
-          onSuccess?.();
-          onClose();
-        } else {
-          setError(res.message || 'Erreur lors de la création du compte.');
-        }
+        setError(res.message || 'Identifiants invalides.');
       }
     } catch {
       setError('Une erreur est survenue lors de la connexion.');
@@ -112,14 +100,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-transparent overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-xs overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="relative w-[min(calc(100vw-64px),290px)] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] bg-white border border-stone-200 rounded-3xl shadow-[0_18px_48px_rgba(15,23,42,0.24)] overflow-hidden text-[#1C1917] my-auto max-h-[92dvh] flex flex-col"
+        className="relative w-full max-w-[360px] bg-white border border-stone-200 rounded-3xl shadow-[0_18px_48px_rgba(15,23,42,0.24)] overflow-hidden text-[#1C1917] my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative px-6 pt-5 pb-3 border-b border-stone-100 shrink-0">
+        <div className="relative px-6 pt-5 pb-4 border-b border-stone-100 shrink-0">
           <button
             type="button"
             onClick={onClose}
@@ -133,39 +121,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             Les Jeux de Yony
           </p>
           <h3 className="text-xl font-heading font-semibold text-stone-900 mt-0.5">
-            {mode === 'login' ? 'Accès accrédité & Public' : 'Rejoindre le public'}
+            Se connecter
           </h3>
-
-          <div className="flex items-center p-1 bg-stone-100 rounded-xl mt-3 border border-stone-200">
-            <button
-              type="button"
-              onClick={() => {
-                setMode('login');
-                setError(null);
-              }}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                mode === 'login'
-                  ? 'bg-[#003399] text-white shadow-xs'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              Se connecter
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMode('register');
-                setError(null);
-              }}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                mode === 'register'
-                  ? 'bg-[#003399] text-white shadow-xs'
-                  : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              Créer un compte
-            </button>
-          </div>
+          <p className="text-xs text-stone-500 mt-1">
+            Accédez à votre page personnelle ou candidatez pour représenter une nation.
+          </p>
         </div>
 
         <div className="px-6 py-4 space-y-4 overflow-y-auto">
@@ -177,51 +137,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           <form onSubmit={handleSubmit} className="space-y-3">
-            {mode === 'register' && (
-              <>
-                <div>
-                  <label className="block text-xs font-medium text-stone-700 mb-1">
-                    Nom complet
-                  </label>
-                  <div className="relative">
-                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Ex : Awa Kéïta"
-                      className="w-full h-10 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-300 focus:border-[#003399] focus:bg-white text-xs outline-none"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-stone-700 mb-1">
-                    Nation suivie
-                  </label>
-                  <select
-                    value={nationId}
-                    onChange={(e) => setNationId(e.target.value)}
-                    className="w-full h-10 px-3 rounded-xl bg-stone-50 border border-stone-300 focus:border-[#003399] text-xs outline-none"
-                  >
-                    <option value="benin">Bénin</option>
-                    <option value="france">France</option>
-                    <option value="senegal">Sénégal</option>
-                    <option value="japon">Japon</option>
-                    <option value="perou">Pérou</option>
-                    <option value="bresil">Brésil</option>
-                    <option value="maroc">Maroc</option>
-                    <option value="cote-divoire">Côte d’Ivoire</option>
-                    <option value="canada">Canada</option>
-                    <option value="inde">Inde</option>
-                    <option value="ghana">Ghana</option>
-                    <option value="italie">Italie</option>
-                  </select>
-                </div>
-              </>
-            )}
-
             <div>
               <label className="block text-xs font-medium text-stone-700 mb-1">
                 Adresse e-mail
@@ -232,7 +147,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="nom@jeuxdeyony.org"
+                  placeholder="vous@gmail.com"
                   className="w-full h-10 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-300 focus:border-[#003399] focus:bg-white text-xs outline-none"
                   required
                 />
@@ -261,20 +176,49 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               disabled={isLoading}
               className="w-full h-10 rounded-xl bg-[#003399] hover:bg-[#002673] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
             >
-              <span>{mode === 'login' ? 'Se connecter' : 'Créer un compte public'}</span>
+              <span>Se connecter</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
-          {mode === 'login' && demoAccounts.length > 0 && (
+          {/* Bouton principal vers le formulaire complet de création de compte */}
+          {onOpenFullRegister && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenFullRegister();
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-[#E8B13A]/15 hover:bg-[#E8B13A]/25 border border-[#E8B13A]/50 text-[#6e4c05] text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>Créer un compte (Nation ou Amazones)</span>
+            </button>
+          )}
+
+          {needsAdminClaim && onOpenAdminClaim && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenAdminClaim();
+              }}
+              className="w-full py-2 px-3 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-stone-700 text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <KeyRound className="w-3.5 h-3.5 text-[#003399]" />
+              <span>Activer le compte administrateur principal</span>
+            </button>
+          )}
+
+          {demoAccounts.length > 0 && (
             <div className="pt-3 border-t border-stone-200 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#003399]" />
-                  Comptes d’essai vérifiés par le serveur
+                  Comptes de démonstration
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-1.5">
+              <div className="grid grid-cols-1 gap-1.5 max-h-48 overflow-y-auto pr-0.5">
                 {demoAccounts.map((acc) => {
                   const roleLabel =
                     ROLE_LABELS[acc.role as CompetitionRole] || acc.role;

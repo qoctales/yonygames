@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-inde" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#111C3D"/>
+  <stop offset="45%" stop-color="#29487A"/>
+  <stop offset="74%" stop-color="#E17C3E"/>
+  <stop offset="100%" stop-color="#F7CA69"/>
+    </linearGradient>
+    <radialGradient id="sun-inde" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-inde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-inde)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="306" r="145" fill="url(#sun-inde)"/>
+    <circle cx="180" cy="310" r="42" fill="#FFE8A3" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Palais & puits à degrés (stepwell) géométrique du Rajasthan -->
+    <path d="M0,335 Q92,310 180,330 Q268,308 360,332 L360,415 L0,415 Z" fill="#6F3733" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="34" y="252" width="292" height="155" fill="#C96D45"/>
+      <!-- Dômes chhatri élégants -->
+      <path d="M62,252 Q84,218 106,252 Z" fill="#E38B5A"/>
+      <path d="M150,242 Q180,198 210,242 Z" fill="#E89462"/>
+      <path d="M254,252 Q276,218 298,252 Z" fill="#E38B5A"/>
+      <!-- Arches polylobées -->
+      <path d="M72,380 L72,318 Q96,294 120,318 L120,380 Z" fill="#2A2444"/>
+      <path d="M152,380 L152,302 Q180,275 208,302 L208,380 Z" fill="#FCE29C"/>
+      <path d="M240,380 L240,318 Q264,294 288,318 L288,380 Z" fill="#2A2444"/>
+    </g>
+    <!-- Bassin miroir aux fleurs de lotus -->
+    <rect x="0" y="407" width="360" height="233" fill="url(#water-inde)"/>
+    <path d="M0,407 L360,407" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Escalier en chevron (Baori) -->
+    <g fill="#8F4833" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="0,420 96,420 58,468 0,468"/>
+      <polygon points="360,420 264,420 302,468 360,468"/>
+      <polygon points="0,486 78,486 42,538 0,538"/>
+      <polygon points="360,486 282,486 318,538 360,538"/>
+    </g>
+    <!-- Lotus flottants en premier plan -->
+    <g stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="105" cy="566" rx="28" ry="8" fill="#1C5B4D"/>
+      <path d="M105,564 Q92,542 105,532 Q118,542 105,564 Z" fill="#F8839D"/>
+      <ellipse cx="255" cy="542" rx="24" ry="7" fill="#1C5B4D"/>
+      <path d="M255,540 Q244,522 255,512 Q266,522 255,540 Z" fill="#F8839D"/>
+      <ellipse cx="180" cy="596" rx="34" ry="9" fill="#1C5B4D"/>
+      <path d="M180,594 Q164,568 180,554 Q196,568 180,594 Z" fill="#FCA6BA"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

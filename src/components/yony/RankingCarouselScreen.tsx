@@ -5,6 +5,7 @@ import { yonyRepository } from '../../domain/repository';
 import { ViewScreen } from '../../types';
 import { ImmersiveCarousel3D } from './ImmersiveCarousel3D';
 import { celestialAudio } from '../../utils/celestialAudio';
+import { EditorialArtworkBackdrop } from './EditorialArtworkBackdrop';
 
 interface RankingCarouselScreenProps {
   onNavigate: (screen: ViewScreen) => void;
@@ -76,14 +77,21 @@ export const RankingCarouselScreen: React.FC<RankingCarouselScreenProps> = ({
 
             return (
               <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-5 bg-[#071538] text-white">
-                <img
-                  src={nation.coverUrl}
-                  alt={nation.name}
-                  loading={Math.abs(diff) <= 1 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                />
+                {nation.coverUrl ? (
+                  <img
+                    src={nation.coverUrl}
+                    alt={nation.name}
+                    loading={Math.abs(diff) <= 1 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                  />
+                ) : (
+                  <EditorialArtworkBackdrop
+                    code={nation.code}
+                    accentColor={nation.emblemAccent}
+                  />
+                )}
                 {/* Voiles discrets haut/bas uniquement pour laisser la photographie respirer au centre */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05102E]/90 via-transparent to-[#05102E]/40 pointer-events-none" />
 

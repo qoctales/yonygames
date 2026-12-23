@@ -4,6 +4,10 @@ import {
   NationSpace,
   AmazoneLiberationStatus,
   PublicationStatus,
+  ApprovalStatus,
+  AffiliationTrack,
+  ParticipationSpace,
+  SocialLinks,
 } from '../../shared/competitionRules';
 import { Duo, Protagonist } from '../types';
 
@@ -13,6 +17,10 @@ export type {
   NationSpace,
   AmazoneLiberationStatus,
   PublicationStatus,
+  ApprovalStatus,
+  AffiliationTrack,
+  ParticipationSpace,
+  SocialLinks,
 };
 
 export interface NationDelegationStats {
@@ -142,6 +150,17 @@ export interface IndividualProfile {
   parcours: ParcoursEntry[];
   participationsCount: number;
   duosCount: number;
+  track?: AffiliationTrack;
+  socialLinks?: SocialLinks;
+  motivation?: string;
+  approvalStatus?: ApprovalStatus;
+  isSeededAccount?: boolean;
+  requestedRole?: CompetitionRole;
+  requestedSpace?: ParticipationSpace;
+  committeeApprovalsCount?: number;
+  committeeApprovalsTarget?: number;
+  createdAt?: string;
+  hasPublications?: boolean;
 }
 
 export type OrganizationCategory = 'SPONSOR' | 'ASSOCIATION' | 'CULTURAL_ACTOR' | 'PROJECT_HOLDER';
@@ -217,6 +236,7 @@ export interface CompetitionDuo extends Duo {
   nationBFlag: string;
   categoryId: string;
   categoryLabel: string;
+  ikinElement?: SacredSeedId;
   sharedValue: string;
   sharedValueFormula: string;
   protagonistA: Protagonist;
@@ -243,6 +263,8 @@ export interface AuthenticatedSession {
     lastName: string;
     role: CompetitionRole;
     status: MemberStatus;
+    approvalStatus?: ApprovalStatus;
+    track?: AffiliationTrack;
     nationId?: string;
     categoryId?: string;
     organizationId?: string;
@@ -251,6 +273,11 @@ export interface AuthenticatedSession {
     country?: string;
     city?: string;
     bio?: string;
+    motivation?: string;
+    socialLinks?: SocialLinks;
+    requestedRole?: CompetitionRole;
+    requestedSpace?: ParticipationSpace;
+    isSuperAdmin?: boolean;
   };
 }
 
@@ -258,7 +285,9 @@ export type CompetitionNotificationKind =
   | 'SEEDS'
   | 'AMAZONE_LIBERATED'
   | 'PUBLICATION'
-  | 'RANKING';
+  | 'RANKING'
+  | 'NEW_APPLICATION'
+  | 'APPLICATION_DECISION';
 
 export interface CompetitionNotification {
   id: string;
@@ -271,7 +300,111 @@ export interface CompetitionNotification {
   amazoneId?: string;
   amazoneValue?: string;
   deltaLabel?: string;
+  applicationId?: string;
+  profileId?: string;
   createdAt: string;
   read?: boolean;
 }
+
+export interface CommitteeVoteEntry {
+  voterId: string;
+  voterName: string;
+  voterRole: CompetitionRole;
+  decision: 'APPROVED' | 'REJECTED';
+  note?: string;
+  votedAt: string;
+}
+
+export interface MembershipApplication {
+  id: string;
+  userId: string;
+  profileId: string;
+  fullName: string;
+  email: string;
+  city: string;
+  track: AffiliationTrack;
+  nationId: string;
+  nationName: string;
+  nationFlag: string;
+  requestedSpace: ParticipationSpace;
+  requestedRole: CompetitionRole;
+  categoryId?: string;
+  categoryLabel?: string;
+  bio: string;
+  motivation: string;
+  socialLinks: SocialLinks;
+  approvalStatus: ApprovalStatus;
+  assignedRole?: CompetitionRole;
+  adminNote?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  committeeVotes: CommitteeVoteEntry[];
+  committeeTarget: number;
+  createdAt: string;
+}
+
+export type EmailNotificationMode = 'simulated' | 'sent' | 'failed';
+
+export interface EmailNotificationRecord {
+  id: string;
+  to: string;
+  subject: string;
+  bodyText: string;
+  kind: 'NEW_APPLICATION_ADMIN' | 'APPLICATION_RECEIVED' | 'APPLICATION_APPROVED' | 'APPLICATION_REJECTED';
+  relatedApplicationId?: string;
+  mode: EmailNotificationMode;
+  providerMessageId?: string;
+  errorMessage?: string;
+  createdAt: string;
+}
+
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  city?: string;
+  track: AffiliationTrack;
+  nationId: string;
+  requestedSpace: ParticipationSpace;
+  requestedRole: CompetitionRole;
+  categoryId?: string;
+  bio: string;
+  motivation: string;
+  socialLinks?: SocialLinks;
+}
+
+export interface AdminOverviewStats {
+  pendingCount: number;
+  approvedCount: number;
+  rejectedCount: number;
+  totalAccounts: number;
+  seededAccounts: number;
+  newAccounts: number;
+  emailsSentCount: number;
+  emailDeliveryConfigured: boolean;
+  adminEmail: string;
+}
+
+export interface CommunityMemberSummary {
+  id: string;
+  profileId: string;
+  name: string;
+  handle: string;
+  avatarUrl: string;
+  role: CompetitionRole;
+  status: MemberStatus;
+  approvalStatus: ApprovalStatus;
+  track: AffiliationTrack;
+  nationId: string;
+  countryName: string;
+  countryFlag: string;
+  city: string;
+  categoryId?: string;
+  categoryLabel?: string;
+  requestedSpace?: ParticipationSpace;
+  isSeededAccount: boolean;
+  publicationsCount: number;
+  createdAt?: string;
+}
+
 

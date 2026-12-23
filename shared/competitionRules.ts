@@ -39,33 +39,156 @@ export const DELEGATION_QUOTAS = {
 } as const;
 
 export const SPECIALIST_CATEGORIES: SpecialistCategory[] = [
-  { id: 'patrimoine', index: 1, label: 'Patrimoine & Mémoires', shortLabel: 'Patrimoine', description: 'Récits fondateurs, archives vivantes et transmission historique.' },
-  { id: 'gastronomie', index: 2, label: 'Art culinaire & Terroirs', shortLabel: 'Terroirs', description: 'Savoir-faire culinaires, semences et arts de la table.' },
-  { id: 'artisanat', index: 3, label: 'Artisanat & Matières', shortLabel: 'Artisanat', description: 'Tissage, bronze, sculpture, poterie et gestes d’atelier.' },
-  { id: 'musique', index: 4, label: 'Musique & Voix', shortLabel: 'Musique', description: 'Instruments traditionnels, polyphonies et créations sonores.' },
-  { id: 'danse', index: 5, label: 'Danse & Rythme', shortLabel: 'Danse', description: 'Chorégraphies rituelles, contemporaines et expression du corps.' },
-  { id: 'cinema', index: 6, label: 'Cinéma & Récit', shortLabel: 'Cinéma', description: 'Documentaire, narration visuelle et mise en scène.' },
-  { id: 'mode', index: 7, label: 'Mode & Textiles', shortLabel: 'Textiles', description: 'Étoffes royales, teintures naturelles et création vestimentaire.' },
-  { id: 'architecture', index: 8, label: 'Architecture & Espaces', shortLabel: 'Architecture', description: 'Habitat durable, urbanisme culturel et bâti patrimonial.' },
-  { id: 'ecologie', index: 9, label: 'Écologie & Vivant', shortLabel: 'Écologie', description: 'Forêts sacrées, eau, biodiversité et régénération.' },
-  { id: 'innovation', index: 10, label: 'Innovation & Tech', shortLabel: 'Innovation', description: 'Outils numériques, énergie solaire et ingénierie locale.' },
-  { id: 'sport', index: 11, label: 'Sport & Dépassement', shortLabel: 'Sport', description: 'Disciplines athlétiques, luttes traditionnelles et endurance.' },
-  { id: 'philosophie', index: 12, label: 'Sagesses & Pensée', shortLabel: 'Sagesses', description: 'Éthique, oracles, dialogues philosophiques et médiation.' },
-  { id: 'litterature', index: 13, label: 'Lettres & Poésie', shortLabel: 'Lettres', description: 'Oralité, littérature, poésie et langues vivantes.' },
-  { id: 'arts-visuels', index: 14, label: 'Arts visuels', shortLabel: 'Arts visuels', description: 'Peinture, photographie, fresques et arts plastiques.' },
-  { id: 'entreprenariat', index: 15, label: 'Initiatives & Économie', shortLabel: 'Initiatives', description: 'Coopératives, économie culturelle et projets d’impact.' },
-  { id: 'transmission', index: 16, label: 'Éducation & Transmission', shortLabel: 'Transmission', description: 'Pédagogie, mentorat et passage intergénérationnel.' },
+  { id: 'nom', index: 1, label: 'Nom', shortLabel: 'Nom', description: 'Origines des noms, lignées et identités fondatrices.' },
+  { id: 'conte', index: 2, label: 'Conte', shortLabel: 'Conte', description: 'Récits fondateurs, oralité et transmission narrative.' },
+  { id: 'eloquence', index: 3, label: 'Éloquence', shortLabel: 'Éloquence', description: 'Art oratoire, plaidoyers et parole publique.' },
+  { id: 'chant', index: 4, label: 'Chant', shortLabel: 'Chant', description: 'Polyphonies, chants traditionnels et créations vocales.' },
+  { id: 'musique', index: 5, label: 'Musique', shortLabel: 'Musique', description: 'Instruments traditionnels, compositions et harmonies.' },
+  { id: 'danse', index: 6, label: 'Danse', shortLabel: 'Danse', description: 'Chorégraphies rituelles, contemporaines et mouvement.' },
+  { id: 'symbole', index: 7, label: 'Symbole', shortLabel: 'Symbole', description: 'Emblèmes, signes ancestraux et langages visuels.' },
+  { id: 'illustration', index: 8, label: 'Illustration', shortLabel: 'Illustration', description: 'Dessin, gravure, enluminure et art graphique.' },
+  { id: 'photographie', index: 9, label: 'Photographie', shortLabel: 'Photographie', description: 'Regard documentaire, portraits et lumière.' },
+  { id: 'mode', index: 10, label: 'Mode', shortLabel: 'Mode', description: 'Étoffes royales, teintures naturelles et création vestimentaire.' },
+  { id: 'artisanat', index: 11, label: 'Artisanat', shortLabel: 'Artisanat', description: 'Tissage, bronze, sculpture, céramique et gestes d’atelier.' },
+  { id: 'gastronomie', index: 12, label: 'Gastronomie', shortLabel: 'Gastronomie', description: 'Savoir-faire culinaires, terroirs et arts de la table.' },
+  { id: 'videographie', index: 13, label: 'Vidéographie', shortLabel: 'Vidéographie', description: 'Documentaire, mise en scène et mémoire filmée.' },
+  { id: 'consultations-ethiques', index: 14, label: 'Consultations éthiques', shortLabel: 'Consultations', description: 'Discernement, médiation, sagesse et conseil éthique.' },
+  { id: 'incarnation', index: 15, label: 'Incarnation', shortLabel: 'Incarnation', description: 'Présence scénique, posture vivante et transmission corporelle.' },
+  { id: 'rituels-symboliques', index: 16, label: 'Rituels symboliques', shortLabel: 'Rituels', description: 'Cérémonies, passages et gestes mémoriels.' },
 ];
+
+export type IkinElementId = 'feu' | 'terre' | 'air' | 'eau';
+
+export const CATEGORY_IKIN_MAP: Record<string, IkinElementId> = {
+  nom: 'feu',
+  conte: 'feu',
+  eloquence: 'feu',
+  chant: 'feu',
+  musique: 'terre',
+  danse: 'terre',
+  symbole: 'terre',
+  illustration: 'terre',
+  photographie: 'air',
+  mode: 'air',
+  artisanat: 'air',
+  gastronomie: 'air',
+  videographie: 'eau',
+  'consultations-ethiques': 'eau',
+  incarnation: 'eau',
+  'rituels-symboliques': 'eau',
+};
+
+export function getIkinForCategory(categoryId?: string): IkinElementId {
+  if (!categoryId) return 'terre';
+  return CATEGORY_IKIN_MAP[categoryId] || 'terre';
+}
+
+export type ApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+export type AffiliationTrack = 'NATION' | 'AMAZONES';
+
+export type ParticipationSpace = 'delegation' | 'culture' | 'sponsors' | 'projets' | 'admin';
+
+export interface SocialLinks {
+  instagram?: string;
+  tiktok?: string;
+  youtube?: string;
+  linkedin?: string;
+  website?: string;
+}
+
+export const COMMITTEE_VALIDATION_TARGET = 24;
+
+export function sanitizeExternalUrl(raw?: string | null): string | undefined {
+  if (!raw || typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return undefined;
+    if (!parsed.hostname || !parsed.hostname.includes('.')) return undefined;
+    return parsed.toString().slice(0, 300);
+  } catch {
+    return undefined;
+  }
+}
+
+export function sanitizeSocialLinks(input?: SocialLinks | null): SocialLinks {
+  if (!input || typeof input !== 'object') return {};
+  const result: SocialLinks = {};
+  const ig = sanitizeExternalUrl(input.instagram);
+  const tt = sanitizeExternalUrl(input.tiktok);
+  const yt = sanitizeExternalUrl(input.youtube);
+  const li = sanitizeExternalUrl(input.linkedin);
+  const ws = sanitizeExternalUrl(input.website);
+  if (ig) result.instagram = ig;
+  if (tt) result.tiktok = tt;
+  if (yt) result.youtube = yt;
+  if (li) result.linkedin = li;
+  if (ws) result.website = ws;
+  return result;
+}
+
+/**
+ * Normalise une chaîne pour la recherche insensible aux accents, à la casse
+ * et aux ligatures courantes (ex. « Bénin » ↔ « benin », « Égypte » ↔ « egypte »,
+ * « Brésil » ↔ « bresil », « Sápmi » ↔ « sapmi »).
+ */
+export function normalizeSearchText(value?: string | null): string {
+  if (!value || typeof value !== 'string') return '';
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/œ/gi, 'oe')
+    .replace(/æ/gi, 'ae')
+    .toLowerCase()
+    .trim();
+}
+
+export function matchesSearch(text: string | undefined | null, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  if (!text) return false;
+  return normalizeSearchText(text).includes(normalizedQuery);
+}
 
 export const ROLE_LABELS: Record<CompetitionRole, string> = {
   PUBLIC: 'Public',
   SPECIALIST: 'Spécialiste',
-  JURY: 'Juré officiel',
-  ANIMATOR: 'Animateur national',
+  JURY: 'Arbitre',
+  ANIMATOR: 'Administrateur',
   MODERATOR: 'Modérateur',
-  ORGANIZATION: 'Organisation partenaire',
-  ADMIN: 'Administrateur des Jeux',
+  ORGANIZATION: 'Sponsor',
+  ADMIN: 'Super-Administrateur',
 };
+
+export const PARTICIPATION_SPACE_LABELS: Record<ParticipationSpace, string> = {
+  delegation: 'Délégation (Spécialistes & Arbitres)',
+  culture: 'Culture & Patrimoine',
+  sponsors: 'Sponsors & Mécènes',
+  projets: 'Projets à impact',
+  admin: 'Administration de nation',
+};
+
+export function getDelegationStatusLabel(
+  role?: CompetitionRole | null,
+  categoryLabel?: string,
+  categoryId?: string
+): string | null {
+  if (!role || role === 'PUBLIC') return null;
+  if (role === 'SPECIALIST') {
+    const resolvedCategory =
+      (categoryId && SPECIALIST_CATEGORIES.find((c) => c.id === categoryId)?.label) ||
+      categoryLabel;
+    return resolvedCategory ? `Spécialiste ${resolvedCategory}` : 'Spécialiste';
+  }
+  if (role === 'JURY') return 'Arbitre';
+  if (role === 'ANIMATOR') return 'Administrateur';
+  if (role === 'ORGANIZATION') return 'Sponsor';
+  if (role === 'MODERATOR') return 'Modérateur';
+  if (role === 'ADMIN') return 'Super-Administrateur';
+  return null;
+}
 
 export interface AuthActor {
   id: string;

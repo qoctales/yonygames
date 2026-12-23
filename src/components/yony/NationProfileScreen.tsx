@@ -21,6 +21,7 @@ import {
   SPECIALIST_CATEGORIES,
   canModerateNation,
   canPublishToNationSpace,
+  getDelegationStatusLabel,
 } from '../../../shared/competitionRules';
 import { useAuth } from '../../services/authContext';
 import { ViewScreen } from '../../types';
@@ -29,7 +30,8 @@ import { ImmersiveCarousel3D } from './ImmersiveCarousel3D';
 import { HeaderCenterPortal } from '../HeaderCenterPortal';
 import { VideoCardShareModal } from '../VideoCardShareModal';
 import { NationInfoModal } from './NationInfoModal';
-import { ElegantInfoIcon } from '../YonywoodBrandIcons';
+import { OpenBookIcon } from '../YonywoodBrandIcons';
+import { EditorialArtworkBackdrop } from './EditorialArtworkBackdrop';
 
 interface NationProfileScreenProps {
   nationId: string;
@@ -121,7 +123,9 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
         id: `del-member-${member.id}`,
         profileId: member.id,
         name: member.name,
-        specialty: member.categoryLabel || ROLE_LABELS[member.role],
+        specialty:
+          getDelegationStatusLabel(member.role, member.categoryLabel, member.categoryId) ||
+          '',
         imageUrl: member.avatarUrl,
         hasVideo: true,
         videoUrl: memberPub?.mediaUrl || '/sample.mp4',
@@ -136,7 +140,10 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
           id: `del-pub-${pub.id}`,
           profileId: pub.authorId,
           name: pub.authorName,
-          specialty: cat?.label || ROLE_LABELS[pub.authorRole],
+          specialty:
+            getDelegationStatusLabel(pub.authorRole, cat?.label, pub.categoryId) ||
+            ROLE_LABELS[pub.authorRole] ||
+            '',
           imageUrl: pub.posterUrl,
           hasVideo: pub.mediaType === 'video',
           videoUrl: pub.mediaType === 'video' ? pub.mediaUrl : undefined,
@@ -315,14 +322,14 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
                 {isThisPlaying ? (
                   <video
                     src={member.videoUrl || '/sample.mp4'}
-                    poster={member.imageUrl}
+                    poster={member.imageUrl || undefined}
                     autoPlay
                     loop
                     muted={isMuted}
                     playsInline
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                   />
-                ) : (
+                ) : member.imageUrl ? (
                   <img
                     src={member.imageUrl}
                     alt={member.name}
@@ -330,6 +337,11 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                  />
+                ) : (
+                  <EditorialArtworkBackdrop
+                    code={nation.code}
+                    accentColor={nation.emblemAccent}
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05102E]/95 via-transparent to-[#05102E]/35 pointer-events-none" />
@@ -402,7 +414,7 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
                       title={`En savoir plus sur ${nation.name}`}
                       aria-label={`En savoir plus sur ${nation.name}`}
                     >
-                      <ElegantInfoIcon className="w-4 h-4" />
+                      <OpenBookIcon className="w-4 h-4" />
                     </button>
 
                     <button
@@ -500,14 +512,14 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
                 {isThisPlaying ? (
                   <video
                     src={item.mediaUrl}
-                    poster={item.posterUrl}
+                    poster={item.posterUrl || undefined}
                     autoPlay
                     loop
                     muted={isMuted}
                     playsInline
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                   />
-                ) : (
+                ) : item.posterUrl || item.mediaUrl ? (
                   <img
                     src={item.posterUrl || item.mediaUrl}
                     alt={item.title}
@@ -515,6 +527,11 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                  />
+                ) : (
+                  <EditorialArtworkBackdrop
+                    code={nation.code}
+                    accentColor={nation.emblemAccent}
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05102E]/95 via-transparent to-[#05102E]/40 pointer-events-none" />
@@ -603,7 +620,7 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
                       title={`En savoir plus sur ${nation.name}`}
                       aria-label={`En savoir plus sur ${nation.name}`}
                     >
-                      <ElegantInfoIcon className="w-4 h-4" />
+                      <OpenBookIcon className="w-4 h-4" />
                     </button>
 
                     <button

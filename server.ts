@@ -307,24 +307,18 @@ app.post(['/api/messaging/invitations/:id/decline', '/api/messages/invitations/:
 // =============================================
 // AUTHENTICATION (SERVEUR AUTORITAIRE, SCRYPT + HMAC)
 // =============================================
-app.post('/api/auth/register', (req: Request, res: Response) => {
-  const { name, email, password, nationId, accountType } = req.body || {};
-  const result = yonyStore.registerPublicUser({
-    name,
-    email,
-    password,
-    nationId,
-    accountType,
-  });
+app.post('/api/auth/register', async (req: Request, res: Response) => {
+  const result = await yonyStore.registerCandidate(req.body || {});
   if (result.error || !result.user) {
     res.status(result.status || 400).json({ error: result.error || 'Inscription impossible.' });
     return;
   }
   const token = signAuthToken(result.user.id);
   res.status(201).json({
-    message: 'Compte créé avec succès',
+    message: 'Candidature enregistrée et compte créé avec succès',
     token,
     user: toPublicUser(result.user),
+    application: result.application,
   });
 });
 
@@ -377,6 +371,97 @@ app.get('/api/yony/rules', (_req: Request, res: Response) => {
 
 app.get('/api/yony/auth/demo-accounts', (_req: Request, res: Response) => {
   res.json({ accounts: yonyStore.getDemoAccountsSummary() });
+});
+
+app.get('/api/yony/admin/status', (_req: Request, res: Response) => {
+  res.json(yonyStore.getAdminClaimStatus());
+});
+
+app.post('/api/yony/admin/claim', (req: Request, res: Response) => {
+  const { password, name } = req.body || {};
+  const result = yonyStore.claimSuperAdmin(password, name);
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error });
+    return;
+  }
+  const token = signAuthToken(result.user.id);
+  res.status(201).json({
+    message: 'Compte Super-Administrateur activé.',
+    token,
+    user: toPublicUser(result.user),
+  });
+});
+
+app.get('/api/yony/admin/overview', (req: Request, res: Response) => {
+  const actor = resolveAuthenticatedUser(req);
+  const result = yonyStore.getAdminOverview(actor);
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error });
+    return;
+  }
+  res.json(result.stats);
+});
+
+app.get('/api/yony/admin/applications', (req: Request, res: Response) => {
+  const actor = resolveAuthenticatedUser(req);
+  const result = yonyStore.listApplications(actor, {
+    status: typeof req.query.status === 'string' ? req.query.status : undefined,
+    track: typeof req.query.track === 'string' ? req.query.track : undefined,
+    nationId: typeof req.query.nationId === 'string' ? req.query.nationId : undefined,
+    q: typeof req.query.q === 'string' ? req.query.q : undefined,
+  });
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error });
+    return;
+  }
+  res.json({ applications: result.applications });
+});
+
+app.post('/api/yony/admin/applications/:id/review', async (req: Request, res: Response) => {
+  const actor = resolveAuthenticatedUser(req);
+  const { decision, assignedRole, adminNote } = req.body || {};
+  const result = await yonyStore.reviewApplication(actor, req.params.id, {
+    decision,
+    assignedRole,
+    adminNote,
+  });
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error });
+    return;
+  }
+  res.json({ application: result.application });
+});
+
+app.get('/api/yony/admin/emails', (req: Request, res: Response) => {
+  const actor = resolveAuthenticatedUser(req);
+  const result = yonyStore.listEmailNotifications(actor);
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error });
+    return;
+  }
+  res.json({
+    emails: result.emails,
+    emailDeliveryConfigured: result.emailDeliveryConfigured,
+    adminEmail: result.adminEmail,
+  });
+});
+
+app.get('/api/yony/members', (req: Request, res: Response) => {
+  const originParam = req.query.origin;
+  const origin =
+    originParam === 'NEW' || originParam === 'SEEDED' ? originParam : 'ALL';
+  const members = yonyStore.getPublicMembersDirectory({
+    track: typeof req.query.track === 'string' ? req.query.track : undefined,
+    nationId: typeof req.query.nationId === 'string' ? req.query.nationId : undefined,
+    origin,
+    q: typeof req.query.q === 'string' ? req.query.q : undefined,
+  });
+  res.json({ members });
 });
 
 app.get('/api/yony/nations', (req: Request, res: Response) => {
@@ -460,6 +545,20 @@ app.get('/api/yony/profiles', (_req: Request, res: Response) => {
   res.json({ profiles: yonyStore.profiles });
 });
 
+app.patch('/api/yony/profiles/me', (req: Request, res: Response) => {
+  const actor = resolveAuthenticatedUser(req);
+  const result = yonyStore.updateOwnProfile(actor, req.body || {});
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error });
+    return;
+  }
+  res.json({
+    user: toPublicUser(result.user),
+    profile: result.profile,
+  });
+});
+
 app.get('/api/yony/profiles/:id', (req: Request, res: Response) => {
   const detail = yonyStore.getIndividualProfile(req.params.id);
   if (!detail) {
@@ -485,8 +584,9 @@ app.patch('/api/yony/profiles/:id/status', (req: Request, res: Response) => {
   res.json({ profile: result.profile });
 });
 
-app.get('/api/yony/notifications', (_req: Request, res: Response) => {
-  res.json({ notifications: yonyStore.getNotifications() });
+app.get('/api/yony/notifications', (req: Request, res: Response) => {
+  const actor = resolveAuthenticatedUser(req);
+  res.json({ notifications: yonyStore.getNotifications(actor) });
 });
 
 app.get('/api/yony/organizations', (_req: Request, res: Response) => {

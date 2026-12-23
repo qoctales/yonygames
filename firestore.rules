@@ -1,56 +1,117 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isFounder() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true && (
+          request.auth.token.email == 'akimnonvide@gmail.com' ||
+          request.auth.token.email == 'qoctales@gmail.com' ||
+          request.auth.token.email == 'nonvideromeo@gmail.com'
+        );
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidFounderApplication(data) {
+      return data.keys().hasAll(['role', 'firstName', 'lastName', 'country', 'bio', 'contact', 'lang', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'role', 'firstName', 'lastName', 'country', 'nationId', 'amazoneValue',
+          'organizationName', 'socialLink', 'bio', 'contact', 'lang', 'status',
+          'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.role in ['YONY_STAR', 'NATION_MEMBER', 'SPONSOR', 'PARTNER_CULTURE'] &&
+        data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 80 &&
+        data.lastName is string && data.lastName.size() >= 1 && data.lastName.size() <= 80 &&
+        data.country is string && data.country.size() >= 1 && data.country.size() <= 100 &&
+        isOptionalString(data, 'nationId', 80) &&
+        isOptionalString(data, 'amazoneValue', 80) &&
+        isOptionalString(data, 'organizationName', 120) &&
+        isOptionalString(data, 'socialLink', 300) &&
+        data.bio is string && data.bio.size() <= 600 &&
+        data.contact is string && data.contact.size() >= 3 && data.contact.size() <= 160 &&
+        data.lang in ['fr', 'en', 'es', 'pt'] &&
+        data.status in ['NEW', 'CONTACTED', 'VALIDATED'] &&
+        isOptionalString(data, 'notes', 1000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Candidatures privées reçues via le parcours Rejoindre (lecture & gestion strictement réservées au fondateur)
+    match /founder_applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isFounder();
+      allow list: if isFounder();
+      allow create: if isValidId(applicationId) &&
+        isValidFounderApplication(incoming()) &&
+        incoming().status == 'NEW' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(applicationId) &&
+        isFounder() &&
+        isValidFounderApplication(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(applicationId) && isFounder();
+    }
+
     // Profils utilisateurs
     match /users/{userId} {
       allow read: if true;
-      allow create, update: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if isSignedIn() && request.auth.uid == userId;
       allow delete: if false;
     }
-    
+
     // Vidéos soumises selon direction éditoriale
     match /submitted_videos/{videoId} {
       allow read: if true;
-      allow create: if request.auth != null;
-      allow update, delete: if request.auth != null && (
-        resource.data.userId == request.auth.uid ||
-        request.auth.token.email == 'qoctales@gmail.com' ||
-        request.auth.token.email == 'nonvideromeo@gmail.com'
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && (
+        existing().userId == request.auth.uid || isFounder()
       );
     }
-    
+
     // Achats de parts de séries (50 € / 256 parts)
     match /share_purchases/{purchaseId} {
       allow read: if true;
-      allow create: if request.auth != null;
-      allow update, delete: if request.auth != null && (
-        request.auth.token.email == 'qoctales@gmail.com' ||
-        request.auth.token.email == 'nonvideromeo@gmail.com'
-      );
+      allow create: if isSignedIn();
+      allow update, delete: if isFounder();
     }
 
     // Signalements de contenus vidéo (modération)
     match /reports/{reportId} {
-      allow read: if request.auth != null && (
-        request.auth.token.email == 'qoctales@gmail.com' ||
-        request.auth.token.email == 'nonvideromeo@gmail.com'
-      );
+      allow read: if isFounder();
       allow create: if true;
-      allow update, delete: if request.auth != null && (
-        request.auth.token.email == 'qoctales@gmail.com' ||
-        request.auth.token.email == 'nonvideromeo@gmail.com'
-      );
+      allow update, delete: if isFounder();
     }
 
     // Mobilisation et inscriptions citoyennes (Coproducteurs, Effigies, Entreprises)
     match /participations/{participationId} {
       allow read: if true;
       allow create: if true;
-      allow update, delete: if request.auth != null && (
-        request.auth.token.email == 'qoctales@gmail.com' ||
-        request.auth.token.email == 'nonvideromeo@gmail.com'
-      );
+      allow update, delete: if isFounder();
     }
   }
 }

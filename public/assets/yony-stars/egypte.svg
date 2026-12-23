@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="bg-egypte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#122042"/>
+      <stop offset="55%" stop-color="#4A5480"/>
+      <stop offset="100%" stop-color="#1B1A32"/>
+    </linearGradient>
+    <radialGradient id="halo-egypte" cx="50%" cy="36%" r="48%">
+      <stop offset="0%" stop-color="#F8D482" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F8D482" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin-egypte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C48A64"/>
+      <stop offset="100%" stop-color="#976240"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg-egypte)"/>
+  <path d="M0,410 Q180,360 360,410 L360,640 L0,640 Z" fill="#17274D" opacity="0.45"/>
+  <circle cx="180" cy="230" r="175" fill="url(#halo-egypte)"/>
+
+  <!-- Chevelure arrière -->
+  <path d="M98,210 Q74,282 88,382 Q132,395 156,348 L204,348 Q228,395 272,382 Q286,282 262,210 Q246,124 180,120 Q114,124 98,210 Z" fill="#151218" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Épaules & Vêtement culturel détaillé -->
+  <path d="M46,640 L68,438 Q90,374 148,358 L212,358 Q270,374 292,438 L314,640 Z" fill="#1F3A70" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118,365 Q180,432 242,365 L258,412 Q180,478 102,412 Z" fill="#E8B84A" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M132,386 Q180,438 228,386" fill="none" stroke="#1D5D9B" stroke-width="5"/>
+
+  <!-- Cou -->
+  <path d="M156,294 L152,366 Q180,384 208,366 L204,294 Z" fill="url(#skin-egypte)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+
+  <!-- Visage dessiné façon roman graphique -->
+  <path d="M124,196 Q124,142 180,142 Q236,142 236,196 Q236,252 216,284 Q198,312 180,314 Q162,312 144,284 Q124,252 124,196 Z" fill="url(#skin-egypte)" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="144" cy="240" rx="11" ry="6" fill="#C26C66" opacity="0.22"/>
+  <ellipse cx="216" cy="240" rx="11" ry="6" fill="#C26C66" opacity="0.22"/>
+
+  <!-- Boucles d'oreilles -->
+  <circle cx="122" cy="238" r="5" fill="#E8B84A" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="238" cy="238" r="5" fill="#E8B84A" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sourcils & Yeux expressifs -->
+  <path d="M138,200 Q154,192 169,199" fill="none" stroke="#151218" stroke-width="3" stroke-linecap="round"/>
+  <path d="M222,200 Q206,192 191,199" fill="none" stroke="#151218" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <path d="M140,214 Q155,205 169,214 Q155,222 140,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="155" cy="213.5" r="5.2" fill="#2B1D17"/>
+    <circle cx="155" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="157" cy="211.5" r="1.5" fill="#FFFFFF"/>
+    <path d="M191,214 Q205,205 220,214 Q205,222 191,214 Z" fill="#FFFFFF" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="205" cy="213.5" r="5.2" fill="#2B1D17"/>
+    <circle cx="205" cy="213.5" r="2.5" fill="#0B0B0F"/>
+    <circle cx="207" cy="211.5" r="1.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Nez & sourire chaleureux -->
+  <path d="M180,212 L177,245 Q180,249 185,246" fill="none" stroke="#976240" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M163,272 Q180,267 197,272 Q180,287 163,272 Z" fill="#A44F4B" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166,274 Q180,280 194,274" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.4"/>
+
+  <!-- Mèches frontales -->
+  <path d="M122,190 Q132,144 180,138 Q228,144 238,190 Q220,162 180,160 Q140,162 122,190 Z" fill="#151218" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.6"/>
+</svg>

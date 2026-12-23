@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+  <defs>
+    <linearGradient id="sky-egypte" x1="0" y1="0" x2="0" y2="1">
+      
+  <stop offset="0%" stop-color="#111C3D"/>
+  <stop offset="45%" stop-color="#29487A"/>
+  <stop offset="74%" stop-color="#E17C3E"/>
+  <stop offset="100%" stop-color="#F7CA69"/>
+    </linearGradient>
+    <radialGradient id="sun-egypte" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE69D" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#F4A13F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F4A13F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water-egypte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97E38" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3F72" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#09152B" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#sky-egypte)"/>
+  
+    
+  <g fill="#FFF4C9" opacity="0.85">
+    <circle cx="46" cy="48" r="1.4"/><circle cx="118" cy="34" r="1.1"/><circle cx="192" cy="56" r="1.6"/>
+    <circle cx="268" cy="38" r="1.2"/><circle cx="316" cy="72" r="1.5"/><circle cx="78" cy="96" r="1.0"/>
+    <circle cx="234" cy="92" r="1.3"/><circle cx="154" cy="24" r="1.0"/><circle cx="302" cy="118" r="1.1"/>
+  </g>
+  <g fill="#F8B572" fill-opacity="0.32" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35">
+    <path d="M-10,175 Q45,155 95,168 Q138,158 178,176 Q135,186 88,184 Q40,190 -10,185 Z"/>
+    <path d="M205,148 Q258,128 308,144 Q345,135 372,152 Q335,166 286,162 Q240,168 205,148 Z"/>
+  </g>
+    <circle cx="180" cy="318" r="148" fill="url(#sun-egypte)"/>
+    <circle cx="180" cy="320" r="46" fill="#FCE29A" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Rives du Nil & collines lointaines -->
+    <path d="M0,336 Q95,314 190,332 Q278,312 360,330 L360,368 L0,368 Z" fill="#8C4F2B" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Pyramides lointaines subtiles + colonnades de grès doré -->
+    <path d="M36,334 L94,268 L152,334 Z" fill="#BA6D3A" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M94,268 L152,334 L106,334 Z" fill="#6F391D" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M136,335 L186,284 L236,335 Z" fill="#C97C46" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M186,284 L236,335 L196,335 Z" fill="#7D4122" stroke="#121420" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Le Nil miroitant -->
+    <rect x="0" y="366" width="360" height="274" fill="url(#water-egypte)"/>
+    <path d="M0,366 L360,366" stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Reflets dorés sur l'eau -->
+    <g fill="#FCD67B" opacity="0.68">
+      <ellipse cx="180" cy="384" rx="52" ry="3.5"/><ellipse cx="180" cy="404" rx="70" ry="4"/>
+      <ellipse cx="178" cy="428" rx="46" ry="3.2"/><ellipse cx="182" cy="458" rx="62" ry="3.8"/>
+      <ellipse cx="176" cy="492" rx="38" ry="2.8"/>
+    </g>
+    <!-- Felouque traditionnelle du Nil au premier plan -->
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M84,504 Q158,526 238,500 L220,524 Q155,540 100,522 Z" fill="#3B2316"/>
+      <path d="M158,360 L152,508" stroke="#24150E" stroke-width="2.4"/>
+      <path d="M158,362 Q208,425 224,492 Q178,496 154,488 Z" fill="#FBE8BE"/>
+      <path d="M158,362 Q172,425 182,492" fill="none" stroke="#9B6639" stroke-width="1.2"/>
+    </g>
+    <!-- Palmiers dattiers & colonnade en premier plan -->
+    <g stroke="#121420" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="#182032">
+      <path d="M0,640 L0,432 Q28,430 46,458 L46,640 Z" fill="#35201A"/>
+      <path d="M318,640 L318,450 Q338,442 360,456 L360,640 Z" fill="#2A1916"/>
+      <path d="M34,450 Q12,350 26,256" fill="none" stroke="#182032" stroke-width="6"/>
+      <path d="M26,256 Q-12,240 -18,266 Q4,264 26,256 M26,256 Q-6,222 14,205 Q20,232 26,256 M26,256 Q44,216 74,230 Q48,244 26,256 M26,256 Q68,248 82,275 Q52,268 26,256" fill="#182032"/>
+      <path d="M332,462 Q346,374 338,288" fill="none" stroke="#182032" stroke-width="5"/>
+      <path d="M338,288 Q304,268 292,292 Q314,292 338,288 M338,288 Q318,252 342,240 Q344,266 338,288 M338,288 Q364,255 378,278 Q356,282 338,288" fill="#182032"/>
+    </g>
+  
+  <!-- Cadre graphique BD -->
+  <rect x="0.8" y="0.8" width="358.4" height="638.4" fill="none" stroke="#131622" stroke-width="1.6" stroke-opacity="0.65"/>
+</svg>

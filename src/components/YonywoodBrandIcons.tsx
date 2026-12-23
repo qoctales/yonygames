@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface IconProps {
   className?: string;
   strokeWidth?: number | string;
+  isActive?: boolean;
 }
 
 /**
@@ -1151,7 +1152,67 @@ export const DoorArchIcon: React.FC<IconProps> = ({
 export const DuosIntersectingCirclesIcon: React.FC<IconProps> = ({
   className = 'w-5 h-5',
   strokeWidth = 1.75,
+  isActive = false,
 }) => {
+  const uid = useId().replace(/:/g, '');
+
+  if (isActive) {
+    const leftGrad = `duos-left-${uid}`;
+    const rightGrad = `duos-right-${uid}`;
+    const clipLeft = `duos-clip-l-${uid}`;
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={leftGrad} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#A81E2A" />
+            <stop offset="55%" stopColor="#D2492B" />
+            <stop offset="100%" stopColor="#EA9A3A" />
+          </linearGradient>
+          <linearGradient id={rightGrad} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#4FA8D8" />
+            <stop offset="100%" stopColor="#0B4FA8" />
+          </linearGradient>
+          <clipPath id={clipLeft}>
+            <circle cx="8.8" cy="12" r="7.2" />
+          </clipPath>
+        </defs>
+        <circle cx="8.8" cy="12" r="7.2" fill={`url(#${leftGrad})`} />
+        <circle cx="15.2" cy="12" r="7.2" fill={`url(#${rightGrad})`} />
+        {/* Lentille d'intersection dorée incarnant la rencontre et l'alliance */}
+        <circle
+          cx="15.2"
+          cy="12"
+          r="7.2"
+          fill="#EBCB72"
+          clipPath={`url(#${clipLeft})`}
+        />
+        <circle
+          cx="8.8"
+          cy="12"
+          r="7.2"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="0.9"
+          strokeOpacity="0.85"
+        />
+        <circle
+          cx="15.2"
+          cy="12"
+          r="7.2"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="0.9"
+          strokeOpacity="0.85"
+        />
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 24 24"
@@ -1163,8 +1224,8 @@ export const DuosIntersectingCirclesIcon: React.FC<IconProps> = ({
       className={className}
       aria-hidden="true"
     >
-      <circle cx="9.25" cy="12" r="5.75" />
-      <circle cx="14.75" cy="12" r="5.75" />
+      <circle cx="8.8" cy="12" r="6.9" />
+      <circle cx="15.2" cy="12" r="6.9" />
     </svg>
   );
 };
@@ -1229,13 +1290,13 @@ export const VolteFaceIcon: React.FC<IconProps> = ({
 };
 
 /**
- * ElegantInfoIcon:
- * Symbole « Information » éditorial sans double cercle redondant :
- * un « i » fin aux proportions classiques, idéal au cœur d'un bouton circulaire.
+ * OpenBookIcon:
+ * Symbole « Livre ouvert » net et immédiatement lisible au cœur des boutons circulaires
+ * (cartes Amazones, Nations, profils Nation, individuels et organisations).
  */
-export const ElegantInfoIcon: React.FC<IconProps> = ({
+export const OpenBookIcon: React.FC<IconProps> = ({
   className = 'w-4 h-4',
-  strokeWidth = 1.65,
+  strokeWidth = 2,
 }) => {
   return (
     <svg
@@ -1248,10 +1309,275 @@ export const ElegantInfoIcon: React.FC<IconProps> = ({
       className={className}
       aria-hidden="true"
     >
-      <circle cx="12" cy="5.6" r="1.15" fill="currentColor" stroke="none" />
-      <path d="M 9.8 10.2 C 10.7 10.2, 11.4 9.9, 12 9.6 L 12 18.4" />
-      <path d="M 9.3 18.4 L 14.7 18.4" />
+      <path d="M12 7v14" />
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
     </svg>
   );
 };
+
+export const ElegantInfoIcon = OpenBookIcon;
+export const PlumeIcon = OpenBookIcon;
+
+/**
+ * VoyageLineIcon:
+ * Symbole épuré « Voyage » : une ligne reliant un point de départ ouvert
+ * à un point d'arrivée plein, incarnant la traversée vers les 24 étapes.
+ */
+export const VoyageLineIcon: React.FC<IconProps> = ({
+  className = 'w-5 h-5',
+  strokeWidth = 1.75,
+}) => {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="5" cy="12" r="2.4" />
+      <line x1="7.6" y1="12" x2="16.4" y2="12" />
+      <circle cx="19" cy="12" r="2.4" fill="currentColor" />
+    </svg>
+  );
+};
+
+/**
+ * VoyageEggIcon:
+ * Symbole « Voyage » reprenant en version monochrome simplifiée l'œuf-iris du projet :
+ * contour ovoïde, cœur circulaire et 8 lames tangentielles rayonantes.
+ */
+export const VoyageEggIcon: React.FC<IconProps> = ({
+  className = 'w-5 h-5',
+  strokeWidth = 1.65,
+  isActive = false,
+}) => {
+  const uid = useId().replace(/:/g, '');
+  const numericStroke =
+    typeof strokeWidth === 'number'
+      ? strokeWidth
+      : parseFloat(String(strokeWidth)) || 1.65;
+  const bladeStroke = Math.max(1.05, +(numericStroke * 0.72).toFixed(2));
+
+  if (isActive) {
+    const eggClipId = `voyage-egg-clip-${uid}`;
+    const eggPath =
+      'M 12 1.8 C 16.8 1.8 20.1 8.0 20.1 13.7 C 20.1 19.0 16.7 22.3 12 22.3 C 7.3 22.3 3.9 19.0 3.9 13.7 C 3.9 8.0 7.2 1.8 12 1.8 Z';
+    const wedges = [
+      { d: 'M8.2,10.9 L13.0,1.6 L17.1,4.4 L9.7,9.2 Z', color: '#0B3D91' },
+      { d: 'M9.7,9.2 L17.1,4.4 L19.3,8.2 L11.8,8.6 Z', color: '#1762B8' },
+      { d: 'M11.8,8.6 L19.3,8.2 L20.3,12.3 L13.9,9.0 Z', color: '#3C9AD6' },
+      { d: 'M13.9,9.0 L20.3,12.3 L19.9,17.2 L15.6,10.5 Z', color: '#7CC4DC' },
+      { d: 'M15.6,10.5 L19.9,17.2 L16.7,21.3 L16.2,12.6 Z', color: '#E5DA9E' },
+      { d: 'M16.2,12.6 L16.7,21.3 L11.7,22.7 L15.8,14.7 Z', color: '#E8BE52' },
+      { d: 'M15.8,14.7 L11.7,22.7 L7.0,21.1 L14.3,16.4 Z', color: '#EA9A3A' },
+      { d: 'M14.3,16.4 L7.0,21.1 L4.2,17.5 L12.2,17.0 Z', color: '#E0682A' },
+      { d: 'M12.2,17.0 L4.2,17.5 L3.6,13.3 L10.1,16.6 Z', color: '#D2492B' },
+      { d: 'M10.1,16.6 L3.6,13.3 L4.4,9.0 L8.4,15.1 Z', color: '#BC2B26' },
+      { d: 'M8.4,15.1 L4.4,9.0 L7.3,4.0 L7.8,13.0 Z', color: '#A81E2A' },
+      { d: 'M7.8,13.0 L7.3,4.0 L13.0,1.6 L8.2,10.9 Z', color: '#0B4FA8' },
+    ];
+
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={eggClipId}>
+            <path d={eggPath} />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${eggClipId})`}>
+          {wedges.map((w, idx) => (
+            <path
+              key={idx}
+              d={w.d}
+              fill={w.color}
+              stroke="#FFFFFF"
+              strokeWidth="0.65"
+              strokeLinejoin="round"
+            />
+          ))}
+        </g>
+        {/* Cœur blanc épuré de l'œuf-iris */}
+        <circle cx="12" cy="12.8" r="4.15" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Contour ovoïde extérieur */}
+      <path
+        d="M 12 2.3 C 16.4 2.3 19.5 8.1 19.5 13.5 C 19.5 18.6 16.4 21.9 12 21.9 C 7.6 21.9 4.5 18.6 4.5 13.5 C 4.5 8.1 7.6 2.3 12 2.3 Z"
+        strokeWidth={numericStroke}
+      />
+      {/* Cœur circulaire */}
+      <circle cx="12" cy="12.9" r="4.1" strokeWidth={bladeStroke} />
+      {/* 8 lames tangentielles inspirées de l'iris du logo */}
+      <path
+        d="M 12.0 8.8 L 18.6 8.8 M 14.9 10.0 L 19.3 14.4 M 16.1 12.9 L 16.1 20.4 M 14.9 15.8 L 9.5 21.2 M 12.0 17.0 L 5.2 17.0 M 9.1 15.8 L 4.8 11.5 M 7.9 12.9 L 7.9 4.8 M 9.1 10.0 L 15.2 3.8"
+        strokeWidth={bladeStroke}
+      />
+    </svg>
+  );
+};
+
+/**
+ * NationsGlobeIcon:
+ * Symbole « Nations » : globe minimaliste au repos,
+ * et sphère polychrome pleine aux couleurs du mot Games en mode actif.
+ */
+export const NationsGlobeIcon: React.FC<IconProps> = ({
+  className = 'w-5 h-5',
+  strokeWidth = 1.75,
+  isActive = false,
+}) => {
+  const uid = useId().replace(/:/g, '');
+
+  if (isActive) {
+    const gradId = `nations-games-grad-${uid}`;
+    const clipId = `nations-clip-${uid}`;
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#A81E2A" />
+            <stop offset="22%" stopColor="#D2492B" />
+            <stop offset="44%" stopColor="#EA9A3A" />
+            <stop offset="62%" stopColor="#EBCB72" />
+            <stop offset="80%" stopColor="#4FA8D8" />
+            <stop offset="100%" stopColor="#0B4FA8" />
+          </linearGradient>
+          <clipPath id={clipId}>
+            <circle cx="12" cy="12" r="9.6" />
+          </clipPath>
+        </defs>
+        <circle cx="12" cy="12" r="9.6" fill={`url(#${gradId})`} />
+        <g
+          clipPath={`url(#${clipId})`}
+          stroke="#FFFFFF"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeOpacity="0.92"
+        >
+          {/* Méridien et parallèles épurés */}
+          <ellipse cx="12" cy="12" rx="4.2" ry="9.6" />
+          <line x1="2.4" y1="12" x2="21.6" y2="12" />
+          <path d="M 3.6 7.4 Q 12 9.4 20.4 7.4" />
+          <path d="M 3.6 16.6 Q 12 14.6 20.4 16.6" />
+        </g>
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+      <line x1="2.5" y1="12" x2="21.5" y2="12" />
+    </svg>
+  );
+};
+
+/**
+ * AmazonesCrownIcon:
+ * Symbole « Amazones » : couronne épurée au repos,
+ * et couronne pleine aux nuances du mot Games avec joyaux colorés en mode actif.
+ */
+export const AmazonesCrownIcon: React.FC<IconProps> = ({
+  className = 'w-5 h-5',
+  strokeWidth = 1.75,
+  isActive = false,
+}) => {
+  const uid = useId().replace(/:/g, '');
+
+  if (isActive) {
+    const gradId = `amazones-games-grad-${uid}`;
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#A81E2A" />
+            <stop offset="25%" stopColor="#D2492B" />
+            <stop offset="48%" stopColor="#EA9A3A" />
+            <stop offset="66%" stopColor="#EBCB72" />
+            <stop offset="84%" stopColor="#4FA8D8" />
+            <stop offset="100%" stopColor="#0B4FA8" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 3.2 17.4 L 2.2 8.2 C 2.1 7.6 2.8 7.2 3.3 7.6 L 7.4 11.2 C 7.9 11.6 8.6 11.4 8.9 10.9 L 11.3 6.2 C 11.6 5.6 12.4 5.6 12.7 6.2 L 15.1 10.9 C 15.4 11.4 16.1 11.6 16.6 11.2 L 20.7 7.6 C 21.2 7.2 21.9 7.6 21.8 8.2 L 20.8 17.4 C 20.7 18.4 19.9 19.2 18.9 19.2 L 5.1 19.2 C 4.1 19.2 3.3 18.4 3.2 17.4 Z"
+          fill={`url(#${gradId})`}
+        />
+        {/* 3 joyaux au sommet */}
+        <circle cx="2.7" cy="6.2" r="1.35" fill="#A81E2A" />
+        <circle cx="12" cy="4.2" r="1.5" fill="#EBCB72" />
+        <circle cx="21.3" cy="6.2" r="1.35" fill="#0B4FA8" />
+        {/* Fine bande lumineuse à la base */}
+        <line
+          x1="4.8"
+          y1="16.4"
+          x2="19.2"
+          y2="16.4"
+          stroke="#FFFFFF"
+          strokeWidth="1"
+          strokeLinecap="round"
+          strokeOpacity="0.6"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M 11.56 4.79 a .5 .5 0 0 1 .88 0 l 2.4 4.75 a 1.5 1.5 0 0 0 2.38 .47 l 3.12 -2.62 a .5 .5 0 0 1 .82 .45 l -1.2 9.48 A 2 2 0 0 1 17.98 19 H 6.02 a 2 2 0 0 1 -1.98 -1.68 L 2.84 7.84 a .5 .5 0 0 1 .82 -.45 l 3.12 2.62 a 1.5 1.5 0 0 0 2.38 -.47 Z" />
+      <line x1="5" y1="21.5" x2="19" y2="21.5" />
+    </svg>
+  );
+};
+
+
 
