@@ -7,9 +7,11 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
+import { GoogleGenAI } from '@google/genai';
 
 import { DOCUMENTARIES, DUOS, PROTAGONISTS } from './src/data/mockData';
 import { EXPLORER_CATEGORIES, EXPLORER_CATALOG } from './src/data/explorerTopicsData';
+import { VISION_CHAPTERS } from './src/data/visionChaptersI18n';
 import { DELEGATION_QUOTAS, SPECIALIST_CATEGORIES } from './shared/competitionRules';
 import {
   ServerUserRecord,
@@ -129,6 +131,180 @@ app.get('/api/health', (_req: Request, res: Response) => {
     version: '1.0.0',
     timestamp: new Date().toISOString(),
   });
+});
+
+// =============================================
+// VISION AUDIO NARRATION (Gemini TTS v1beta, cache disque)
+// =============================================
+const TTS_ALLOWED_LANGS = new Set(['fr', 'en', 'es', 'pt']);
+const TTS_LANG_LOCALE: Record<string, string> = {
+  fr: 'fr-FR',
+  en: 'en-US',
+  es: 'es-ES',
+  pt: 'pt-BR',
+};
+const TTS_CACHE_DIR = path.resolve(__dirname, 'cache', 'vision-tts');
+const TTS_IN_FLIGHT = new Map<string, Promise<string>>();
+let ttsCooldownUntilMs = 0;
+
+function formatVisionSpokenScript(rawScript: string): string {
+  return rawScript
+    .replace(/\bYanantin\b/gi, 'yananteen')
+    .replace(/\bIkin\b/gi, 'ikain');
+}
+
+function isRateLimitError(err: any): boolean {
+  const status = err?.status ?? err?.statusCode ?? err?.code;
+  const msg = String(err?.message || err || '').toLowerCase();
+  return status === 429 || msg.includes('429') || msg.includes('rate limit') || msg.includes('quota');
+}
+
+async function generateOrGetVisionWav(chapterId: string, lang: 'fr' | 'en' | 'es' | 'pt'): Promise<
+  { ok: true; filePath: string } | { ok: false; status: number; error: string }
+> {
+  const chapterList = VISION_CHAPTERS[lang];
+  const chapter = chapterList?.find((c) => c.id === chapterId);
+  if (!chapter) {
+    return { ok: false, status: 404, error: 'Chapitre introuvable.' };
+  }
+
+  const cacheKey = `v3_${lang}_${chapterId}`;
+  const cacheFile = path.join(TTS_CACHE_DIR, `${cacheKey}.wav`);
+  try {
+    if (fs.existsSync(cacheFile) && fs.statSync(cacheFile).size > 1000) {
+      return { ok: true, filePath: cacheFile };
+    }
+  } catch {
+    // ignore cache stat errors
+  }
+
+  if (!audioAi) {
+    return {
+      ok: false,
+      status: 503,
+      error: 'Synthèse vocale studio indisponible (GEMINI_API_KEY manquante).',
+    };
+  }
+
+  if (Date.now() < ttsCooldownUntilMs) {
+    return {
+      ok: false,
+      status: 429,
+      error: 'Quota temporairement atteint. Lecture basculée sur la voix locale.',
+    };
+  }
+
+  let job = TTS_IN_FLIGHT.get(cacheKey);
+  if (!job) {
+    const spokenScript = formatVisionSpokenScript(chapter.voiceScript);
+    job = (async () => {
+      const interaction = await audioAi.interactions.create({
+        model: 'gemini-3.8-flash-lite-tts',
+        input: [
+          {
+            type: 'text',
+            text: spokenScript,
+            annotations: [
+              {
+                type: 'speech_metadata',
+                style:
+                  'Deep, resonant, warm, calm, dignified voice of an older Black woman storyteller with a wise matriarchal West African elder timbre, speaking slowly with soothing warmth and quiet authority. Pronounce "yananteen" and "ikain" faithfully as written.',
+              },
+            ],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [
+            {
+              language: TTS_LANG_LOCALE[lang] || 'fr-FR',
+              voice: 'Kore',
+            },
+          ],
+        },
+        store: false,
+      });
+
+      const audio = interaction.output_audio;
+      if (!audio?.data) {
+        throw new Error('Aucun flux audio généré.');
+      }
+
+      const wavBuffer = Buffer.from(audio.data, 'base64');
+      fs.mkdirSync(TTS_CACHE_DIR, { recursive: true });
+      fs.writeFileSync(cacheFile, wavBuffer);
+      return cacheFile;
+    })().finally(() => {
+      TTS_IN_FLIGHT.delete(cacheKey);
+    });
+    TTS_IN_FLIGHT.set(cacheKey, job);
+  }
+
+  try {
+    const filePath = await job;
+    return { ok: true, filePath };
+  } catch (err: any) {
+    if (isRateLimitError(err)) {
+      // Évite les appels répétés et les délais de 10s quand le quota est épuisé
+      ttsCooldownUntilMs = Date.now() + 10 * 60 * 1000;
+      console.warn('[Vision TTS]: Quota atteint, bascule sur la voix locale.');
+      return {
+        ok: false,
+        status: 429,
+        error: 'Quota temporairement atteint. Lecture basculée sur la voix locale.',
+      };
+    }
+    console.error('[Vision TTS Error]:', err?.message || err);
+    return {
+      ok: false,
+      status: 502,
+      error: 'Erreur lors de la génération de la narration audio.',
+    };
+  }
+}
+
+async function handleVisionTtsRequest(req: Request, res: Response, chapterId: unknown, lang: unknown) {
+  if (
+    typeof chapterId !== 'string' ||
+    typeof lang !== 'string' ||
+    !TTS_ALLOWED_LANGS.has(lang) ||
+    !/^vision-\d{2}-[a-z0-9-]+$/.test(chapterId)
+  ) {
+    res.status(400).json({ error: 'Paramètres audio invalides.' });
+    return;
+  }
+
+  const result = await generateOrGetVisionWav(chapterId, lang as 'fr' | 'en' | 'es' | 'pt');
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error, fallback: true });
+    return;
+  }
+
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.setHeader('Content-Type', 'audio/wav');
+  res.sendFile(result.filePath);
+}
+
+const audioAi = process.env.GEMINI_API_KEY
+  ? new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+      apiVersion: 'v1beta',
+      httpOptions: {
+        timeout: 12000,
+        retryOptions: { attempts: 1 },
+        headers: { 'User-Agent': 'aistudio-build' },
+      },
+    })
+  : null;
+
+app.get('/api/vision-tts/:lang/:chapterId.wav', (req: Request, res: Response) => {
+  void handleVisionTtsRequest(req, res, req.params.chapterId, req.params.lang);
+});
+
+app.post('/api/vision-tts', (req: Request, res: Response) => {
+  const { chapterId, lang } = req.body || {};
+  void handleVisionTtsRequest(req, res, chapterId, lang);
 });
 
 // Series

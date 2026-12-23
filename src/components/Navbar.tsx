@@ -65,9 +65,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate({ type: 'vision' })}
-            className={`px-2 sm:px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
+            aria-current={isVisionActive ? 'page' : undefined}
+            className={`px-2.5 sm:px-3 py-1 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
               isVisionActive
-                ? 'text-[#003399] bg-[#003399]/[0.06]'
+                ? 'bg-[#003399] text-white shadow-xs'
                 : 'text-stone-700 hover:text-[#003399] hover:bg-stone-50'
             }`}
           >

@@ -394,6 +394,11 @@ export const OrganizationProfileScreen: React.FC<OrganizationProfileScreenProps>
                   <p className="text-[11.5px] sm:text-xs text-white/85 font-medium truncate">
                     {card.nationFlag} {organization.name} · {card.nationName}
                   </p>
+                  {organization.orgType === 'SPONSOR' && (
+                    <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#E8B13A]/95 truncate">
+                      Yony Place
+                    </p>
+                  )}
                 </div>
               ) : (
                 <div className="relative z-10 pt-2 space-y-0.5">

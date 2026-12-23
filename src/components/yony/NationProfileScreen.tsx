@@ -684,6 +684,9 @@ export const NationProfileScreen: React.FC<NationProfileScreenProps> = ({
                         >
                           {item.organizationName || item.authorName}
                         </button>
+                        <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#E8B13A]/95 truncate">
+                          Yony Place
+                        </p>
                         <p className="text-[11.5px] sm:text-xs text-white/85 font-medium truncate">
                           {nation.flag} {nation.name}
                         </p>

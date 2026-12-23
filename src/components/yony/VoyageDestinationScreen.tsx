@@ -214,6 +214,12 @@ export const VoyageDestinationScreen: React.FC<VoyageDestinationScreenProps> = (
                     {card.title}
                   </h2>
 
+                  {isSponsor && (
+                    <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#E8B13A]/95 truncate">
+                      Yony Place
+                    </p>
+                  )}
+
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] text-white/85 truncate">
                       {card.subtitle}

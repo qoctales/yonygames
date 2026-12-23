@@ -310,6 +310,26 @@
   transform-origin: center;
 }
 
+/* Zoom doux cinématographique (Ken Burns) pendant la lecture vocale des cartes Vision */
+@keyframes visionKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1%, -0.8%, 0);
+  }
+}
 
+.animate-vision-ken-burns {
+  animation: visionKenBurns 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
 
-
+@media (prefers-reduced-motion: reduce) {
+  .animate-vision-ken-burns {
+    animation: none !important;
+  }
+}
