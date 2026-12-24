@@ -90,7 +90,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-01-cycle',
       number: 1,
-      imageUrl: '/assets/images/vision/ch01_cycle.jpg',
+      imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
       kicker: 'Chapitre 1',
       title: 'Un nouveau cycle',
       subtitle: 'Réparer le lien entre cultures et humanité.',
@@ -138,7 +138,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-05-fa-yanantin',
       number: 5,
-      imageUrl: '/assets/images/vision/ch05_fa_yanantin.jpg',
+      imageUrl: '/assets/images/vision/ch05_fa_yanantin_v2.jpg',
       kicker: 'Chapitre 5',
       title: 'Le Fâ et le Yanantin',
       subtitle: 'Bénin et Andes unis pour bâtir les Jeux.',
@@ -198,7 +198,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-10-voyage',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Chapitre 10',
       title: 'Le Voyage de l’Œuf',
       subtitle: '24 territoires reliés de 2028 à 2029.',
@@ -237,7 +237,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-01-cycle',
       number: 1,
-      imageUrl: '/assets/images/vision/ch01_cycle.jpg',
+      imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
       kicker: 'Chapter 1',
       title: 'A new cycle',
       subtitle: 'Healing the bond between culture and humanity.',
@@ -285,7 +285,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-05-fa-yanantin',
       number: 5,
-      imageUrl: '/assets/images/vision/ch05_fa_yanantin.jpg',
+      imageUrl: '/assets/images/vision/ch05_fa_yanantin_v2.jpg',
       kicker: 'Chapter 5',
       title: 'Fâ and Yanantin',
       subtitle: 'Benin and the Andes uniting to shape the Games.',
@@ -345,7 +345,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-10-voyage',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Chapter 10',
       title: 'Journey of the Egg',
       subtitle: '24 territories linked from 2028 to 2029.',
@@ -384,7 +384,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-01-cycle',
       number: 1,
-      imageUrl: '/assets/images/vision/ch01_cycle.jpg',
+      imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
       kicker: 'Capítulo 1',
       title: 'Un nuevo ciclo',
       subtitle: 'Sanar el vínculo entre cultura y humanidad.',
@@ -432,7 +432,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-05-fa-yanantin',
       number: 5,
-      imageUrl: '/assets/images/vision/ch05_fa_yanantin.jpg',
+      imageUrl: '/assets/images/vision/ch05_fa_yanantin_v2.jpg',
       kicker: 'Capítulo 5',
       title: 'El Fâ y el Yanantin',
       subtitle: 'Benín y los Andes unidos en los Juegos.',
@@ -492,7 +492,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-10-voyage',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Capítulo 10',
       title: 'El Viaje del Huevo',
       subtitle: '24 territorios unidos de 2028 a 2029.',
@@ -531,7 +531,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-01-cycle',
       number: 1,
-      imageUrl: '/assets/images/vision/ch01_cycle.jpg',
+      imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
       kicker: 'Capítulo 1',
       title: 'Um novo ciclo',
       subtitle: 'Curar o vínculo entre cultura e humanidade.',
@@ -579,7 +579,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-05-fa-yanantin',
       number: 5,
-      imageUrl: '/assets/images/vision/ch05_fa_yanantin.jpg',
+      imageUrl: '/assets/images/vision/ch05_fa_yanantin_v2.jpg',
       kicker: 'Capítulo 5',
       title: 'O Fâ e o Yanantin',
       subtitle: 'Benim e Andes unidos para criar os Jogos.',
@@ -639,7 +639,7 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
     {
       id: 'vision-10-voyage',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Capítulo 10',
       title: 'A Viagem do Ovo',
       subtitle: '24 territórios ligados de 2028 a 2029.',
