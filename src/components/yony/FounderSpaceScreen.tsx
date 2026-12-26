@@ -42,8 +42,9 @@ function getContactHref(contact: string): {
 } | null {
   const c = contact.trim();
   if (!c) return null;
-  if (c.includes('@') && !c.includes(' ')) {
-    return { href: `mailto:${encodeURIComponent(c)}`, kind: 'email' };
+  const emailPart = c.split('·')[0].trim();
+  if (emailPart.includes('@') && !emailPart.includes(' ')) {
+    return { href: `mailto:${encodeURIComponent(emailPart)}`, kind: 'email' };
   }
   const digits = c.replace(/[^\d+]/g, '');
   if (digits.replace(/\D/g, '').length >= 7) {
@@ -56,7 +57,7 @@ function getContactHref(contact: string): {
 function getSafeSocialUrl(raw?: string): string | null {
   if (!raw) return null;
   const trimmed = raw.trim();
-  if (!trimmed) return null;
+  if (!trimmed || trimmed.includes(' | ')) return null;
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   if (trimmed.startsWith('@')) {
     return `https://instagram.com/${trimmed.slice(1)}`;
@@ -453,7 +454,7 @@ export const FounderSpaceScreen: React.FC<FounderSpaceScreenProps> = ({
                           </span>
                         )}
 
-                        {socialUrl && (
+                        {socialUrl ? (
                           <a
                             href={socialUrl}
                             target="_blank"
@@ -463,7 +464,11 @@ export const FounderSpaceScreen: React.FC<FounderSpaceScreenProps> = ({
                             <ExternalLink className="w-3 h-3" />
                             <span>Social</span>
                           </a>
-                        )}
+                        ) : item.socialLink ? (
+                          <span className="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 font-medium break-all">
+                            {item.socialLink}
+                          </span>
+                        ) : null}
 
                         <button
                           type="button"

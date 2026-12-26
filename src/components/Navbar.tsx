@@ -33,6 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }
 
   const isVisionActive = currentScreen.type === 'vision';
+  const isJoinActive = currentScreen.type === 'join';
 
   return (
     <header className="shrink-0 z-40 w-full select-none bg-[#FFFFFF] border-b border-stone-100">
@@ -40,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Logo officiel complet Yony Games aligné en haut à gauche */}
         <button
           type="button"
-          onClick={() => onNavigate({ type: 'nations' })}
+          onClick={() => onNavigate({ type: 'vision' })}
           className="order-1 flex items-center cursor-pointer group select-none shrink-0"
           id="nav-logo"
           title="Les Jeux de Yony"
@@ -80,11 +81,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() =>
               onNavigate({ type: 'join', returnTo: currentScreen })
             }
-            className="inline-flex items-center justify-center px-2.5 sm:px-3 py-1 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 hover:border-stone-400 text-[11px] font-bold transition-colors cursor-pointer"
+            aria-current={isJoinActive ? 'page' : undefined}
+            className={`inline-flex items-center justify-center px-2.5 sm:px-3 py-1 rounded-xl text-[11px] transition-colors cursor-pointer ${
+              isJoinActive
+                ? 'bg-[#003399] text-white font-semibold shadow-xs'
+                : 'bg-white hover:bg-stone-50 border border-stone-300 hover:border-stone-400 font-bold'
+            }`}
           >
-            <span className="bg-clip-text text-transparent bg-[linear-gradient(90deg,#A81E2A_0%,#D2492B_28%,#D98826_55%,#2D86C4_82%,#0B4FA8_100%)]">
-              {t.nav.join}
-            </span>
+            {isJoinActive ? (
+              <span>{t.nav.join}</span>
+            ) : (
+              <span className="bg-clip-text text-transparent bg-[linear-gradient(90deg,#A81E2A_0%,#D2492B_28%,#D98826_55%,#2D86C4_82%,#0B4FA8_100%)]">
+                {t.nav.join}
+              </span>
+            )}
           </button>
 
           {/* Sélecteur de langue minimaliste */}

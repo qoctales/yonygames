@@ -90,8 +90,10 @@ const resolveScreenFromPath = (): { screen: ViewScreen | null } => {
   if (typeof window === 'undefined') return { screen: null };
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
 
+  if (path === '' || path === '/vision') {
+    return { screen: { type: 'vision' } };
+  }
   if (
-    path === '' ||
     path === '/nations' ||
     path === '/classement' ||
     path === '/ranking' ||
@@ -115,9 +117,6 @@ const resolveScreenFromPath = (): { screen: ViewScreen | null } => {
   const hash = window.location.hash.toLowerCase();
   if (path === '/fondateur' || path === '/founder' || hash === '#fondateur' || hash === '#founder') {
     return { screen: { type: 'founder' } };
-  }
-  if (path === '/vision') {
-    return { screen: { type: 'vision' } };
   }
   if (path === '/rejoindre' || path === '/inscription' || path === '/register' || path === '/join') {
     return { screen: { type: 'join' } };
@@ -200,7 +199,7 @@ const getScreenRouteInfo = (screen: ViewScreen): { path: string; title: string }
     case 'submit_story':
       return { path: '/studio', title: 'Studio — Les Jeux de Yony' };
     default:
-      return { path: '/nations', title: 'Les Jeux de Yony' };
+      return { path: '/vision', title: 'Vision — Les Jeux de Yony' };
   }
 };
 
@@ -208,7 +207,7 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState<ViewScreen>(() => {
     const fromPath = resolveScreenFromPath();
     if (fromPath.screen) return fromPath.screen;
-    return { type: 'nations' };
+    return { type: 'vision' };
   });
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -276,11 +275,12 @@ export default function App() {
     let cancelled = false;
     const preloadSequential = async () => {
       const loaders = [
+        loadVisionCarouselScreen,
+        loadRejoindreSwipeScreen,
         loadNationsCarouselScreen,
         loadDuoFeedScreen,
         loadAmazonesCarouselScreen,
         loadVoyageCarouselScreen,
-        loadIndividualProfileScreen,
       ];
       for (const load of loaders) {
         if (cancelled) break;

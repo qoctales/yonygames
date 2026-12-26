@@ -12,6 +12,7 @@ import { GoogleGenAI } from '@google/genai';
 import { DOCUMENTARIES, DUOS, PROTAGONISTS } from './src/data/mockData';
 import { EXPLORER_CATEGORIES, EXPLORER_CATALOG } from './src/data/explorerTopicsData';
 import { VISION_CHAPTERS } from './src/data/visionChaptersI18n';
+import { JOIN_TRACKS } from './src/data/rejoindreDataI18n';
 import { DELEGATION_QUOTAS, SPECIALIST_CATEGORIES } from './shared/competitionRules';
 import {
   ServerUserRecord,
@@ -168,7 +169,7 @@ async function generateOrGetVisionWav(chapterId: string, lang: 'fr' | 'en' | 'es
     return { ok: false, status: 404, error: 'Chapitre introuvable.' };
   }
 
-  const cacheKey = `v3_${lang}_${chapterId}`;
+  const cacheKey = `v6_${lang}_${chapterId}`;
   const cacheFile = path.join(TTS_CACHE_DIR, `${cacheKey}.wav`);
   try {
     if (fs.existsSync(cacheFile) && fs.statSync(cacheFile).size > 1000) {
@@ -208,7 +209,7 @@ async function generateOrGetVisionWav(chapterId: string, lang: 'fr' | 'en' | 'es
               {
                 type: 'speech_metadata',
                 style:
-                  'Deep, resonant, warm, calm, dignified voice of an older Black woman storyteller with a wise matriarchal West African elder timbre, speaking slowly with soothing warmth and quiet authority. Pronounce "yananteen" and "ikain" faithfully as written.',
+                  'Deep, low-pitched, resonant, warm, calm, dignified bass-baritone voice of a mature Black man storyteller with a grounded West African elder timbre, speaking slowly with soothing depth and quiet authority. Pronounce "yananteen" and "ikain" faithfully as written.',
               },
             ],
           },
@@ -218,7 +219,7 @@ async function generateOrGetVisionWav(chapterId: string, lang: 'fr' | 'en' | 'es
           speech_config: [
             {
               language: TTS_LANG_LOCALE[lang] || 'fr-FR',
-              voice: 'Kore',
+              voice: 'Charon',
             },
           ],
         },
@@ -305,6 +306,162 @@ app.get('/api/vision-tts/:lang/:chapterId.wav', (req: Request, res: Response) =>
 app.post('/api/vision-tts', (req: Request, res: Response) => {
   const { chapterId, lang } = req.body || {};
   void handleVisionTtsRequest(req, res, chapterId, lang);
+});
+
+// =============================================
+// REJOINDRE AUDIO NARRATION (voix de femme noire chaude et grave, Kore)
+// =============================================
+const JOIN_TTS_CACHE_DIR = path.resolve(__dirname, 'cache', 'rejoindre-tts');
+
+function findJoinExplanationCard(cardId: string, lang: 'fr' | 'en' | 'es' | 'pt') {
+  const tracks = JOIN_TRACKS[lang] || [];
+  for (const track of tracks) {
+    if (track.audioId === cardId) {
+      return { id: track.audioId, voiceScript: track.voiceScript };
+    }
+    const found = track.explanationCards.find((card) => card.id === cardId);
+    if (found) return found;
+  }
+  return null;
+}
+
+async function generateOrGetRejoindreWav(
+  cardId: string,
+  lang: 'fr' | 'en' | 'es' | 'pt'
+): Promise<{ ok: true; filePath: string } | { ok: false; status: number; error: string }> {
+  const card = findJoinExplanationCard(cardId, lang);
+  if (!card) {
+    return { ok: false, status: 404, error: 'Carte introuvable.' };
+  }
+
+  const cacheKey = `r1_${lang}_${cardId}`;
+  const cacheFile = path.join(JOIN_TTS_CACHE_DIR, `${cacheKey}.wav`);
+  try {
+    if (fs.existsSync(cacheFile) && fs.statSync(cacheFile).size > 1000) {
+      return { ok: true, filePath: cacheFile };
+    }
+  } catch {
+    // ignore cache stat errors
+  }
+
+  if (!audioAi) {
+    return {
+      ok: false,
+      status: 503,
+      error: 'Synthèse vocale studio indisponible (GEMINI_API_KEY manquante).',
+    };
+  }
+
+  if (Date.now() < ttsCooldownUntilMs) {
+    return {
+      ok: false,
+      status: 429,
+      error: 'Quota temporairement atteint. Lecture basculée sur la voix locale.',
+    };
+  }
+
+  let job = TTS_IN_FLIGHT.get(cacheKey);
+  if (!job) {
+    job = (async () => {
+      const interaction = await audioAi.interactions.create({
+        model: 'gemini-3.8-flash-lite-tts',
+        input: [
+          {
+            type: 'text',
+            text: card.voiceScript,
+            annotations: [
+              {
+                type: 'speech_metadata',
+                style:
+                  'Warm, deep, resonant, calm, dignified alto voice of a mature Black woman storyteller, speaking smoothly with soothing warmth, welcoming poise, and quiet authority.',
+              },
+            ],
+          },
+        ],
+        response_format: { type: 'audio' },
+        generation_config: {
+          speech_config: [
+            {
+              language: TTS_LANG_LOCALE[lang] || 'fr-FR',
+              voice: 'Kore',
+            },
+          ],
+        },
+        store: false,
+      });
+
+      const audio = interaction.output_audio;
+      if (!audio?.data) {
+        throw new Error('Aucun flux audio généré.');
+      }
+
+      const wavBuffer = Buffer.from(audio.data, 'base64');
+      fs.mkdirSync(JOIN_TTS_CACHE_DIR, { recursive: true });
+      fs.writeFileSync(cacheFile, wavBuffer);
+      return cacheFile;
+    })().finally(() => {
+      TTS_IN_FLIGHT.delete(cacheKey);
+    });
+    TTS_IN_FLIGHT.set(cacheKey, job);
+  }
+
+  try {
+    const filePath = await job;
+    return { ok: true, filePath };
+  } catch (err: any) {
+    if (isRateLimitError(err)) {
+      ttsCooldownUntilMs = Date.now() + 10 * 60 * 1000;
+      console.warn('[Rejoindre TTS]: Quota atteint, bascule sur la voix locale.');
+      return {
+        ok: false,
+        status: 429,
+        error: 'Quota temporairement atteint. Lecture basculée sur la voix locale.',
+      };
+    }
+    console.error('[Rejoindre TTS Error]:', err?.message || err);
+    return {
+      ok: false,
+      status: 502,
+      error: 'Erreur lors de la génération de la narration audio.',
+    };
+  }
+}
+
+async function handleRejoindreTtsRequest(
+  req: Request,
+  res: Response,
+  cardId: unknown,
+  lang: unknown
+) {
+  if (
+    typeof cardId !== 'string' ||
+    typeof lang !== 'string' ||
+    !TTS_ALLOWED_LANGS.has(lang) ||
+    !/^[a-z]{2}-\d+$/.test(cardId)
+  ) {
+    res.status(400).json({ error: 'Paramètres audio invalides.' });
+    return;
+  }
+
+  const result = await generateOrGetRejoindreWav(cardId, lang as 'fr' | 'en' | 'es' | 'pt');
+  if (!result.ok) {
+    const errRes = result as { ok: false; status: number; error: string };
+    res.status(errRes.status).json({ error: errRes.error, fallback: true });
+    return;
+  }
+
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.setHeader('Content-Type', 'audio/wav');
+  res.sendFile(result.filePath);
+}
+
+app.get('/api/rejoindre-tts/:lang/:cardId.wav', (req: Request, res: Response) => {
+  void handleRejoindreTtsRequest(req, res, req.params.cardId, req.params.lang);
+});
+
+app.post('/api/rejoindre-tts', (req: Request, res: Response) => {
+  const { cardId, lang } = req.body || {};
+  void handleRejoindreTtsRequest(req, res, cardId, lang);
 });
 
 // Series

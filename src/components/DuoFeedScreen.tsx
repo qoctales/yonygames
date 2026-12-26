@@ -346,7 +346,7 @@ export const DuoFeedScreen: React.FC<DuoFeedScreenProps> = ({
                       ? 'none'
                       : 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease',
                   }}
-                  className={`absolute aspect-[9/16] w-[min(calc(100vw-64px),calc((100dvh-250px)*9/16))] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] h-[min(400px,calc(100dvh-250px))] sm:h-[min(465px,calc(100dvh-225px))] md:h-[min(505px,calc(100dvh-205px))] rounded-2xl sm:rounded-3xl overflow-hidden border ${
+                  className={`absolute aspect-[9/16] h-[min(405px,calc(100dvh-245px),calc((100vw-64px)*16/9))] sm:h-[min(480px,calc(100dvh-220px),calc((100vw-88px)*16/9))] md:h-[min(515px,calc(100dvh-205px),calc((100vw-110px)*16/9))] w-auto rounded-2xl sm:rounded-3xl overflow-hidden border ${
                     idx === 1 ? 'bg-white text-[#0B2A66]' : 'bg-[#071538] text-white'
                   } flex flex-col justify-between select-none ${
                     isCenter

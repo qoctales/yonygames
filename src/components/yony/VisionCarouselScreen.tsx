@@ -23,30 +23,31 @@ const SPEECH_LOCALE: Record<SupportedLang, string> = {
   pt: 'pt-BR',
 };
 
-const PREFERRED_DEEP_FEMALE_HINTS = [
-  'amelie',
-  'amélie',
-  'audrey',
-  'claire',
-  'hortense',
-  'julie',
-  'marie',
-  'samantha',
-  'karen',
-  'moira',
-  'victoria',
-  'monica',
-  'mónica',
-  'paulina',
-  'luciana',
-  'fernanda',
+const PREFERRED_DEEP_MALE_HINTS = [
+  'thomas',
+  'nicolas',
+  'henri',
+  'paul',
+  'antoine',
+  'daniel',
+  'david',
+  'george',
+  'alex',
+  'mark',
+  'jorge',
+  'diego',
+  'carlos',
+  'pablo',
+  'felipe',
+  'ricardo',
+  'tiago',
   'google français',
   'google us english',
   'google español',
   'google português',
 ];
 
-function pickDeepFemaleVoice(lang: SupportedLang): SpeechSynthesisVoice | null {
+function pickDeepMaleVoice(lang: SupportedLang): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
@@ -57,7 +58,7 @@ function pickDeepFemaleVoice(lang: SupportedLang): SpeechSynthesisVoice | null {
 
   const hinted = pool.find((v) => {
     const name = v.name.toLowerCase();
-    return PREFERRED_DEEP_FEMALE_HINTS.some((h) => name.includes(h));
+    return PREFERRED_DEEP_MALE_HINTS.some((h) => name.includes(h));
   });
   return hinted || pool[0] || null;
 }
@@ -150,12 +151,12 @@ export const VisionCarouselScreen: React.FC<VisionCarouselScreenProps> = () => {
       const spokenText = applyVisionPronunciation(chapter.voiceScript);
       const utterance = new SpeechSynthesisUtterance(spokenText);
       utterance.lang = SPEECH_LOCALE[lang];
-      // Cadence posée et timbre plus grave pour évoquer une voix féminine mûre et sage
+      // Cadence posée et tonalité basse et grave (voix masculine profonde)
       utterance.rate = 0.88;
-      utterance.pitch = 0.78;
+      utterance.pitch = 0.68;
       utterance.volume = 1;
 
-      const voice = pickDeepFemaleVoice(lang);
+      const voice = pickDeepMaleVoice(lang);
       if (voice) {
         utterance.voice = voice;
       }
@@ -184,7 +185,7 @@ export const VisionCarouselScreen: React.FC<VisionCarouselScreenProps> = () => {
       const seq = requestSeqRef.current;
       setLoadingAudioId(chapter.id);
 
-      const streamUrl = `/api/vision-tts/${lang}/${chapter.id}.wav?v=3`;
+      const streamUrl = `/api/vision-tts/${lang}/${chapter.id}.wav?v=6`;
       const audio = audioRef.current || new Audio();
       audioRef.current = audio;
       audio.preload = 'auto';
@@ -229,7 +230,6 @@ export const VisionCarouselScreen: React.FC<VisionCarouselScreenProps> = () => {
           window.clearTimeout(timeoutId);
           return;
         }
-        // Si le flux studio renvoie 429/503/502, bascule immédiatement sur la voix locale
         if (err?.name !== 'AbortError') {
           fallbackToLocalVoice();
         } else {
@@ -289,9 +289,9 @@ export const VisionCarouselScreen: React.FC<VisionCarouselScreenProps> = () => {
                 }`}
               />
 
-              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#05102E]/92 via-[#05102E]/10 to-[#05102E]/35" />
+              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#05102E]/90 via-[#05102E]/10 to-[#05102E]/28" />
 
-              {/* Haut : uniquement bouton Lecture à droite (sans logo ni « La Vision ») */}
+              {/* Haut : uniquement bouton Lecture/Mute à droite */}
               <div
                 className="relative z-20 flex items-center justify-end gap-1.5"
                 onMouseDown={(e) => e.stopPropagation()}
@@ -393,7 +393,7 @@ export const VisionCarouselScreen: React.FC<VisionCarouselScreenProps> = () => {
                 </div>
               )}
 
-              {/* Bas : Chapitre subtil en doré + titre sur une ligne + sous-titre sur une ligne */}
+              {/* Bas : Chapitre subtil en doré + titre + sous-titre */}
               {isCenter ? (
                 <div
                   className="relative z-10 space-y-0.5 pt-4 pr-2 min-w-0"
@@ -445,7 +445,7 @@ export const VisionCarouselScreen: React.FC<VisionCarouselScreenProps> = () => {
         }}
       />
 
-      {/* Modale papyrus épurée : texte justifié sans tirets + écoute audio */}
+      {/* Modale papyrus épurée : texte justifié + écoute audio */}
       {activeInfoCard && (
         <div
           onClick={() => setInfoIndex(null)}
@@ -501,7 +501,7 @@ export const VisionCarouselScreen: React.FC<VisionCarouselScreenProps> = () => {
                 {activeInfoCard.summary}
               </p>
 
-              {activeInfoCard.number === 12 && (
+              {activeInfoCard.number === 13 && (
                 <p className="text-[11px] italic text-stone-500 pt-1 text-center">
                   {labels.closingNote}
                 </p>

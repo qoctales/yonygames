@@ -13,6 +13,7 @@ export interface ImmersiveCarousel3DProps<T> {
   prevAriaLabel?: string;
   nextAriaLabel?: string;
   emptyState?: React.ReactNode;
+  allowCircular?: boolean;
 }
 
 /**
@@ -31,6 +32,7 @@ export function ImmersiveCarousel3D<T>({
   prevAriaLabel = 'Carte précédente',
   nextAriaLabel = 'Carte suivante',
   emptyState,
+  allowCircular = true,
 }: ImmersiveCarousel3DProps<T>) {
   const total = items.length;
   const safeActive = total > 0 ? ((activeIndex % total) + total) % total : 0;
@@ -43,15 +45,17 @@ export function ImmersiveCarousel3D<T>({
 
   const goToNext = useCallback(() => {
     if (total <= 1) return;
-    onChangeIndex((safeActive + 1) % total);
+    if (!allowCircular && safeActive >= total - 1) return;
+    onChangeIndex(allowCircular ? (safeActive + 1) % total : safeActive + 1);
     celestialAudio.playOrbSelect();
-  }, [total, safeActive, onChangeIndex]);
+  }, [total, allowCircular, safeActive, onChangeIndex]);
 
   const goToPrev = useCallback(() => {
     if (total <= 1) return;
-    onChangeIndex((safeActive - 1 + total) % total);
+    if (!allowCircular && safeActive <= 0) return;
+    onChangeIndex(allowCircular ? (safeActive - 1 + total) % total : safeActive - 1);
     celestialAudio.playOrbSelect();
-  }, [total, safeActive, onChangeIndex]);
+  }, [total, allowCircular, safeActive, onChangeIndex]);
 
   useEffect(() => {
     if (disabled || total <= 1) return;
@@ -142,17 +146,29 @@ export function ImmersiveCarousel3D<T>({
     );
   }
 
-  // Fenêtrage circulaire strict : ne calcule que les indices diff -2..+2
+  // Fenêtrage circulaire strict (ou borné si allowCircular=false) : ne calcule que les indices diff -2..+2
   const visibleSlots: Array<{ idx: number; diff: number }> = [];
   const seen = new Set<number>();
   for (const diff of [-2, -1, 0, 1, 2]) {
-    if (total <= 4 && Math.abs(diff) >= total) continue;
-    const idx = ((safeActive + diff) % total + total) % total;
-    if (!seen.has(idx)) {
-      seen.add(idx);
-      visibleSlots.push({ idx, diff });
+    if (!allowCircular) {
+      const idx = safeActive + diff;
+      if (idx < 0 || idx >= total) continue;
+      if (!seen.has(idx)) {
+        seen.add(idx);
+        visibleSlots.push({ idx, diff });
+      }
+    } else {
+      if (total <= 4 && Math.abs(diff) >= total) continue;
+      const idx = ((safeActive + diff) % total + total) % total;
+      if (!seen.has(idx)) {
+        seen.add(idx);
+        visibleSlots.push({ idx, diff });
+      }
     }
   }
+
+  const canGoPrev = total > 1 && (allowCircular || safeActive > 0);
+  const canGoNext = total > 1 && (allowCircular || safeActive < total - 1);
 
   return (
     <div
@@ -164,7 +180,7 @@ export function ImmersiveCarousel3D<T>({
       onMouseMove={onMouseMove}
       onMouseUp={onMouseUp}
     >
-      {total > 1 && (
+      {canGoPrev && (
         <button
           type="button"
           onClick={goToPrev}
@@ -233,7 +249,7 @@ export function ImmersiveCarousel3D<T>({
                     ? 'none'
                     : 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease',
                 }}
-                className={`absolute aspect-[9/16] w-[min(calc(100vw-64px),calc((100dvh-250px)*9/16))] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] h-[min(400px,calc(100dvh-250px))] sm:h-[min(465px,calc(100dvh-225px))] md:h-[min(505px,calc(100dvh-205px))] rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between select-none cursor-pointer border transition-colors ${
+                className={`absolute yony-card-916 rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between select-none cursor-pointer border transition-colors ${
                   isCenter
                     ? 'border-[#E8B13A]/90 ring-2 ring-[#003399]/30 shadow-2xl'
                     : 'border-white/20 shadow-lg'
@@ -246,7 +262,7 @@ export function ImmersiveCarousel3D<T>({
         </div>
       </div>
 
-      {total > 1 && (
+      {canGoNext && (
         <button
           type="button"
           onClick={goToNext}

@@ -465,7 +465,7 @@ export const ParticipateScreen: React.FC<ParticipateScreenProps> = () => {
       {/* ========================================================================= */}
       <div 
         onClick={handleCardClick}
-        className={`aspect-[9/16] w-[min(calc(100vw-72px),calc((100dvh-240px)*9/16))] max-w-[218px] sm:max-w-[260px] md:max-w-[280px] h-[min(388px,calc(100dvh-240px))] sm:h-[min(460px,calc(100dvh-210px))] md:h-[min(500px,calc(100dvh-190px))] mx-auto rounded-2xl sm:rounded-3xl border relative flex flex-col justify-between p-3.5 sm:p-4.5 select-none shrink-0 transition-all duration-300 cursor-pointer ${getThemeBg()}`}
+        className={`aspect-[9/16] h-[min(388px,calc(100dvh-240px),calc((100vw-72px)*16/9))] sm:h-[min(460px,calc(100dvh-210px),calc((100vw-88px)*16/9))] md:h-[min(500px,calc(100dvh-190px),calc((100vw-110px)*16/9))] w-auto mx-auto rounded-2xl sm:rounded-3xl border relative flex flex-col justify-between p-3.5 sm:p-4.5 select-none shrink-0 transition-all duration-300 cursor-pointer ${getThemeBg()}`}
       >
         {/* ======================================================= */}
         {/* HAUT : 8 BARRES LUMINEUSES DISCRÈTES DE PROGRESSION     */}

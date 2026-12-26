@@ -928,7 +928,7 @@ export const ProfileSettingsScreen: React.FC<ProfileSettingsScreenProps> = ({
           
           {totalItemsInActiveCategory === 0 || !currentSimulationItem ? (
             /* ÉTAT VIDE : INVITATION À PUBLIER UNE VIDÉO DANS LE STUDIO */
-            <div className="aspect-[9/16] w-[min(calc(100vw-64px),calc((100dvh-230px)*9/16))] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] h-[min(410px,calc(100dvh-230px))] sm:h-[min(480px,calc(100dvh-200px))] md:h-[min(520px,calc(100dvh-180px))] mx-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-[#151513] text-white border border-stone-200/40 relative flex flex-col justify-between p-4 sm:p-5 text-center my-auto">
+            <div className="aspect-[9/16] h-[min(410px,calc(100dvh-230px),calc((100vw-64px)*16/9))] sm:h-[min(480px,calc(100dvh-200px),calc((100vw-88px)*16/9))] md:h-[min(520px,calc(100dvh-180px),calc((100vw-110px)*16/9))] w-auto mx-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-[#151513] text-white border border-stone-200/40 relative flex flex-col justify-between p-4 sm:p-5 text-center my-auto">
               <div className="my-auto flex flex-col items-center justify-center space-y-3 px-2">
                 <div className="w-12 h-12 rounded-full bg-[#A2482B]/20 text-[#A2482B] flex items-center justify-center border border-[#A2482B]/40">
                   <Video className="w-6 h-6 text-[#A2482B]" />
@@ -983,7 +983,7 @@ export const ProfileSettingsScreen: React.FC<ProfileSettingsScreenProps> = ({
                   if ((e.target as HTMLElement).closest('button, a, input, textarea, select')) return;
                   toggleVideoPlayback();
                 }}
-                className="relative aspect-[9/16] w-[min(calc(100vw-64px),calc((100dvh-230px)*9/16))] max-w-[228px] sm:max-w-[270px] md:max-w-[290px] h-[min(410px,calc(100dvh-230px))] sm:h-[min(480px,calc(100dvh-200px))] md:h-[min(520px,calc(100dvh-180px))] mx-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-[#151513] text-white border border-stone-200/90 flex flex-col justify-between cursor-pointer group select-none shrink-0"
+                className="relative aspect-[9/16] h-[min(410px,calc(100dvh-230px),calc((100vw-64px)*16/9))] sm:h-[min(480px,calc(100dvh-200px),calc((100vw-88px)*16/9))] md:h-[min(520px,calc(100dvh-180px),calc((100vw-110px)*16/9))] w-auto mx-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-[#151513] text-white border border-stone-200/90 flex flex-col justify-between cursor-pointer group select-none shrink-0"
                 style={{ transform: `translateX(${swipeOffsetX}px)` }}
               >
             {/* ================================================================= */}

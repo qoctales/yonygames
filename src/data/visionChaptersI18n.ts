@@ -1,5 +1,14 @@
 import type { SupportedLang } from '../services/founderApplications';
 
+export interface VisionSlide {
+  imageUrl: string;
+  secondaryImageUrl?: string;
+  fit?: 'cover' | 'contain';
+  bg?: string;
+  caption?: string;
+  isLightCard?: boolean;
+}
+
 export interface VisionChapter {
   id: string;
   number: number;
@@ -9,6 +18,7 @@ export interface VisionChapter {
   subtitle: string;
   summary: string;
   voiceScript: string;
+  slides?: VisionSlide[];
 }
 
 export interface VisionUiLabels {
@@ -24,7 +34,17 @@ export interface VisionUiLabels {
   close: string;
   closingNote: string;
   yonyPlaceLabel: string;
+  slideAria: string;
 }
+
+export const BRAND_ASSETS = {
+  yonyQueenLogo: '/assets/aistudio/Capture_d_e_cran_2026-12-25_a__08.29.41_dce44561.png',
+  yonyEggLogo: '/assets/aistudio/Capture_d_e_cran_2026-12-25_a__08.33.03_fcb4b86d.png',
+  yonyWordmark: '/assets/aistudio/Capture_d_e_cran_2026-12-25_a__08.33.29_952bed52.png',
+  fourIkins: '/assets/aistudio/Capture_d_e_cran_2026-12-25_a__08.30.08_812ac117.png',
+  yonyStarsMosaic: '/assets/aistudio/Capture_d_e_cran_2026-12-25_a__08.30.42_d5036f25.png',
+  voyageMap24: '/assets/aistudio/Capture_d_e_cran_2026-12-25_a__08.31.51_0b18f283.png',
+};
 
 export const VISION_UI_LABELS: Record<SupportedLang, VisionUiLabels> = {
   fr: {
@@ -38,8 +58,9 @@ export const VISION_UI_LABELS: Record<SupportedLang, VisionUiLabels> = {
     prevAria: 'Chapitre précédent',
     nextAria: 'Chapitre suivant',
     close: 'Fermer',
-    closingNote: 'Prenez le temps de parcourir librement le reste de l’univers.',
+    closingNote: 'Prenez le temps de parcourir librement le reste de l’univers Yony Games.',
     yonyPlaceLabel: 'Yony Place',
+    slideAria: 'Voir la planche',
   },
   en: {
     listen: 'Listen to the story',
@@ -52,8 +73,9 @@ export const VISION_UI_LABELS: Record<SupportedLang, VisionUiLabels> = {
     prevAria: 'Previous chapter',
     nextAria: 'Next chapter',
     close: 'Close',
-    closingNote: 'Take your time to freely explore the rest of this universe.',
+    closingNote: 'Take your time to freely explore the rest of the Yony Games universe.',
     yonyPlaceLabel: 'Yony Place',
+    slideAria: 'View slide',
   },
   es: {
     listen: 'Escuchar el relato',
@@ -66,8 +88,9 @@ export const VISION_UI_LABELS: Record<SupportedLang, VisionUiLabels> = {
     prevAria: 'Capítulo anterior',
     nextAria: 'Siguiente capítulo',
     close: 'Cerrar',
-    closingNote: 'Tómate tu tiempo para recorrer libremente el resto del universo.',
+    closingNote: 'Tómate tu tiempo para recorrer libremente el resto del universo Yony Games.',
     yonyPlaceLabel: 'Yony Place',
+    slideAria: 'Ver diapositiva',
   },
   pt: {
     listen: 'Ouvir o relato',
@@ -80,8 +103,9 @@ export const VISION_UI_LABELS: Record<SupportedLang, VisionUiLabels> = {
     prevAria: 'Capítulo anterior',
     nextAria: 'Próximo capítulo',
     close: 'Fechar',
-    closingNote: 'Fique à vontade para explorar livremente o resto deste universo.',
+    closingNote: 'Fique à vontade para explorar livremente o resto do universo Yony Games.',
     yonyPlaceLabel: 'Yony Place',
+    slideAria: 'Ver slide',
   },
 };
 
@@ -91,13 +115,13 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       id: 'vision-01-cycle',
       number: 1,
       imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
-      kicker: 'Chapitre 1',
+      kicker: 'Yony Games · Chapitre 1',
       title: 'Un nouveau cycle',
-      subtitle: 'Réparer le lien entre cultures et humanité.',
+      subtitle: 'Une odyssée mondiale née au Bénin.',
       summary:
-        'À force de dévaloriser les cultures, les sagesses ancestrales et le féminin, le monde a fragilisé l’humain et le vivant. Un nouveau cycle s’ouvre, où tout doit être imaginé autrement.',
+        'Les Yony Games sont une odyssée culturelle et humaine de 360 jours (10 janvier 2028 – 3 janvier 2029), née au Bénin et ouverte à toutes les nations et tous les territoires du monde.',
       voiceScript:
-        'Regardez le monde autour de nous. Quelque chose arrive au bout de son souffle. Pendant des siècles, on a relégué les cultures anciennes au silence, affaibli les sagesses, diminué la puissance des femmes, et oublié ce qui fait la valeur d’un être humain. Mais chaque fin annonce une naissance. Nous entrons dans un nouveau cycle. Et dans ce cycle, nous avons besoin d’un grand rendez-vous capable de nous réunir autrement.',
+        'Bienvenue dans les Yony Games. Regardez le monde autour de nous : quelque chose arrive au bout de son souffle, et un nouveau cycle s’ouvre. Les Yony Games sont une odyssée collective de trois cent soixante jours autour des cultures, des traditions et des sagesses du monde, née au Bénin et ouverte à tous les peuples de la Terre.',
     },
     {
       id: 'vision-02-legend',
@@ -107,21 +131,56 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       title: 'La Légende de Yony',
       subtitle: 'Un Œuf brisé, 360 Amazones à libérer.',
       summary:
-        'Yony, la Reine de l’Harmonie, garantissait l’équilibre du monde grâce à un Œuf renfermant l’énergie de l’harmonie. Par jalousie, le roi Édatawun enferma ses 360 Amazones derrière les Portes de l’Oubli. L’Œuf se brisa alors en 24 fragments et le déséquilibre s’installa sur Terre.',
+        'Yony, la Reine de l’Harmonie, veillait sur le monde avec 360 Amazones et un Œuf sacré. Par jalousie, le roi Édatawun les enferma derrière les Portes de l’Oubli : l’Œuf se brisa en 24 fragments, reliant 24 territoires.',
       voiceScript:
-        'En fongbé, Gbè hɛn azǐn bɔ ayǐ jlo signifie : l’Univers détient l’Œuf que la Terre convoite. Yony, la Reine de l’Harmonie, garantissait l’équilibre dans le monde. Son attribut principal était un Œuf, renfermant l’énergie de l’harmonie. Par jalousie, le roi Édatawun enferma les trois cent soixante Amazones de Yony qui veillaient sur elle et sur l’Œuf de l’équilibre derrière les Portes de l’Oubli. En conséquence, l’Œuf se brisa en vingt-quatre fragments, et le déséquilibre s’installa sur Terre.',
+        'L’Univers détient l’Œuf que la Terre convoite. Yony, la Reine de l’Harmonie, veillait sur l’équilibre du monde grâce à un Œuf sacré et trois cent soixante Amazones. Par jalousie, le roi Édatawun les enferma derrière les Portes de l’Oubli : l’Œuf se brisa alors en vingt-quatre fragments, et le déséquilibre s’installa. La mission des Yony Games est simple : libérer les Amazones et réunir les vingt-quatre fragments.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyQueenLogo,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Yony · Reine de l’Harmonie',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch02_legend.jpg',
+          fit: 'cover',
+          caption: '360 Amazones derrière les Portes de l’Oubli',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: '24 fragments à réunir',
+        },
+      ],
     },
     {
       id: 'vision-03-four-locks',
       number: 3,
       imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
       kicker: 'Chapitre 3',
-      title: 'Libérer les Amazones',
-      subtitle: 'Quatre cadenas scellent chaque Porte de l’Oubli.',
+      title: 'Les 4 cadenas et les Ikin',
+      subtitle: 'Feu, Terre, Air et Eau ouvrent chaque porte.',
       summary:
-        'Chaque Amazone attend derrière une Porte de l’Oubli fermée par quatre cadenas magiques. Pour ouvrir un passage et la libérer, il faut glisser une graine sacrée appelée Ikin dans chaque cadenas : Feu, Terre, Air et Eau.',
+        'Chaque Amazone attend derrière une Porte de l’Oubli scellée par 4 cadenas magiques. Pour l’ouvrir, il faut déposer une graine sacrée appelée Ikin dans chaque cadenas : Feu, Terre, Air et Eau.',
       voiceScript:
-        'Comment ramener l’équilibre sur Terre ? En libérant une à une les trois cent soixante Amazones. Chacune est retenue derrière une Porte de l’Oubli, scellée par quatre cadenas magiques. Pour ouvrir cette porte, il faut réunir quatre graines sacrées appelées Ikin : l’Ikin de Feu, l’Ikin de Terre, l’Ikin d’Air et l’Ikin d’Eau. Lorsque les quatre clés sont posées, la porte s’ouvre, l’Amazone retrouve sa lumière, et le monde regagne une part de son harmonie.',
+        'Pour libérer chaque Amazone, il faut ouvrir les quatre cadenas magiques de sa Porte de l’Oubli. Chaque cadenas s’ouvre avec une graine sacrée appelée Ikin : l’Ikin de Feu, l’Ikin de Terre, l’Ikin d’Air et l’Ikin d’Eau. Lorsque les quatre clés sont réunies, l’Amazone retrouve sa lumière.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 cadenas magiques scellent chaque porte',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Les 4 clés sacrées : Feu, Terre, Air, Eau',
+        },
+      ],
     },
     {
       id: 'vision-04-amazones',
@@ -129,11 +188,24 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch04_amazones.jpg',
       kicker: 'Chapitre 4',
       title: 'Amazones et Yony Stars',
-      subtitle: 'Rétablir l’équilibre et honorer la Terre.',
+      subtitle: '360 valeurs incarnées par 360 femmes réelles.',
       summary:
-        'Représenter ces valeurs en Amazones rééquilibre un monde longtemps bâti sur des symboles masculins, sans jamais exclure les hommes. Chaque Amazone est portée dans le réel par une femme : une Yony Star.',
+        'Derrière chacune des 360 Amazones se tient une femme réelle appelée Yony Star, venue des quatre coins du monde. Mettre le féminin au centre rééquilibre les récits du monde sans jamais exclure les hommes.',
       voiceScript:
-        'Le monde a longtemps raconté ses forces à travers des symboles masculins. Mettre aujourd’hui les Amazones et les femmes au centre, inspirées de l’héritage du Vodun, ce n’est pas exclure les hommes : c’est rétablir l’équilibre. C’est honorer la Terre, et réveiller en chacun, femme ou homme, sa capacité de soin et de création. Derrière chacune des trois cent soixante Amazones se tient une femme réelle, une Yony Star, qui incarne sa valeur et la fait rayonner.',
+        'Pour chaque Amazone à libérer, une femme réelle porte sa voix dans le monde : on les appelle les Yony Stars. Issues de tous les continents et de toutes les générations, ces trois cent soixante femmes incarnent chacune l’une des trois cent soixante valeurs des Yony Games, pour rétablir l’équilibre sans jamais exclure les hommes.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyStarsMosaic,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Une mosaïque de femmes du monde entier',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch04_amazones.jpg',
+          fit: 'cover',
+          caption: '360 Amazones · 360 Yony Stars',
+        },
+      ],
     },
     {
       id: 'vision-05-fa-yanantin',
@@ -143,9 +215,9 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       title: 'Le Fâ et le Yanantin',
       subtitle: 'Bénin et Andes unis pour bâtir les Jeux.',
       summary:
-        'La tradition du Fâ au Bénin, reconnue par l’UNESCO, a inspiré la matrice des 360 valeurs. La philosophie andine du yanantin a donné leur forme d’expression : des duos en compétition au service d’une complémentarité nécessaire.',
+        'Le Fâ, sagesse majeure du Bénin reconnue par l’UNESCO, a inspiré la matrice des 360 valeurs (256 solaires et 104 lunaires). La philosophie andine du yanantin inspire les duos : une compétition au service de la complémentarité.',
       voiceScript:
-        'Deux grandes sagesses ont permis de bâtir l’architecture des Jeux. D’un côté, le Fâ, tradition majeure du Bénin reconnue par l’UNESCO : ses seize signes principaux nous ont guidés vers seize vertus solaires, auxquelles notre inspiration a ajouté huit vertus lunaires, déployant au total trois cent soixante valeurs vivantes. De l’autre, le yanantin, issu de la philosophie andine du Pérou : l’art d’unir les contraires. Ensemble, ces deux traditions donnent naissance à des duos qui prennent la forme d’une compétition, non pour diviser, mais pour révéler une complémentarité nécessaire.',
+        'Deux grandes sagesses fondent l’architecture des Yony Games. Au Bénin, le Fâ, reconnu par l’UNESCO, a inspiré nos trois cent soixante valeurs : deux cent cinquante-six valeurs solaires et cent quatre valeurs lunaires. Dans les Andes au Pérou, le yanantin, art d’unir les contraires, a inspiré la forme des duos : une rencontre en miroir qui révèle notre complémentarité.',
     },
     {
       id: 'vision-06-delegations',
@@ -153,83 +225,159 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch06_delegations.jpg',
       kicker: 'Chapitre 6',
       title: 'Délégations et 16 Arts',
-      subtitle: '360 voix réunies dans chaque territoire.',
+      subtitle: 'Ouvert à toutes les nations et territoires.',
       summary:
-        'Tout territoire peut former une délégation officielle de 360 membres : 256 spécialistes dans 16 disciplines vivantes (conte, chant, danse, mode, artisanat, gastronomie, rituels), 24 animateurs et 80 jurés indépendants.',
+        'En plus des 24 territoires du Voyage, toute nation ou tout territoire du monde peut créer sa délégation officielle de 360 membres : 256 spécialistes dans 16 arts vivants, 24 animateurs et 80 jurés indépendants.',
       voiceScript:
-        'Les Jeux de Yony appartiennent à tous les peuples. Chaque territoire peut rassembler sa délégation de trois cent soixante voix : deux cent cinquante-six spécialistes dans seize formes d’expression, du conte à la danse, de la mode à la gastronomie, accompagnés de vingt-quatre animateurs et de quatre-vingts jurés. Une même valeur humaine, traduite dans seize arts différents : c’est là que la diversité devient une force partagée.',
+        'Au-delà des vingt-quatre territoires étapes, les Yony Games sont ouverts à toutes les nations et tous les territoires du monde. Chacun peut former sa délégation officielle de trois cent soixante voix : deux cent cinquante-six spécialistes dans seize arts vivants, du conte à la danse, de la mode à la gastronomie, vingt-quatre animateurs et quatre-vingts jurés indépendants.',
     },
     {
-      id: 'vision-07-yony-places',
+      id: 'vision-07-win-ikins',
       number: 7,
-      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
-      kicker: 'Chapitre 7',
-      title: 'Yony Places',
-      subtitle: 'Des lieux réels ouverts à toutes origines.',
-      summary:
-        'Les Yony Places sont des lieux partenaires où chacun, de toute origine, peut se rencontrer dans la vie réelle et partager un témoignage en scannant un simple QR code, pour nourrir une mémoire humaine commune.',
-      voiceScript:
-        'Les Jeux vivent aussi dans la vraie vie. Les Yony Places sont des lieux partenaires ouverts à toutes les origines, où l’on se retrouve autour d’un échange sincère. En ligne ou sur place grâce à un simple code, chacun peut laisser un témoignage, une image, un son ou une histoire. Ensemble, ces rencontres dessinent la mémoire vivante de notre époque.',
-    },
-    {
-      id: 'vision-08-duos',
-      number: 8,
       imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+      kicker: 'Chapitre 7',
+      title: 'Comment gagner les Ikin',
+      subtitle: 'Deux voies : Duos en miroir et Ikin Joker.',
+      summary:
+        'Il existe deux façons de gagner des Ikin pour sa nation. Première voie : les Duos en miroir, où deux créations sur la même valeur et le même art sont départagées par 80 jurés indépendants (jamais pour leur propre pays) pour offrir un Ikin de Feu, Terre, Air ou Eau. Seconde voie : les Yony Places, où les témoignages du public font gagner des Ikin Joker, dont on choisit librement l’élément parmi les quatre au moment de libérer une Amazone.',
+      voiceScript:
+        'Comment une nation gagne-t-elle des Ikin ? Il existe exactement deux manières. La première passe par les Duos en miroir : une valeur et un art sont tirés au sort, deux nations proposent leur création, et quatre-vingts jurés indépendants votent sans jamais juger leur propre pays. La nation qui remporte le duo gagne un Ikin de Feu, de Terre, d’Air ou d’Eau. La seconde manière passe par les Yony Places : lorsque des visiteurs laissent des témoignages ou partagent des histoires sur place ou en ligne, au bout d’un certain nombre de contributions, la délégation remporte un Ikin Joker. Et un Ikin Joker est précieux : au moment de libérer une Amazone, c’est vous qui choisissez l’élément qu’il représente parmi le Feu, la Terre, l’Air ou l’Eau.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+          fit: 'cover',
+          caption: 'Voie 1 · Les Duos en miroir (vote des jurés)',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: '1 Ikin gagné : Feu, Terre, Air ou Eau',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
+          fit: 'cover',
+          caption: 'Voie 2 · Yony Places → Ikin Joker au choix',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 Ikin déposés libèrent l’Amazone',
+        },
+      ],
+    },
+    {
+      id: 'vision-08-yony-places',
+      number: 8,
+      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
       kicker: 'Chapitre 8',
-      title: 'Duos et Ikin',
-      subtitle: 'Des duels en miroir pour gagner chaque clé.',
+      title: 'Yony Places et Ikin Joker',
+      subtitle: 'Des lieux réels où la communauté agit.',
       summary:
-        'Deux nations se répondent en miroir sur une même valeur et un même art. Les jurés votent avec équité, sans jamais juger leur pays, pour offrir un Ikin et aider à ouvrir les Portes de l’Oubli.',
+        'Les Yony Places sont des lieux partenaires ouverts à toutes origines. En scannant un simple QR code pour laisser un témoignage ou partager une histoire, chacun enrichit la mémoire vivante et fait gagner des Ikin Joker à la délégation.',
       voiceScript:
-        'Une valeur et un art sont tirés au sort, puis deux nations proposent leurs œuvres en miroir. Les jurés du monde entier votent avec justesse, jamais pour leur propre pays. La nation gagnante remporte un Ikin de Feu, de Terre, d’Air ou d’Eau, qu’elle peut déposer pour ouvrir un cadenas d’une Amazone. Au bout de trois cent soixante jours, les huit nations en tête forment les Yony Nations.',
+        'Les Yony Places font descendre les Jeux dans la vie réelle. Dans ces cafés, musées, centres culturels ou tiers-lieux ouverts à toutes les origines, chacun peut se rencontrer et laisser un témoignage par un simple QR code. Ces partages nourrissent notre mémoire commune et déclenchent des Ikin Joker pour aider les délégations à ouvrir les portes des Amazones.',
     },
     {
-      id: 'vision-09-clotilda',
+      id: 'vision-09-duos',
       number: 9,
-      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+      imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
       kicker: 'Chapitre 9',
-      title: 'La mémoire du Clotilda',
-      subtitle: '1860, la blessure à regarder en face.',
+      title: 'Libérer et devenir Yony Nation',
+      subtitle: 'Les 8 nations en tête après 360 jours.',
       summary:
-        'En 1860, le Clotilda, dernier navire négrier connu, a quitté Ouidah, au Bénin, pour l’Alabama. L’ONU a reconnu l’esclavage et la traite comme le plus grand crime contre l’humanité. Se souvenir éclaire ce que nous devons réparer.',
+        'Chaque Ikin déposé sur une Amazone rapporte des points à la nation et rapproche la libération de la gardienne. À l’issue des 360 jours, les 8 nations totalisant le plus de points deviennent les Yony Nations, les 8 branches de l’étoile.',
       voiceScript:
-        'En mille huit cent soixante, le Clotilda, dernier navire négrier connu, a quitté Ouidah, au Bénin, pour transformer des vies humaines en marchandise. L’ONU a reconnu l’esclavage et la traite comme le plus grand crime contre l’humanité. Si nous rappelons cette date et ce nom, ce n’est pas pour rester enfermés dans la douleur, mais pour regarder la blessure en face. Savoir ce qui a été brisé nous montre ce qu’il faut réparer ensemble.',
+        'Chaque fois qu’une nation dépose un Ikin ou un Ikin Joker sur le cadenas d’une Amazone, elle cumule des points et fait grandir l’harmonie. Quand les quatre cadenas sont ouverts, l’Amazone est libérée. Au bout de trois cent soixante jours, les huit nations ayant réuni le plus de points reçoivent le titre de Yony Nations.',
     },
     {
-      id: 'vision-10-voyage',
+      id: 'vision-10-clotilda',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
       kicker: 'Chapitre 10',
-      title: 'Le Voyage de l’Œuf',
-      subtitle: '24 territoires reliés de 2028 à 2029.',
+      title: 'La mémoire du Clotilda',
+      subtitle: 'De Ouidah, au Bénin, jusqu’en Alabama.',
       summary:
-        'Comme la flamme olympique, un Œuf sculpté au Bénin traversera 24 territoires du 10 janvier 2028 au 3 janvier 2029, jusqu’à Africatown aux États-Unis, là où le trajet du Clotilda s’est arrêté.',
+        'En 1860, le Clotilda, dernier navire négrier connu, a quitté Ouidah, au Bénin, pour l’Alabama. Se souvenir éclaire ce que les Yony Games veulent réparer : transformer une blessure historique en chemin de paix.',
       voiceScript:
-        'Voilà pourquoi notre voyage répond à l’histoire. Comme la flamme olympique, un Œuf sculpté au Bénin traversera vingt-quatre territoires, du dix janvier deux mille vingt-huit au trois janvier deux mille vingt-neuf. D’Afrique en Amérique, il reliera les peuples et les mémoires jusqu’à Africatown, aux États-Unis. Là où un navire avait brisé des liens, l’Œuf revient les refermer dans la paix et la lumière.',
+        'En mille huit cent soixante, le Clotilda, dernier navire négrier connu, a quitté Ouidah, au Bénin, vers l’Alabama. L’ONU a reconnu l’esclavage comme le plus grand crime contre l’humanité. Nous regardons cette blessure en face non pour y rester enfermés, mais pour tracer ensemble un chemin de réparation et de fraternité.',
     },
     {
-      id: 'vision-11-ecosystem',
+      id: 'vision-11-voyage',
       number: 11,
-      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Chapitre 11',
-      title: 'Un écosystème durable',
-      subtitle: 'Un modèle solide pensé pour traverser le temps.',
+      title: 'Le Bénin et les 24 territoires',
+      subtitle: 'Un Œuf parti du Bénin traverse la planète.',
       summary:
-        'Chaque nation dispose d’un pavillon numérique réunissant sa délégation, ses projets à impact, sa vitrine culturelle et ses sponsors. Délégations, Yony Places, institutions, mécènes et investisseurs bâtissent une économie pérenne et utile.',
+        'Le Bénin est le cœur battant et le siège des Yony Games (CIJY, 32 membres). Comme la flamme olympique, un Œuf sculpté au Bénin partira le 10 janvier 2028 et traversera 24 territoires sur 5 continents jusqu’à Africatown aux États-Unis le 3 janvier 2029.',
       voiceScript:
-        'Une grande vision ne dure que si elle repose sur une économie saine et durable. Chaque territoire dispose d’un pavillon numérique réunissant ses trois cent soixante visages, ses projets sociaux et écologiques, sa vitrine culturelle et ses sponsors. Les partenaires deviennent aussi des Yony Places dans le monde réel. Ensemble, délégations, institutions, mécènes et investisseurs font naître un écosystème solide, utile et capable de grandir édition après édition.',
+        'Le Bénin est au centre des Yony Games : c’est là que naît l’Œuf sculpté et que siège le Comité International des Jeux. Comme la flamme olympique, l’Œuf partira du Bénin le dix janvier deux mille vingt-huit et traversera vingt-quatre territoires à travers le monde : Sao Tomé, Gabon, Afrique du Sud, Madagascar, Éthiopie, Égypte, Maroc, Suède, Turquie, Inde, Vietnam, Japon, Indonésie, Australie, Vanuatu, Aotearoa, Rapa Nui, Pérou, Brésil, Colombie, Mexique, Jamaïque, jusqu’à Africatown aux États-Unis le trois janvier deux mille vingt-neuf.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.voyageMap24,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: '24 territoires · Départ : Bénin',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+          fit: 'cover',
+          caption: '10 janvier 2028 — 3 janvier 2029',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+          fit: 'cover',
+          caption: 'De Ouidah (Bénin) à Africatown',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Bénin · Cœur des Yony Games',
+        },
+      ],
     },
     {
-      id: 'vision-12-tomorrow',
+      id: 'vision-12-ecosystem',
       number: 12,
-      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
       kicker: 'Chapitre 12',
-      title: 'Les Jeux de demain',
-      subtitle: 'Un rendez-vous mondial pour respirer ensemble.',
+      title: 'Un écosystème durable',
+      subtitle: 'Un pavillon numérique par territoire.',
       summary:
-        'Pensés pour devenir un rendez-vous mondial régulier et biennal, les Jeux de Yony offrent une année entière pour respirer, créer et se reconnaître, portés à chaque édition par les technologies de leur temps.',
+        'Chaque nation dispose d’un pavillon numérique réunissant ses 360 visages, ses projets à impact, sa vitrine culturelle et ses sponsors ou Yony Angels. Délégations, institutions et campagnes collaboratives construisent un modèle durable.',
       voiceScript:
-        'Imaginez un futur où, régulièrement, la planète entière se donne un rendez-vous attendu comme les Jeux olympiques. Une année entière pour respirer, créer, écouter les sagesses et réparer nos liens, portée à chaque édition par les technologies de son temps. Individuellement, chacun y trouve sa place et sa voix. Collectivement, nous bâtissons un patrimoine vivant et biennal. Ce premier cycle n’est que le commencement. Je vous laisse maintenant parcourir librement notre univers.',
+        'Chaque territoire dispose sur la plateforme de son pavillon numérique réunissant ses trois cent soixante membres, ses projets à impact, sa vitrine culturelle et ses sponsors et Yony Angels. Ensemble, avec le financement collaboratif international, nous bâtissons un écosystème utile et pérenne.',
+    },
+    {
+      id: 'vision-13-tomorrow',
+      number: 13,
+      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      kicker: 'Chapitre 13',
+      title: 'Les Yony Games de demain',
+      subtitle: 'Un rendez-vous mondial biennal.',
+      summary:
+        'Pensés pour devenir un rendez-vous mondial régulier, les Yony Games offrent une année entière pour respirer, créer et se reconnaître — avec le Bénin comme phare et toutes les nations du monde invitées.',
+      voiceScript:
+        'Imaginez un futur où la planète entière se donne régulièrement rendez-vous pour les Yony Games, comme pour les Jeux olympiques. Une année entière pour respirer, créer et écouter les sagesses, où le Bénin demeure le phare et le cœur battant. Ce premier cycle n’est que le commencement. Bienvenue dans l’aventure Yony Games.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+          fit: 'cover',
+          caption: 'Un rendez-vous mondial biennal',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: '10 janvier 2028 – 3 janvier 2029',
+        },
+      ],
     },
   ],
 
@@ -238,13 +386,13 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       id: 'vision-01-cycle',
       number: 1,
       imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
-      kicker: 'Chapter 1',
+      kicker: 'Yony Games · Chapter 1',
       title: 'A new cycle',
-      subtitle: 'Healing the bond between culture and humanity.',
+      subtitle: 'A global odyssey born in Benin.',
       summary:
-        'By devaluing cultures, ancestral wisdom, and feminine strength, our world weakened human dignity and living ecosystems. A new cycle opens, inviting us to imagine everything differently.',
+        'Yony Games is a 360-day cultural and human odyssey (January 10, 2028 – January 3, 2029), born in Benin and open to every nation and territory on Earth.',
       voiceScript:
-        'Look at the world around us. Something has reached the end of its breath. For centuries, ancient cultures were pushed into silence, wisdom was diminished, the strength of women was undervalued, and with it the true worth of every human being. Yet every ending prepares a birth. We are entering a new cycle. And in this cycle, we need a global gathering capable of uniting us differently.',
+        'Welcome to Yony Games. Something in our world has reached the end of its breath, and a new cycle is opening. Yony Games is a collective three-hundred-and-sixty-day odyssey celebrating world cultures, traditions, and wisdom, born in Benin and open to every people on Earth.',
     },
     {
       id: 'vision-02-legend',
@@ -254,129 +402,253 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       title: 'The Legend of Yony',
       subtitle: 'A shattered Egg, 360 Amazons to free.',
       summary:
-        'Yony, Queen of Harmony, preserved world balance through an Egg holding the energy of harmony. Out of jealousy, King Édatawun locked her 360 Amazons behind the Gates of Oblivion. The Egg shattered into 24 fragments, and imbalance settled upon Earth.',
+        'Yony, Queen of Harmony, protected balance through a sacred Egg and 360 Amazons. Out of jealousy, King Édatawun locked them behind the Gates of Oblivion: the Egg shattered into 24 fragments across 24 territories.',
       voiceScript:
-        'In Fongbe, Gbè hɛn azǐn bɔ ayǐ jlo means: the Universe holds the Egg that the Earth longs for. Yony, Queen of Harmony, preserved balance in the world. Her main attribute was an Egg holding the energy of harmony. Out of jealousy, King Édatawun locked her three hundred and sixty Amazons, guardians of Yony and the Egg of balance, behind the Gates of Oblivion. As a result, the Egg shattered into twenty-four fragments, and imbalance spread across the Earth.',
+        'The Universe holds the Egg that the Earth longs for. Yony, Queen of Harmony, preserved world balance through a sacred Egg and three hundred and sixty Amazons. Out of jealousy, King Édatawun locked them behind the Gates of Oblivion, and the Egg shattered into twenty-four fragments. Our mission in Yony Games is simple: free the Amazons and reunite all twenty-four fragments.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyQueenLogo,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Yony · Queen of Harmony',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch02_legend.jpg',
+          fit: 'cover',
+          caption: '360 Amazons behind the Gates of Oblivion',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: '24 fragments to reunite',
+        },
+      ],
     },
     {
       id: 'vision-03-four-locks',
       number: 3,
       imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
       kicker: 'Chapter 3',
-      title: 'Freeing the Amazons',
-      subtitle: 'Four seals lock every Gate of Oblivion.',
+      title: 'Four locks and the Ikin',
+      subtitle: 'Fire, Earth, Air, and Water unlock each gate.',
       summary:
-        'Each Amazon waits behind a Gate of Oblivion sealed by four magical padlocks. To open the gate and set her free, four sacred seeds called Ikin must fill each lock: Fire, Earth, Air, and Water.',
+        'Each Amazon waits behind a Gate of Oblivion sealed by 4 magical locks. Opening it requires placing a sacred seed called an Ikin into each lock: Fire, Earth, Air, and Water.',
       voiceScript:
-        'How do we restore balance on Earth? By freeing the three hundred and sixty Amazons, one by one. Each is held behind a Gate of Oblivion sealed by four magical locks. To open that gate, four sacred seeds called Ikin must be gathered: Fire, Earth, Air, and Water. When all four keys are placed, the gate swings open, the Amazon returns to the light, and the world recovers a measure of harmony.',
+        'To free each Amazon, four magical locks must be opened using sacred seeds called Ikin: the Ikin of Fire, Earth, Air, and Water. When all four keys are placed, the gate opens and harmony returns.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 locks seal every gate',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'The 4 sacred keys: Fire, Earth, Air, Water',
+        },
+      ],
     },
     {
       id: 'vision-04-amazones',
       number: 4,
       imageUrl: '/assets/images/vision/ch04_amazones.jpg',
       kicker: 'Chapter 4',
-      title: 'Amazons & Yony Stars',
-      subtitle: 'Restoring balance and honoring the Earth.',
+      title: 'Amazons and Yony Stars',
+      subtitle: '360 values embodied by 360 real women.',
       summary:
-        'Portraying these values as Amazons rebalances a world long shaped by masculine symbols, without ever excluding men. Each Amazon is carried in real life by a woman: a Yony Star.',
+        'Behind every Amazon stands a real woman called a Yony Star from across the globe. Centering feminine strength restores balance without ever excluding men.',
       voiceScript:
-        'For a long time, the world told its story through masculine symbols. Placing Amazons and women at the center today, inspired by the heritage of Vodun, does not exclude men: it restores balance. It honors the Earth and awakens in everyone, woman or man, the capacity to care and create. Behind each of the three hundred and sixty Amazons stands a real woman, a Yony Star, who embodies her value and helps it shine.',
+        'Behind each of the three hundred and sixty Amazons stands a real woman called a Yony Star, representing every continent and generation to bring balance and dignity without ever excluding men.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyStarsMosaic,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'A mosaic of women from around the world',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch04_amazones.jpg',
+          fit: 'cover',
+          caption: '360 Amazons · 360 Yony Stars',
+        },
+      ],
     },
     {
       id: 'vision-05-fa-yanantin',
       number: 5,
       imageUrl: '/assets/images/vision/ch05_fa_yanantin_v2.jpg',
       kicker: 'Chapter 5',
-      title: 'Fâ and Yanantin',
-      subtitle: 'Benin and the Andes uniting to shape the Games.',
+      title: 'Fa and Yanantin',
+      subtitle: 'Benin and the Andes united.',
       summary:
-        'The Fâ tradition of Benin, recognized by UNESCO, inspired the matrix of 360 values. The Andean philosophy of yanantin gave them expression: duos competing in service of necessary complementarity.',
+        'Benin’s UNESCO-recognized Fa tradition inspired the 360-value matrix (256 solar, 104 lunar). Andean yanantin inspired mirror duos where competition serves complementarity.',
       voiceScript:
-        'Two great wisdom traditions shaped the architecture of the Games. On one side stands Fâ, a major tradition of Benin recognized by UNESCO: its sixteen primary signs guided us to sixteen solar virtues, joined by eight lunar virtues to unfold three hundred and sixty living values. On the other stands yanantin, from the Andean philosophy of Peru: the art of uniting opposites. Together they give birth to duos shaped like competition, not to divide, but to reveal a necessary complementarity.',
+        'Two living wisdoms shaped Yony Games. From Benin, the UNESCO-recognized Fa tradition inspired three hundred and sixty values. From the Peruvian Andes, yanantin inspired mirror duos built for complementarity rather than division.',
     },
     {
       id: 'vision-06-delegations',
       number: 6,
       imageUrl: '/assets/images/vision/ch06_delegations.jpg',
       kicker: 'Chapter 6',
-      title: 'Delegations & 16 Arts',
-      subtitle: '360 equal voices from every territory.',
+      title: 'Delegations and 16 Arts',
+      subtitle: 'Open to every nation and territory.',
       summary:
-        'Any territory can form an official delegation of 360 members: 256 specialists across 16 living disciplines (storytelling, song, dance, fashion, craft, gastronomy, rituals), 24 hosts, and 80 independent jurors.',
+        'Beyond the 24 Journey territories, every nation or territory worldwide can form an official 360-member delegation: 256 specialists in 16 living arts, 24 hosts, and 80 independent jurors.',
       voiceScript:
-        'Yony Games belong to every people on Earth. Any territory can gather its delegation of three hundred and sixty voices: two hundred and fifty-six specialists across sixteen living expressions, from storytelling to dance, fashion to gastronomy, alongside twenty-four hosts and eighty jurors. One human value translated through sixteen arts: that is how diversity becomes shared strength.',
+        'Beyond the twenty-four Journey stops, Yony Games are open to every nation and territory on Earth. Each can assemble three hundred and sixty equal voices: two hundred and fifty-six specialists across sixteen arts, twenty-four hosts, and eighty independent jurors.',
     },
     {
-      id: 'vision-07-yony-places',
+      id: 'vision-07-win-ikins',
       number: 7,
-      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
-      kicker: 'Chapter 7',
-      title: 'Yony Places',
-      subtitle: 'Real places open to people of all origins.',
-      summary:
-        'Yony Places are partner venues where people of every background meet in real life and share a testimony with a simple QR code, building a shared living memory together.',
-      voiceScript:
-        'The Games also live in the real world. Yony Places are partner venues open to people of every origin, where neighbors and travelers meet for genuine exchange. Online or on site through a simple code, anyone can leave a story, an image, a sound, or a voice. Together, these encounters weave the living memory of our time.',
-    },
-    {
-      id: 'vision-08-duos',
-      number: 8,
       imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+      kicker: 'Chapter 7',
+      title: 'How to win Ikin',
+      subtitle: 'Two paths: Mirror Duos & Joker Ikin.',
+      summary:
+        'There are two ways to win Ikin. First: Mirror Duos, where two nations share creations on the same value and art and 80 independent jurors award a Fire, Earth, Air, or Water Ikin. Second: Yony Places, where public testimonies and stories earn Joker Ikin — letting you freely choose any of the 4 elements when freeing an Amazon.',
+      voiceScript:
+        'How does a nation win Ikin? In exactly two ways. First, through Mirror Duos: a value and an art are drawn, two nations share their creations, and eighty independent jurors vote fairly without judging their own country. The winner receives an Ikin of Fire, Earth, Air, or Water. Second, through Yony Places: when visitors leave testimonies or share stories, reaching a milestone earns the delegation a Joker Ikin. When unlocking an Amazon, you freely choose which of the four elements that Joker Ikin represents.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+          fit: 'cover',
+          caption: 'Path 1 · Mirror Duos (juror vote)',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Earn Fire, Earth, Air, or Water Ikin',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
+          fit: 'cover',
+          caption: 'Path 2 · Yony Places → Joker Ikin',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 keys unlock the Amazon',
+        },
+      ],
+    },
+    {
+      id: 'vision-08-yony-places',
+      number: 8,
+      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
       kicker: 'Chapter 8',
-      title: 'Duos & Ikin',
-      subtitle: 'Mirror encounters winning each sacred key.',
+      title: 'Yony Places & Joker Ikin',
+      subtitle: 'Real venues where communities take part.',
       summary:
-        'Two nations mirror each other on a shared value and art. Jurors vote neutrally, never for their own country, awarding an Ikin seed to help unlock the Gates of Oblivion.',
+        'Yony Places are partner venues open to people of every origin. Scanning a simple QR code to share a testimony weaves our living memory and earns Joker Ikin for delegations.',
       voiceScript:
-        'A value and an art are drawn, and two nations respond in mirror. Jurors worldwide vote with fairness, never for their own country. The winning nation earns a sacred seed, an Ikin of Fire, Earth, Air, or Water, to unlock a seal of an Amazon. After three hundred and sixty days, the leading eight nations form the Yony Nations.',
+        'Yony Places bring the Games into everyday life. Anyone can visit a partner venue, scan a simple QR code, leave a testimony, and help earn Joker Ikin for delegations.',
     },
     {
-      id: 'vision-09-clotilda',
+      id: 'vision-09-duos',
       number: 9,
-      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+      imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
       kicker: 'Chapter 9',
-      title: 'Remembering Clotilda',
-      subtitle: '1860, a wound we face with dignity.',
+      title: 'Free Amazons & Yony Nations',
+      subtitle: 'The top 8 nations after 360 days.',
       summary:
-        'In 1860, the Clotilda, the last known slave ship, departed Ouidah, Benin, for Alabama. The United Nations recognized slavery and the slave trade as the greatest crime against humanity. Remembering illuminates what we must heal.',
+        'Every Ikin placed on an Amazon earns points for the nation and moves her closer to freedom. After 360 days, the 8 highest-scoring nations become the Yony Nations.',
       voiceScript:
-        'In eighteen sixty, the Clotilda, the last known slave ship, left Ouidah, Benin, turning human lives into cargo. The United Nations recognized slavery and the slave trade as the greatest crime against humanity. We speak this date and this name not to remain trapped in pain, but to look the wound in the eye. Knowing what was broken shows us what we must heal together.',
+        'Every Ikin or Joker Ikin placed on a lock earns points toward freeing an Amazon. After three hundred and sixty days, the eight leading nations become the Yony Nations.',
     },
     {
-      id: 'vision-10-voyage',
+      id: 'vision-10-clotilda',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
       kicker: 'Chapter 10',
-      title: 'Journey of the Egg',
-      subtitle: '24 territories linked from 2028 to 2029.',
+      title: 'Memory of the Clotilda',
+      subtitle: 'From Ouidah, Benin, to Alabama.',
       summary:
-        'Like the Olympic flame, a sculpted Egg from Benin will cross 24 territories from January 10, 2028 to January 3, 2029, ending in Africatown, USA, where the Clotilda once arrived.',
+        'In 1860, the Clotilda, the last known slave ship, departed Ouidah, Benin, for Alabama. Remembering guides what Yony Games seek to heal in peace.',
       voiceScript:
-        'That is why our journey answers history. Like the Olympic flame, an Egg sculpted in Benin will travel across twenty-four territories from January tenth twenty twenty-eight to January third twenty twenty-nine. From Africa to America, it connects peoples and memories all the way to Africatown, in the United States. Where a ship once severed bonds, the Egg returns to close the circle in peace and light.',
+        'In 1860, the Clotilda left Ouidah in Benin for Alabama. Remembering this wound guides our shared journey toward healing, dignity, and peace.',
     },
     {
-      id: 'vision-11-ecosystem',
+      id: 'vision-11-voyage',
       number: 11,
-      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Chapter 11',
-      title: 'A sustainable ecosystem',
-      subtitle: 'A resilient model built to endure.',
+      title: 'Benin & the 24 Territories',
+      subtitle: 'A sculpted Egg travels across the globe.',
       summary:
-        'Each nation hosts a digital pavilion uniting its delegation, impact projects, cultural showcase, and sponsors. Delegations, Yony Places, institutions, patrons, and investors sustain a useful, lasting economy.',
+        'Benin stands at the center of Yony Games (home of the 32-member International Committee). From January 10, 2028 to January 3, 2029, a wooden Egg carved in Benin travels across 24 territories to Africatown in the United States.',
       voiceScript:
-        'A great vision endures only on a healthy, sustainable economy. Each territory hosts a digital pavilion bringing together its three hundred and sixty faces, social and ecological projects, cultural showcase, and sponsors. Partners also become real-world Yony Places. Together, delegations, institutions, patrons, and investors build a resilient ecosystem meant to grow edition after edition.',
+        'Benin stands at the beating heart of Yony Games, where the carved Egg begins its journey and the International Committee sits. From January tenth twenty twenty-eight to January third twenty twenty-nine, the Egg travels across twenty-four territories from Benin to Africatown in the United States.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.voyageMap24,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: '24 territories · Starting in Benin',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+          fit: 'cover',
+          caption: 'January 10, 2028 — January 3, 2029',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+          fit: 'cover',
+          caption: 'From Ouidah (Benin) to Africatown',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Benin · Heart of Yony Games',
+        },
+      ],
     },
     {
-      id: 'vision-12-tomorrow',
+      id: 'vision-12-ecosystem',
       number: 12,
-      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
       kicker: 'Chapter 12',
-      title: 'Games of tomorrow',
-      subtitle: 'A global gathering to breathe together.',
+      title: 'A lasting ecosystem',
+      subtitle: 'One digital pavilion per territory.',
       summary:
-        'Designed as a recurring biennial global gathering, Yony Games offer one full year to breathe, create, and recognize one another, carried in each edition by the technologies of its era.',
+        'Each nation receives a digital pavilion featuring its 360 voices, impact projects, cultural showcase, sponsors, and Yony Angels — powered by international crowdfunding and partners.',
       voiceScript:
-        'Imagine a future where, regularly, the entire planet gathers for a moment awaited like the Olympic Games. One full year to breathe, create, listen to wisdom, and mend our bonds, carried by the technologies of its era. Individually, each person finds their place and their voice. Collectively, we build a living biennial heritage. This first cycle is only the beginning. Now take your time to freely explore our universe.',
+        'Each territory receives a digital pavilion uniting its three hundred and sixty voices, impact projects, cultural showcase, sponsors, and Yony Angels, supported by collective international crowdfunding.',
+    },
+    {
+      id: 'vision-13-tomorrow',
+      number: 13,
+      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      kicker: 'Chapter 13',
+      title: 'The Yony Games of tomorrow',
+      subtitle: 'A recurring global biennial.',
+      summary:
+        'Built to become a recurring biennial milestone, Yony Games offer one full year to breathe, create, and recognize each other — with Benin as its beacon.',
+      voiceScript:
+        'Imagine a future where the entire planet gathers regularly for Yony Games, a full year to breathe, create, and listen to living wisdom, with Benin shining as its beacon. Welcome to Yony Games.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+          fit: 'cover',
+          caption: 'A global biennial gathering',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'January 10, 2028 – January 3, 2029',
+        },
+      ],
     },
   ],
 
@@ -385,13 +657,13 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       id: 'vision-01-cycle',
       number: 1,
       imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
-      kicker: 'Capítulo 1',
+      kicker: 'Yony Games · Capítulo 1',
       title: 'Un nuevo ciclo',
-      subtitle: 'Sanar el vínculo entre cultura y humanidad.',
+      subtitle: 'Una odisea mundial nacida en Benín.',
       summary:
-        'Al devaluar las culturas, las sabidurías ancestrales y lo femenino, el mundo fragilizó lo humano y la vida. Se abre un nuevo ciclo para imaginarlo todo de otro modo.',
+        'Yony Games es una odisea cultural de 360 días (10 de enero de 2028 – 3 de enero de 2029), nacida en Benín y abierta a todas las naciones y territorios del mundo.',
       voiceScript:
-        'Mira el mundo que nos rodea. Algo llega al final de su aliento. Durante siglos se silenció a las culturas antiguas, se debilitó la sabiduría, se redujo la fuerza de las mujeres y se olvidó el verdadero valor de cada ser humano. Pero todo final anuncia un nacimiento. Entramos en un nuevo ciclo, y necesitamos un gran encuentro capaz de reunirnos de otra manera.',
+        'Bienvenidos a Yony Games. Se abre un nuevo ciclo: una odisea colectiva de trescientos sesenta días en torno a las culturas y sabidurías del mundo, nacida en Benín y abierta a todos los pueblos.',
     },
     {
       id: 'vision-02-legend',
@@ -401,21 +673,56 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       title: 'La Leyenda de Yony',
       subtitle: 'Un Huevo roto, 360 Amazonas por liberar.',
       summary:
-        'Yony, Reina de la Armonía, garantizaba el equilibrio del mundo gracias a un Huevo que contenía la energía de la armonía. Por envidia, el rey Édatawun encerró a sus 360 Amazonas tras las Puertas del Olvido. El Huevo se rompió en 24 fragmentos y el desequilibrio llegó a la Tierra.',
+        'Yony, Reina de la Armonía, protegía el equilibrio con 360 Amazonas y un Huevo sagrado. El rey Édatawun las encerró tras las Puertas del Olvido y el Huevo se dividió en 24 fragmentos.',
       voiceScript:
-        'En fongbé, Gbè hɛn azǐn bɔ ayǐ jlo significa: el Universo sostiene el Huevo que la Tierra anhela. Yony, Reina de la Armonía, garantizaba el equilibrio en el mundo. Su atributo principal era un Huevo que guardaba la energía de la armonía. Por envidia, el rey Édatawun encerró a las trescientas sesenta Amazonas de Yony que velaban por ella y por el Huevo tras las Puertas del Olvido. Como consecuencia, el Huevo se rompió en veinticuatro fragmentos y el desequilibrio se instaló en la Tierra.',
+        'Yony, Reina de la Armonía, custodiaba el equilibrio del mundo con un Huevo sagrado y trescientas sesenta Amazonas. Por celos, el rey Édatawun las encerró y el Huevo se dividió en veinticuatro fragmentos.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyQueenLogo,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Yony · Reina de la Armonía',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch02_legend.jpg',
+          fit: 'cover',
+          caption: '360 Amazonas por liberar',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: '24 fragmentos por reunir',
+        },
+      ],
     },
     {
       id: 'vision-03-four-locks',
       number: 3,
       imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
       kicker: 'Capítulo 3',
-      title: 'Liberar a las Amazonas',
-      subtitle: 'Cuatro candados sellan cada Puerta del Olvido.',
+      title: 'Los 4 candados e Ikin',
+      subtitle: 'Fuego, Tierra, Aire y Agua abren cada puerta.',
       summary:
-        'Cada Amazona espera tras una Puerta del Olvido cerrada con cuatro candados mágicos. Para abrirla y liberarla, se debe colocar una semilla sagrada llamada Ikin en cada candado: Fuego, Tierra, Aire y Agua.',
+        'Cada Amazona espera tras 4 candados mágicos que se abren con una semilla sagrada llamada Ikin: Fuego, Tierra, Aire y Agua.',
       voiceScript:
-        '¿Cómo devolver el equilibrio a la Tierra? Liberando una a una a las trescientas sesenta Amazonas. Cada una aguarda tras una Puerta del Olvido sellada con cuatro candados mágicos. Para abrir esa puerta hay que reunir cuatro semillas sagradas llamadas Ikin: Fuego, Tierra, Aire y Agua. Al colocar las cuatro llaves, la puerta se abre, la Amazona recupera su luz y el mundo recobra parte de su armonía.',
+        'Para liberar a cada Amazona hay que colocar cuatro semillas sagradas llamadas Ikin en sus candados: Fuego, Tierra, Aire y Agua.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 candados mágicos por puerta',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Fuego, Tierra, Aire y Agua',
+        },
+      ],
     },
     {
       id: 'vision-04-amazones',
@@ -423,11 +730,24 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch04_amazones.jpg',
       kicker: 'Capítulo 4',
       title: 'Amazonas y Yony Stars',
-      subtitle: 'Restablecer el equilibrio y honrar la Tierra.',
+      subtitle: '360 valores encarnados por mujeres reales.',
       summary:
-        'Representar estos valores como Amazonas equilibra un mundo marcado por símbolos masculinos, sin excluir jamás a los hombres. Cada Amazona cobra vida junto a una mujer real: una Yony Star.',
+        'Detrás de cada Amazona hay una mujer real llamada Yony Star de todo el mundo, devolviendo equilibrio sin excluir a los hombres.',
       voiceScript:
-        'Durante mucho tiempo el mundo relató sus fuerzas con símbolos masculinos. Situar hoy a las Amazonas y a las mujeres en el centro, inspiradas en el legado del Vodun, no excluye a los hombres: restablece el equilibrio y despierta en cada persona su capacidad de cuidado y creación. Detrás de cada una de las trescientas sesenta Amazonas camina una mujer real, una Yony Star, que le da voz y presencia.',
+        'Detrás de cada una de las trescientas sesenta Amazonas hay una mujer real llamada Yony Star, representando a todos los continentes y generaciones.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyStarsMosaic,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Un mosaico mundial de mujeres',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch04_amazones.jpg',
+          fit: 'cover',
+          caption: '360 Amazonas · 360 Yony Stars',
+        },
+      ],
     },
     {
       id: 'vision-05-fa-yanantin',
@@ -435,11 +755,11 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch05_fa_yanantin_v2.jpg',
       kicker: 'Capítulo 5',
       title: 'El Fâ y el Yanantin',
-      subtitle: 'Benín y los Andes unidos en los Juegos.',
+      subtitle: 'Benín y los Andes unidos.',
       summary:
-        'La tradición del Fâ en Benín, reconocida por la UNESCO, inspiró las 360 valores. La filosofía andina del yanantin dio su forma de expresión: dúos en competencia al servicio de una complementariedad necesaria.',
+        'El Fâ de Benín (UNESCO) inspiró las 360 valores y el yanantin andino inspiró los dúos en espejo al servicio de la complementariedad.',
       voiceScript:
-        'Dos grandes sabidurías sostienen la arquitectura de los Juegos. Por un lado, el Fâ, tradición mayor de Benín reconocida por la UNESCO: sus dieciséis signos principales nos guiaron hacia dieciséis virtudes solares, a las que sumamos ocho lunares para desplegar trescientos sesenta valores vivos. Por el otro, el yanantin de los Andes del Perú: el arte de unir los opuestos. Juntas dan vida a dúos que toman forma de competencia, no para dividir, sino para expresar una complementariedad necesaria.',
+        'El Fâ de Benín, reconocido por la UNESCO, y el yanantin andino de Perú se unen para dar forma a los valores y a los dúos en espejo.',
     },
     {
       id: 'vision-06-delegations',
@@ -447,83 +767,159 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch06_delegations.jpg',
       kicker: 'Capítulo 6',
       title: 'Delegaciones y 16 Artes',
-      subtitle: '360 voces iguales en cada territorio.',
+      subtitle: 'Abierto a todas las naciones y territorios.',
       summary:
-        'Todo territorio puede formar una delegación oficial de 360 miembros: 256 especialistas en 16 artes vivas (cuento, canto, danza, moda, artesanía, gastronomía, rituales), 24 animadores y 80 jurados independientes.',
+        'Más allá de los 24 territorios del Viaje, cualquier nación o territorio puede formar su delegación oficial de 360 miembros.',
       voiceScript:
-        'Los Juegos de Yony pertenecen a todos los pueblos. Cada territorio reúne su delegación de trescientas sesenta voces: doscientos cincuenta y seis especialistas en dieciséis expresiones artísticas, veinticuatro animadores y ochenta jurados. Un mismo valor humano expresado en dieciséis artes distintas: así la diversidad se vuelve fuerza compartida.',
+        'Yony Games está abierto a todas las naciones y territorios del mundo. Cada uno puede reunir trescientas sesenta voces en dieciséis artes vivas.',
     },
     {
-      id: 'vision-07-yony-places',
+      id: 'vision-07-win-ikins',
       number: 7,
-      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
-      kicker: 'Capítulo 7',
-      title: 'Yony Places',
-      subtitle: 'Lugares reales abiertos a todo origen.',
-      summary:
-        'Las Yony Places son espacios aliados donde personas de cualquier origen se encuentran en la vida real y comparten un testimonio con un simple código QR, tejiendo una memoria humana común.',
-      voiceScript:
-        'Los Juegos viven también en la vida real. Las Yony Places son espacios aliados abiertos a personas de todos los orígenes, donde el encuentro ocurre cara a cara. En línea o en el lugar mediante un simple código, cada persona puede dejar una historia, una imagen o un sonido. Juntos dibujamos la memoria viva de nuestra época.',
-    },
-    {
-      id: 'vision-08-duos',
-      number: 8,
       imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+      kicker: 'Capítulo 7',
+      title: 'Cómo ganar los Ikin',
+      subtitle: 'Dos vías: Dúos en espejo e Ikin Joker.',
+      summary:
+        'Hay dos formas de ganar Ikin: (1) mediante Dúos en espejo juzgados por 80 jurados independientes para ganar un Ikin de Fuego, Tierra, Aire o Agua, y (2) en las Yony Places, donde los testimonios del público otorgan Ikin Joker cuyo elemento se elige libremente entre los cuatro al liberar una Amazona.',
+      voiceScript:
+        'Hay exactamente dos maneras de ganar Ikin. Primero, en los Dúos en espejo, donde ochenta jurados independientes otorgan un Ikin de Fuego, Tierra, Aire o Agua a la mejor creación. Segundo, en las Yony Places: al reunir testimonios del público, la delegación gana un Ikin Joker y tú eliges libremente su elemento entre los cuatro al liberar una Amazona.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+          fit: 'cover',
+          caption: 'Vía 1 · Dúos en espejo',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Fuego, Tierra, Aire o Agua',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
+          fit: 'cover',
+          caption: 'Vía 2 · Yony Places → Ikin Joker',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 llaves abren la puerta',
+        },
+      ],
+    },
+    {
+      id: 'vision-08-yony-places',
+      number: 8,
+      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
       kicker: 'Capítulo 8',
-      title: 'Dúos e Ikin',
-      subtitle: 'Duelos en espejo para ganar cada llave.',
+      title: 'Yony Places e Ikin Joker',
+      subtitle: 'Lugares reales abiertos a todos.',
       summary:
-        'Dos naciones dialogan en espejo sobre un valor y un arte. Los jurados votan con equidad, sin juzgar jamás a su país, para otorgar un Ikin y abrir las Puertas del Olvido.',
+        'En las Yony Places cualquiera deja su testimonio mediante un código QR y contribuye a ganar Ikin Joker para las delegaciones.',
       voiceScript:
-        'Se sortea un valor y un arte, y dos naciones responden en espejo. Los jurados del mundo votan con justicia, jamás por su propio país. La nación ganadora recibe un Ikin de Fuego, Tierra, Aire o Agua para abrir un candado de una Amazona. Tras trescientos sesenta días, las ocho naciones líderes forman las Yony Nations.',
+        'En las Yony Places cada visitante comparte su historia con un código QR y ayuda a sumar Ikin Joker para liberar Amazonas.',
     },
     {
-      id: 'vision-09-clotilda',
+      id: 'vision-09-duos',
       number: 9,
-      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+      imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
       kicker: 'Capítulo 9',
-      title: 'Memoria del Clotilda',
-      subtitle: '1860, una herida que miramos de frente.',
+      title: 'Liberar y ser Yony Nation',
+      subtitle: 'Las 8 naciones líderes en 360 días.',
       summary:
-        'En 1860, el Clotilda, último barco negrero conocido, partió de Ouidah, Benín, hacia Alabama. La ONU reconoció la esclavitud y la trata como el mayor crimen contra la humanidad. Recordar ilumina lo que debemos reparar.',
+        'Cada Ikin depositado suma puntos y acerca la liberación de la Amazona. Al final, las 8 naciones con más puntos se convierten en Yony Nations.',
       voiceScript:
-        'En mil ochocientos sesenta, el Clotilda, el último barco negrero conocido, partió de Ouidah, en Benín, convirtiendo vidas humanas en mercancía. La ONU reconoció la esclavitud y la trata como el mayor crimen contra la humanidad. Recordamos esta fecha y este nombre no para quedarnos en el dolor, sino para mirar la herida de frente y saber qué debemos reparar juntos.',
+        'Cada Ikin depositado suma puntos. Al terminar los trescientos sesenta días, las ocho naciones líderes reciben el título de Yony Nations.',
     },
     {
-      id: 'vision-10-voyage',
+      id: 'vision-10-clotilda',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
       kicker: 'Capítulo 10',
-      title: 'El Viaje del Huevo',
-      subtitle: '24 territorios unidos de 2028 a 2029.',
+      title: 'La memoria del Clotilda',
+      subtitle: 'De Ouidah (Benín) a Alabama.',
       summary:
-        'Como la antorcha olímpica, un Huevo tallado en Benín recorrerá 24 territorios del 10 de enero de 2028 al 3 de enero de 2029, culminando en Africatown, Estados Unidos.',
+        'En 1860 el Clotilda partió de Ouidah, Benín, hacia Alabama. Recordarlo guía el propósito de paz y reparación de Yony Games.',
       voiceScript:
-        'Por eso nuestro viaje responde a la historia. Como la llama olímpica, un Huevo tallado en Benín recorrerá veinticuatro territorios del diez de enero de dos mil veintiocho al tres de enero de dos mil veintinueve, hasta Africatown en Estados Unidos. Allí donde un barco rompió vínculos, el Huevo vuelve para cerrarlos en paz y luz.',
+        'En mil ochocientos sesenta el Clotilda zarpó de Ouidah en Benín. Recordar esta herida ilumina nuestro camino de paz y fraternidad.',
     },
     {
-      id: 'vision-11-ecosystem',
+      id: 'vision-11-voyage',
       number: 11,
-      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Capítulo 11',
-      title: 'Un ecosistema sostenible',
-      subtitle: 'Un modelo sólido pensado para perdurar.',
+      title: 'Benín y los 24 territorios',
+      subtitle: 'Un Huevo esculpido en Benín cruza el mundo.',
       summary:
-        'Cada nación dispone de un pabellón digital que reúne delegación, proyectos de impacto, cultura y patrocinadores. Delegaciones, Yony Places, instituciones, mecenas e inversores sostienen una economía útil y duradera.',
+        'Benín es el corazón y la sede de Yony Games. Del 10 de enero de 2028 al 3 de enero de 2029, el Huevo cruzará 24 territorios hasta Africatown, EE. UU.',
       voiceScript:
-        'Una gran visión solo perdura con una economía sana y sostenible. Cada territorio cuenta con su pabellón digital que reúne sus trescientos sesenta rostros, proyectos sociales y ecológicos, cultura y patrocinadores. Las empresas aliadas se convierten también en Yony Places en el mundo real. Juntos construimos un ecosistema sólido capaz de crecer edición tras edición.',
+        'Benín está en el centro de Yony Games. Del diez de enero de dos mil veintiocho al tres de enero de dos mil veintinueve, el Huevo esculpido en Benín recorrerá veinticuatro territorios hasta Africatown en Estados Unidos.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.voyageMap24,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: '24 territorios · Salida: Benín',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+          fit: 'cover',
+          caption: '10 ene 2028 — 3 ene 2029',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+          fit: 'cover',
+          caption: 'De Ouidah (Benín) a Africatown',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Benín · Corazón de Yony Games',
+        },
+      ],
     },
     {
-      id: 'vision-12-tomorrow',
+      id: 'vision-12-ecosystem',
       number: 12,
-      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
       kicker: 'Capítulo 12',
-      title: 'Juegos del mañana',
-      subtitle: 'Un encuentro mundial para respirar juntos.',
+      title: 'Un ecosistema sostenible',
+      subtitle: 'Un pabellón digital por territorio.',
       summary:
-        'Pensados como un encuentro mundial bienal, los Juegos de Yony regalan un año entero para respirar, crear y reconocerse, impulsados en cada edición por las tecnologías de su tiempo.',
+        'Cada nación reúne en su pabellón digital su delegación, proyectos, cultura, patrocinadores y Yony Angels.',
       voiceScript:
-        'Imagina un futuro en el que el planeta se reúna con regularidad, como en los Juegos Olímpicos. Un año entero para respirar, crear, escuchar sabidurías y reparar nuestros lazos, con la tecnología de cada época. Cada persona halla su lugar y su voz; juntos levantamos un patrimonio vivo y bienal. Este primer ciclo apenas comienza. Te dejo ahora recorrer libremente nuestro universo.',
+        'Cada territorio cuenta con un pabellón digital para sus talentos, proyectos, cultura, patrocinadores y Yony Angels.',
+    },
+    {
+      id: 'vision-13-tomorrow',
+      number: 13,
+      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      kicker: 'Capítulo 13',
+      title: 'Los Yony Games del mañana',
+      subtitle: 'Una cita mundial bienal.',
+      summary:
+        'Un encuentro regular donde el planeta respira, crea y se reconoce, con Benín como faro permanente.',
+      voiceScript:
+        'Imagina una cita mundial bienal donde la humanidad se reúne para crear y escuchar sabidurías, con Benín como faro. Bienvenidos a Yony Games.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+          fit: 'cover',
+          caption: 'Una cita mundial bienal',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: '10 enero 2028 – 3 enero 2029',
+        },
+      ],
     },
   ],
 
@@ -532,13 +928,13 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       id: 'vision-01-cycle',
       number: 1,
       imageUrl: '/assets/images/vision/ch01_cycle_v2.jpg',
-      kicker: 'Capítulo 1',
+      kicker: 'Yony Games · Capítulo 1',
       title: 'Um novo ciclo',
-      subtitle: 'Curar o vínculo entre cultura e humanidade.',
+      subtitle: 'Uma odisseia mundial nascida no Benim.',
       summary:
-        'Ao desvalorizar culturas, sabedorias ancestrais e a força feminina, o mundo fragilizou o humano e a vida. Abre-se um novo ciclo para imaginarmos tudo de outro modo.',
+        'Yony Games é uma odisseia cultural de 360 dias (10 de janeiro de 2028 – 3 de janeiro de 2029), nascida no Benim e aberta a todas as nações e territórios.',
       voiceScript:
-        'Olhe para o mundo ao nosso redor. Algo chega ao fim do seu fôlego. Por séculos, culturas antigas foram silenciadas, sabedorias enfraquecidas, a força das mulheres diminuída e esquecemos o verdadeiro valor de cada ser humano. Mas todo fim anuncia um nascimento. Entramos em um novo ciclo e precisamos de um grande encontro capaz de nos reunir de outra maneira.',
+        'Bem-vindos aos Yony Games. Abre-se um novo ciclo: uma odisseia coletiva de trezentos e sessenta dias pelas culturas e sabedorias do mundo, nascida no Benim e aberta a todos os povos.',
     },
     {
       id: 'vision-02-legend',
@@ -548,21 +944,56 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       title: 'A Lenda de Yony',
       subtitle: 'Um Ovo partido, 360 Amazonas a libertar.',
       summary:
-        'Yony, Rainha da Harmonia, garantia o equilíbrio do mundo graças a um Ovo que guardava a energia da harmonia. Por inveja, o rei Édatawun prendeu suas 360 Amazonas atrás das Portas do Esquecimento. O Ovo partiu-se em 24 fragmentos e o desequilíbrio instalou-se na Terra.',
+        'Yony, Rainha da Harmonia, guardava o equilíbrio com 360 Amazonas e um Ovo sagrado. O rei Édatawun as prendeu e o Ovo se partiu em 24 fragmentos.',
       voiceScript:
-        'Em fongbé, Gbè hɛn azǐn bɔ ayǐ jlo significa: o Universo guarda o Ovo que a Terra almeja. Yony, Rainha da Harmonia, garantia o equilíbrio no mundo. Seu principal atributo era um Ovo que continha a energia da harmonia. Por inveja, o rei Édatawun prendeu as trezentas e sessenta Amazonas de Yony que velavam por ela e pelo Ovo atrás das Portas do Esquecimento. Como consequência, o Ovo partiu-se em vinte e quatro fragmentos e o desequilíbrio se instalou na Terra.',
+        'Yony, Rainha da Harmonia, protegia o equilíbrio do mundo com um Ovo sagrado e trezentas e sessenta Amazonas. O rei Édatawun as prendeu e o Ovo se partiu em vinte e quatro fragmentos.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyQueenLogo,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Yony · Rainha da Harmonia',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch02_legend.jpg',
+          fit: 'cover',
+          caption: '360 Amazonas a libertar',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: '24 fragmentos a reunir',
+        },
+      ],
     },
     {
       id: 'vision-03-four-locks',
       number: 3,
       imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
       kicker: 'Capítulo 3',
-      title: 'Libertar as Amazonas',
-      subtitle: 'Quatro cadeados selam cada Porta do Esquecimento.',
+      title: 'Os 4 cadeados e Ikin',
+      subtitle: 'Fogo, Terra, Ar e Água abrem cada porta.',
       summary:
-        'Cada Amazona aguarda atrás de uma Porta do Esquecimento selada por quatro cadeados mágicos. Para abri-la e libertá-la, é preciso colocar uma semente sagrada chamada Ikin em cada cadeado: Fogo, Terra, Ar e Água.',
+        'Cada Amazona espera atrás de 4 cadeados mágicos abertos com uma semente sagrada chamada Ikin: Fogo, Terra, Ar e Água.',
       voiceScript:
-        'Como restaurar o equilíbrio na Terra? Libertando uma a uma as trezentas e sessenta Amazonas. Cada uma aguarda atrás de uma Porta do Esquecimento fechada por quatro cadeados mágicos. Para abri-la, precisamos reunir quatro sementes sagradas chamadas Ikin: Fogo, Terra, Ar e Água. Quando as quatro chaves são colocadas, a porta se abre, a Amazona reencontra sua luz e o mundo recupera parte de sua harmonia.',
+        'Para libertar cada Amazona, é preciso depositar quatro sementes sagradas chamadas Ikin: Fogo, Terra, Ar e Água.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 cadeados mágicos por porta',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Fogo, Terra, Ar e Água',
+        },
+      ],
     },
     {
       id: 'vision-04-amazones',
@@ -570,11 +1001,24 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch04_amazones.jpg',
       kicker: 'Capítulo 4',
       title: 'Amazonas e Yony Stars',
-      subtitle: 'Restaurar o equilíbrio e honrar a Terra.',
+      subtitle: '360 valores encarnados por mulheres reais.',
       summary:
-        'Retratar esses valores como Amazonas reequilibra um mundo marcado por símbolos masculinos, sem nunca excluir os homens. Cada Amazona ganha vida ao lado de uma mulher real: uma Yony Star.',
+        'Por trás de cada Amazona está uma mulher real chamada Yony Star de todo o mundo, trazendo equilíbrio sem excluir os homens.',
       voiceScript:
-        'Por muito tempo o mundo contou sua história por meio de símbolos masculinos. Colocar hoje as Amazonas e as mulheres no centro, inspiradas no legado do Vodun, não exclui os homens: restaura o equilíbrio e desperta em cada pessoa sua capacidade de cuidado e criação. Por trás de cada uma das trezentas e sessenta Amazonas está uma mulher real, uma Yony Star, dando voz e luz ao seu valor.',
+        'Por trás de cada uma das trezentas e sessenta Amazonas existe uma mulher real chamada Yony Star, representando continentes e gerações.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.yonyStarsMosaic,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Um mosaico mundial de mulheres',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch04_amazones.jpg',
+          fit: 'cover',
+          caption: '360 Amazonas · 360 Yony Stars',
+        },
+      ],
     },
     {
       id: 'vision-05-fa-yanantin',
@@ -582,11 +1026,11 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch05_fa_yanantin_v2.jpg',
       kicker: 'Capítulo 5',
       title: 'O Fâ e o Yanantin',
-      subtitle: 'Benim e Andes unidos para criar os Jogos.',
+      subtitle: 'Benim e Andes unidos.',
       summary:
-        'A tradição do Fâ no Benim, reconhecida pela UNESCO, inspirou os 360 valores. A filosofia andina do yanantin deu sua forma de expressão: duos em competição a serviço de uma complementaridade necessária.',
+        'O Fâ do Benim (UNESCO) inspirou os 360 valores e o yanantin andino inspirou os duos em espelho em nome da complementaridade.',
       voiceScript:
-        'Duas grandes sabedorias sustentam a arquitetura dos Jogos. De um lado, o Fâ, tradição maior do Benim reconhecida pela UNESCO: seus dezesseis signos principais guiaram dezesseis virtudes solares, às quais somamos oito virtudes lunares para revelar trezentos e sessenta valores vivos. Do outro, o yanantin dos Andes do Peru: a arte de unir os opostos. Juntas dão origem a duos em forma de competição, não para dividir, mas para revelar uma complementaridade necessária.',
+        'O Fâ do Benim e o yanantin andino do Peru unem-se para moldar os valores e os duos em espelho dos Yony Games.',
     },
     {
       id: 'vision-06-delegations',
@@ -594,83 +1038,159 @@ export const VISION_CHAPTERS: Record<SupportedLang, VisionChapter[]> = {
       imageUrl: '/assets/images/vision/ch06_delegations.jpg',
       kicker: 'Capítulo 6',
       title: 'Delegações e 16 Artes',
-      subtitle: '360 vozes em igualdade em cada território.',
+      subtitle: 'Aberto a todas as nações e territórios.',
       summary:
-        'Qualquer território pode formar uma delegação oficial de 360 membros: 256 especialistas em 16 artes vivas (conto, canto, dança, moda, artesanato, gastronomia, rituais), 24 animadores e 80 jurados independentes.',
+        'Além dos 24 territórios da Viagem, qualquer nação ou território pode formar sua delegação oficial de 360 membros.',
       voiceScript:
-        'Os Jogos de Yony pertencem a todos os povos. Cada território reúne sua delegação de trezentas e sessenta vozes: duzentos e cinquenta e seis especialistas em dezesseis expressões artísticas, vinte e quatro animadores e oitenta jurados. Um mesmo valor humano traduzido em dezesseis artes: assim a diversidade vira força compartilhada.',
+        'Os Yony Games estão abertos a todas as nações e territórios do mundo, cada qual com trezentas e sessenta vozes em dezesseis artes.',
     },
     {
-      id: 'vision-07-yony-places',
+      id: 'vision-07-win-ikins',
       number: 7,
-      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
-      kicker: 'Capítulo 7',
-      title: 'Yony Places',
-      subtitle: 'Locais reais abertos a todas as origens.',
-      summary:
-        'As Yony Places são locais parceiros onde pessoas de qualquer origem se encontram na vida real e compartilham um testemunho com um simples código QR, construindo uma memória humana comum.',
-      voiceScript:
-        'Os Jogos também acontecem na vida real. As Yony Places são locais parceiros abertos a todas as origens, onde as pessoas se reúnem em trocas verdadeiras. Online ou presencialmente com um simples código, qualquer pessoa pode deixar uma história, uma imagem ou um som. Juntos criamos a memória viva do nosso tempo.',
-    },
-    {
-      id: 'vision-08-duos',
-      number: 8,
       imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+      kicker: 'Capítulo 7',
+      title: 'Como ganhar Ikin',
+      subtitle: 'Dois caminhos: Duos e Ikin Coringa.',
+      summary:
+        'Há duas formas de ganhar Ikin: (1) nos Duos em espelho, julgados por 80 jurados independentes (Ikin de Fogo, Terra, Ar ou Água), e (2) nas Yony Places, onde os testemunhos do público geram Ikin Coringa cujo elemento você escolhe livremente entre os quatro ao libertar uma Amazona.',
+      voiceScript:
+        'Existem exatamente duas maneiras de ganhar Ikin. Primeiro, nos Duos em espelho, onde oitenta jurados independentes concedem um Ikin de Fogo, Terra, Ar ou Água. Segundo, nas Yony Places: os testemunhos do público acumulam-se e geram um Ikin Coringa, cujo elemento você escolhe livremente entre os quatro ao libertar uma Amazona.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
+          fit: 'cover',
+          caption: 'Caminho 1 · Duos em espelho',
+        },
+        {
+          imageUrl: BRAND_ASSETS.fourIkins,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: 'Fogo, Terra, Ar ou Água',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
+          fit: 'cover',
+          caption: 'Caminho 2 · Yony Places → Ikin Coringa',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch03_four_locks.jpg',
+          fit: 'cover',
+          caption: '4 chaves abrem a porta',
+        },
+      ],
+    },
+    {
+      id: 'vision-08-yony-places',
+      number: 8,
+      imageUrl: '/assets/images/vision/ch07_yony_places_v2.jpg',
       kicker: 'Capítulo 8',
-      title: 'Duos e Ikin',
-      subtitle: 'Encontros em espelho para cada chave sagrada.',
+      title: 'Yony Places e Ikin Coringa',
+      subtitle: 'Espaços reais abertos a todos.',
       summary:
-        'Duas nações respondem em espelho sobre um valor e uma arte. Os jurados votam com justiça, sem jamais julgar o próprio país, concedendo um Ikin para abrir as Portas do Esquecimento.',
+        'Nas Yony Places cada visitante compartilha sua história via QR code e ajuda a gerar Ikin Coringa para a delegação.',
       voiceScript:
-        'Um valor e uma arte são sorteados, e duas nações apresentam suas obras em espelho. Jurados do mundo inteiro votam com equidade, nunca pelo próprio país. A nação vencedora recebe um Ikin de Fogo, Terra, Ar ou Água para abrir um cadeado de uma Amazona. Ao fim de trezentos e sessenta dias, as oito nações líderes formam as Yony Nations.',
+        'Nas Yony Places qualquer pessoa deixa um testemunho com um simples QR code e contribui para conquistar Ikin Coringa.',
     },
     {
-      id: 'vision-09-clotilda',
+      id: 'vision-09-duos',
       number: 9,
-      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+      imageUrl: '/assets/images/vision/ch08_duos_ikin.jpg',
       kicker: 'Capítulo 9',
-      title: 'Memória do Clotilda',
-      subtitle: '1860, uma ferida vista de frente.',
+      title: 'Libertar e ser Yony Nation',
+      subtitle: 'As 8 nações líderes em 360 dias.',
       summary:
-        'Em 1860, o Clotilda, último navio negreiro conhecido, partiu de Ouidah, no Benim, rumo ao Alabama. A ONU reconheceu a escravidão e o tráfico como o maior crime contra a humanidade. Lembrar orienta o que precisamos reparar.',
+        'Cada Ikin depositado soma pontos e aproxima a libertação da Amazona. Ao final, as 8 nações líderes tornam-se Yony Nations.',
       voiceScript:
-        'Em mil oitocentos e sessenta, o Clotilda, último navio negreiro conhecido, partiu de Ouidah, no Benim, transformando vidas humanas em mercadoria. A ONU reconheceu a escravidão e o tráfico como o maior crime contra a humanidade. Recordamos essa data e esse nome não para permanecer na dor, mas para olhar a ferida de frente e saber o que devemos reparar juntos.',
+        'Cada Ikin depositado soma pontos. Ao final dos trezentos e sessenta dias, as oito nações líderes tornam-se Yony Nations.',
     },
     {
-      id: 'vision-10-voyage',
+      id: 'vision-10-clotilda',
       number: 10,
-      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+      imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
       kicker: 'Capítulo 10',
-      title: 'A Viagem do Ovo',
-      subtitle: '24 territórios ligados de 2028 a 2029.',
+      title: 'A memória do Clotilda',
+      subtitle: 'De Ouidah (Benim) ao Alabama.',
       summary:
-        'Como a chama olímpica, um Ovo esculpido no Benim cruzará 24 territórios de 10 de janeiro de 2028 a 3 de janeiro de 2029, encerrando sua rota em Africatown, nos Estados Unidos.',
+        'Em 1860 o Clotilda partiu de Ouidah, Benim, rumo ao Alabama. Recordar ilumina o propósito de paz dos Yony Games.',
       voiceScript:
-        'Por isso nossa viagem responde à história. Como a chama olímpica, um Ovo esculpido no Benim percorrerá vinte e quatro territórios, de dez de janeiro de dois mil e vinte e oito a três de janeiro de dois mil e vinte e nove, até Africatown nos Estados Unidos. Onde um navio rompeu laços, o Ovo retorna para fechá-los em paz e luz.',
+        'Em mil oitocentos e sessenta o Clotilda partiu de Ouidah no Benim. Lembrar orienta nosso caminho de paz e reconciliação.',
     },
     {
-      id: 'vision-11-ecosystem',
+      id: 'vision-11-voyage',
       number: 11,
-      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
+      imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
       kicker: 'Capítulo 11',
-      title: 'Um ecossistema sustentável',
-      subtitle: 'Um modelo sólido feito para perdurar.',
+      title: 'Benim e os 24 territórios',
+      subtitle: 'Um Ovo esculpido no Benim cruza o mundo.',
       summary:
-        'Cada nação possui seu pavilhão digital reunindo delegação, projetos de impacto, cultura e patrocinadores. Delegações, Yony Places, instituições, mecenas e investidores sustentam uma economia útil e duradoura.',
+        'O Benim está no coração e é a sede dos Yony Games. De 10 de janeiro de 2028 a 3 de janeiro de 2029, o Ovo percorre 24 territórios até Africatown nos EUA.',
       voiceScript:
-        'Uma grande visão só permanece viva sobre uma economia saudável e sustentável. Cada território tem seu pavilhão digital com seus trezentos e sessenta rostos, projetos sociais e ecológicos, cultura e patrocinadores. Empresas parceiras tornam-se também Yony Places no mundo real. Juntos construímos um ecossistema sólido pronto para crescer a cada edição.',
+        'O Benim está no centro dos Yony Games. De dez de janeiro de dois mil e vinte e oito a três de janeiro de dois mil e vinte e nove, o Ovo esculpido no Benim atravessará vinte e quatro territórios até Africatown nos Estados Unidos.',
+      slides: [
+        {
+          imageUrl: BRAND_ASSETS.voyageMap24,
+          fit: 'contain',
+          bg: '#003CA6',
+          caption: '24 territórios · Saída: Benim',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch10_voyage_egg_v3.jpg',
+          fit: 'cover',
+          caption: '10 jan 2028 — 3 jan 2029',
+        },
+        {
+          imageUrl: '/assets/images/vision/ch09_clotilda.jpg',
+          fit: 'cover',
+          caption: 'De Ouidah (Benim) a Africatown',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: 'Benim · Coração dos Yony Games',
+        },
+      ],
     },
     {
-      id: 'vision-12-tomorrow',
+      id: 'vision-12-ecosystem',
       number: 12,
-      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      imageUrl: '/assets/images/vision/ch11_ecosystem.jpg',
       kicker: 'Capítulo 12',
-      title: 'Jogos do amanhã',
-      subtitle: 'Um encontro mundial para respirar juntos.',
+      title: 'Um ecossistema duradouro',
+      subtitle: 'Um pavilhão digital por território.',
       summary:
-        'Pensados como um encontro mundial bienal, os Jogos de Yony oferecem um ano inteiro para respirar, criar e se reconhecer, impulsionados a cada edição pelas tecnologias de seu tempo.',
+        'Cada nação reúne em seu pavilhão digital delegação, projetos, cultura, patrocinadores e Yony Angels.',
       voiceScript:
-        'Imagine um futuro em que o planeta se reúne regularmente, como nos Jogos Olímpicos. Um ano inteiro para respirar, criar, ouvir sabedorias e reparar nossos laços, impulsionado pelas tecnologias do seu tempo. Cada pessoa encontra seu lugar e sua voz; juntos construímos um patrimônio vivo e bienal. Este primeiro ciclo é apenas o começo. Deixo você agora percorrer livremente o nosso universo.',
+        'Cada território conta com um pavilhão digital reunindo talentos, projetos, cultura, patrocinadores e Yony Angels.',
+    },
+    {
+      id: 'vision-13-tomorrow',
+      number: 13,
+      imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+      kicker: 'Capítulo 13',
+      title: 'Os Yony Games do amanhã',
+      subtitle: 'Um encontro mundial bienal.',
+      summary:
+        'Um encontro regular onde o planeta respira, cria e se reconhece, com o Benim como farol permanente.',
+      voiceScript:
+        'Imagine um encontro mundial bienal para criar e ouvir sabedorias, com o Benim como farol. Bem-vindos aos Yony Games.',
+      slides: [
+        {
+          imageUrl: '/assets/images/vision/ch12_tomorrow.jpg',
+          fit: 'cover',
+          caption: 'Um encontro mundial bienal',
+        },
+        {
+          imageUrl: BRAND_ASSETS.yonyEggLogo,
+          secondaryImageUrl: BRAND_ASSETS.yonyWordmark,
+          fit: 'contain',
+          bg: '#FFFFFF',
+          isLightCard: true,
+          caption: '10 janeiro 2028 – 3 janeiro 2029',
+        },
+      ],
     },
   ],
 };
